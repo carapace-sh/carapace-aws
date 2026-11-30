@@ -155,6 +155,7 @@ func init() {
 		"eks":                                 "Amazon Elastic Kubernetes Service",
 		"elasticache":                         "Amazon ElastiCache",
 		"elasticbeanstalk":                    "AWS Elastic Beanstalk",
+		"elb-proxy":                           "Elastic Load Balancing for Envoy",
 		"elb":                                 "Elastic Load Balancing",
 		"elbv2":                               "Elastic Load Balancing",
 		"elementalinference":                  "AWS Elemental Inference",
