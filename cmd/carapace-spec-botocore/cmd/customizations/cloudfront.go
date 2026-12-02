@@ -10,13 +10,18 @@ import (
 //go:embed cloudfront/aws.cloudfront.sign.yaml
 var signCmd []byte
 
+//go:embed cloudfront/aws.cloudfront.sign-cookies.yaml
+var signCookiesCmd []byte
+
 func init() {
 	customizations["cloudfront"] = func(cmd *command.Command) error {
-		var signCommand command.Command
-		if err := yaml.Unmarshal(signCmd, &signCommand); err != nil {
-			return err
+		for _, spec := range [][]byte{signCmd, signCookiesCmd} {
+			var signCommand command.Command
+			if err := yaml.Unmarshal(spec, &signCommand); err != nil {
+				return err
+			}
+			cmd.Commands = append(cmd.Commands, signCommand)
 		}
-		cmd.Commands = append(cmd.Commands, signCommand)
 		return nil
 	}
 

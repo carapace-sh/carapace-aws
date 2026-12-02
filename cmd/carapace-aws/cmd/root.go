@@ -22,7 +22,15 @@ var rootCmd = &cobra.Command{
 func Execute() error {
 	return rootCmd.Execute()
 }
+func addHelpFlag(cmd *cobra.Command) {
+	cmd.Flags().Bool("help", false, "Show help for the command")
+	for _, subCmd := range cmd.Commands() {
+		addHelpFlag(subCmd)
+	}
+}
+
 func init() {
+	rootCmd.Flags().Bool("help", false, "Show help for the command")
 	rootCmd.SetUsageFunc(func(c *cobra.Command) error { return nil })
 	carapace.Gen(rootCmd).Standalone()
 
@@ -61,6 +69,7 @@ func init() {
 			Short: description,
 			Run:   func(cmd *cobra.Command, args []string) {},
 		}
+		serviceCmd.Flags().Bool("help", false, "Show help for the command")
 		carapace.Gen(serviceCmd).Standalone()
 		rootCmd.AddCommand(serviceCmd)
 		carapace.Gen(serviceCmd).PreRun(func(cmd *cobra.Command, args []string) {
@@ -72,6 +81,7 @@ func init() {
 
 			for _, subCmd := range botoCommand.Commands {
 				operationCmd := spec.Command(subCmd).ToCobra()
+				addHelpFlag(operationCmd)
 				serviceCmd.AddCommand(operationCmd)
 
 				carapace.Gen(operationCmd).PreInvoke(func(cmd *cobra.Command, flag *pflag.Flag, action carapace.Action) carapace.Action {
@@ -94,6 +104,7 @@ func init() {
 		"history",
 		"login",
 		"logout",
+		"signup",
 		"update",
 	} {
 		subCmd := &cobra.Command{

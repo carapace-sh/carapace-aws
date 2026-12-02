@@ -3560,9 +3560,52 @@ commands:
             ip-address: |
                 An optional IP address or IP address range to allow client making the GET request from.
                 Format: x.x.x.x/x or x.x.x.x
+            hash-algorithm: |
+                The hash algorithm used to sign, either `SHA1` or `SHA256`.
+                `SHA256` is recommended for its stronger security posture.
+                RSA keys default to `SHA1`. ECDSA keys always use `SHA256` and cannot be used with `SHA1`.
+            policy-resource: |
+                An optional resource for the signed policy, which may contain `*` and `?` wildcards
+                (for example `https://d111111abcdef8.cloudfront.net/videos/*`).
+                The signature is then valid for every URL matching the resource, and --url is the URL it is applied to. Defaults to --url.
             key-pair-id: The active CloudFront key pair Id for the key pair that you're using to generate the signature.
             private-key: file://path/to/your/private-key.pem
             url: The URL to be signed.
+    - name: sign-cookies
+      description: Generate CloudFront signed cookies for a given resource.
+      documentation:
+        command: |-
+            Generate CloudFront signed cookies for a given resource. Supports RSA and ECDSA private keys. The key type is auto-detected from the PEM header. The output maps each cookie name to its value; add the cookie attributes (Domain, Path, Secure, HttpOnly, etc.) that your application needs when setting them. A custom policy is used when --date-greater-than or --ip-address is provided, or when the resource contains a `*` wildcard; otherwise a canned policy is used. The set of cookies depends on the policy type and hash algorithm, so use --query to read individual cookies in scripts.
+        flag:
+            date-greater-than: |
+                An optional start date and time for the URL.
+                Supported formats include:
+                  - `YYYY-MM-DD` (which means 0AM UTC of that day)
+                  - `YYYY-MM-DDThh:mm:ss` (with default timezone as UTC)
+                  - `YYYY-MM-DDThh:mm:ss+hh:mm`
+                  - `YYYY-MM-DDThh:mm:ss-hh:mm` (with offset)
+                  -  EpochTime (which always means UTC)
+                 Do NOT use YYYYMMDD, because it will be treated as EpochTime.
+            date-less-than: |
+                The expiration date and time for the URL.
+                Supported formats include:
+                  - `YYYY-MM-DD` (which means 0AM UTC of that day)
+                  - `YYYY-MM-DDThh:mm:ss` (with default timezone as UTC)
+                  - `YYYY-MM-DDThh:mm:ss+hh:mm`
+                  - `YYYY-MM-DDThh:mm:ss-hh:mm` (with offset)
+                  -  EpochTime (which always means UTC)
+                 Do NOT use YYYYMMDD, because it will be treated as EpochTime.
+            hash-algorithm: |
+                The hash algorithm used to sign, either `SHA1` or `SHA256`.
+                `SHA256` is recommended for its stronger security posture.
+                RSA keys default to `SHA1`. ECDSA keys always use `SHA256` and cannot be used with `SHA1`.
+            ip-address: |
+                An optional IP address or IP address range to allow client making the GET request from.
+                Format: x.x.x.x/x or x.x.x.x
+            key-pair-id: The active CloudFront key pair Id for the key pair that you're using to generate the signature.
+            private-key: file://path/to/your/private-key.pem
+            resource: |
+                The URL of the protected content. It may contain `*` and `?` wildcards (for example `https://d111111abcdef8.cloudfront.net/videos/*`) to grant access to every matching URL. Wildcards require a custom policy, which is only selected when the resource contains `*` or when --date-greater-than or --ip-address is given.
     - name: tag-resource
       description: Add tags to a CloudFront resource.
       documentation:

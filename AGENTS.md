@@ -176,7 +176,7 @@ func init() {
 
 2. **S3 is special**: S3 commands are named `s3api` not `s3`. The `s3.go` customization renames the spec.
 
-3. **Extension commands** (`cli-dev`, `configure`, `ddb`, `history`, `login`, `logout`) bypass flag parsing and delegate entirely to the bridge completer.
+3. **Extension commands** (`cli-dev`, `configure`, `ddb`, `history`, `login`, `logout`, `signup`, `update`) bypass flag parsing and delegate entirely to the bridge completer.
 
 4. **PreInvoke for flag completion**: Flags not explicitly defined in the YAML spec get completion delegated to the AWS CLI bridge via `PreInvoke`.
 

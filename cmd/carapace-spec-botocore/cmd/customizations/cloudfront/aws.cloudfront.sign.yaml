@@ -7,9 +7,12 @@ flags:
   --private-key!=: file://path/to/your/private-key.pem
   --date-greater-than=: An optional start date and time for the URL. 
   --date-less-than!=: The expiration date and time for the URL.
+  --hash-algorithm=: The hash algorithm used to sign, either `SHA1` or `SHA256`. RSA keys default to `SHA1`. ECDSA keys always use `SHA256` and cannot be used with `SHA1`.
   --ip-address=: An optional IP address or IP address range to allow client making the GET request from.
+  --policy-resource=: An optional resource for the signed policy, which may contain `*` and `?` wildcards. The signature is then valid for every URL matching the resource, and --url is the URL it is applied to. Defaults to --url.
 completion:
   flag:
+    hash-algorithm: ["SHA1", "SHA256"]
     private-key: ["$files ||| $prefix(file://)"] # TODO only complete `file://` first
 documentation:
   command: Sign a given url.
@@ -35,6 +38,14 @@ documentation:
         - `YYYY-MM-DDThh:mm:ss-hh:mm` (with offset)
         -  EpochTime (which always means UTC)
        Do NOT use YYYYMMDD, because it will be treated as EpochTime.
+    hash-algorithm: |
+      The hash algorithm used to sign, either `SHA1` or `SHA256`.
+      `SHA256` is recommended for its stronger security posture.
+      RSA keys default to `SHA1`. ECDSA keys always use `SHA256` and cannot be used with `SHA1`.
     ip-address: |
       An optional IP address or IP address range to allow client making the GET request from.
       Format: x.x.x.x/x or x.x.x.x
+    policy-resource: |
+      An optional resource for the signed policy, which may contain `*` and `?` wildcards
+      (for example `https://d111111abcdef8.cloudfront.net/videos/*`).
+      The signature is then valid for every URL matching the resource, and --url is the URL it is applied to. Defaults to --url.
