@@ -61,6 +61,24 @@ var removals = map[string][]string{
 	"logs": {
 		"get-log-object",
 	},
+	"polly": {
+		"start-speech-synthesis-stream",
+	},
+	"connecthealth": {
+		"start-medical-scribe-listening-session",
+	},
+	"devops-agent": {
+		"send-message",
+	},
+	"sagemaker-gateway-runtime": {
+		"invoke-global-inference-gateway-with-response-stream",
+	},
+	"sagemakertrainingsessionruntime": {
+		"sample-training-session-with-response-stream",
+	},
+	"healthlake": {
+		"update-profile-with-agent",
+	},
 }
 
 func Removal(service, operation string) bool {
