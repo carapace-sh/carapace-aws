@@ -88,6 +88,18 @@ goreleaser release --clean   # Triggered by git tags
 3. `carapace-spec-botocore` parses botocore data and outputs YAML files
 4. Customizations modify specs (add/remove commands, flags, descriptions)
 5. `botocore_generated.go` is regenerated with service map
+6. A second `carapace-spec-botocore` run (`--docs-only`) writes the man documentation specs to `man/cmd/aws/` (gitignored, regenerated at release build)
+
+### Man Documentation Database
+
+The man specs under `man/cmd/aws/` are compiled into `aws.db.gz` during the goreleaser build (see `.goreleaser.yml` before hooks):
+
+```bash
+carapace-man compile man cmd.db.gz        # cmd scheme requires this db name
+carapace-man compile cmd.db.gz aws.db.gz  # import into the aws-named release asset
+```
+
+carapace-man enforces that a compiled database is named after its scheme, so the `cmd` scheme data is first compiled to `cmd.db.gz` and then imported into `aws.db.gz` (the database is valid bbolt either way; carapace-bin imports the release asset into its own `carapace.db.gz` at its release). The archive, package repositories (nfpm, AUR) and GitHub release all ship `aws.db.gz` next to the binaries.
 
 ## Spec Format
 

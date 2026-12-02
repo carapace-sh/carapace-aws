@@ -34,6 +34,10 @@ var rootCmd = &cobra.Command{
 			stripDoc(command)
 		}
 
+		if cmd.Flag("docs-only").Changed {
+			*command = docsOnly(*command)
+		}
+
 		if cmd.Flag("stdout").Changed {
 			m, err := yaml.Marshal(command)
 			if err != nil {
@@ -86,9 +90,11 @@ func Execute() error {
 func init() {
 	carapace.Gen(rootCmd).Standalone()
 	rootCmd.Flags().Bool("no-doc", false, "strip documentation")
+	rootCmd.Flags().Bool("docs-only", false, "keep only name, description and documentation")
 	rootCmd.Flags().Bool("stdout", false, "print to stdout")
 	rootCmd.Flags().String("target", "", "target directory")
 	rootCmd.MarkFlagsMutuallyExclusive("stdout", "target")
+	rootCmd.MarkFlagsMutuallyExclusive("no-doc", "docs-only")
 }
 
 func CamelCaseToDash(s string) string {
@@ -576,5 +582,20 @@ func stripDoc(command *command.Command) {
 	command.Documentation.Flag = nil
 	for index := range command.Commands {
 		stripDoc(&command.Commands[index])
+	}
+}
+
+// docsOnly reduces a command tree to what the man documentation database
+// stores: name, description, documentation and the (reduced) subcommands.
+func docsOnly(cmd command.Command) command.Command {
+	for index := range cmd.Commands {
+		cmd.Commands[index] = docsOnly(cmd.Commands[index])
+	}
+	return command.Command{
+		Name:          cmd.Name,
+		Description:   cmd.Description,
+		Documentation: cmd.Documentation,
+		Commands:      cmd.Commands,
+		Examples:      cmd.Examples,
 	}
 }
