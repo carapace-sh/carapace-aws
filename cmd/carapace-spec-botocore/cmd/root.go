@@ -107,8 +107,8 @@ func CamelCaseToDash(s string) string {
 	s = strings.ToLower(s)
 
 	quickfix := map[string]string{
-		"application-i-ds":                                   "application-ids",
-		"asset-sh-a256":                                      "asset-sha256",
+		"application-i-ds": "application-ids",
+		"asset-sh-a256":    "asset-sha256",
 		"associated-license-asset-ruleset-ar-ns ":            "associated-license-asset-ruleset-arns",
 		"associated-license-asset-ruleset-ar-ns":             "associated-license-asset-ruleset-arns",
 		"associate-whats-app-business-account":               "associate-whatsapp-business-account",

@@ -92,14 +92,13 @@ goreleaser release --clean   # Triggered by git tags
 
 ### Man Documentation Database
 
-The man specs under `man/cmd/aws/` are compiled into `aws.db.gz` during the goreleaser build (see `.goreleaser.yml` before hooks):
+The man specs under `man/cmd/aws/` are compiled into `aws.db.zst` during the goreleaser build (see `.goreleaser.yml` before hooks):
 
 ```bash
-carapace-man compile man cmd.db.gz        # cmd scheme requires this db name
-carapace-man compile cmd.db.gz aws.db.gz  # import into the aws-named release asset
+carapace-man compile man aws.db.zst
 ```
 
-carapace-man enforces that a compiled database is named after its scheme, so the `cmd` scheme data is first compiled to `cmd.db.gz` and then imported into `aws.db.gz` (the database is valid bbolt either way; carapace-bin imports the release asset into its own `carapace.db.gz` at its release). The archive, package repositories (nfpm, AUR) and GitHub release all ship `aws.db.gz` next to the binaries.
+carapace-man v0.1.0 allows a completer-named database (e.g. `aws.db.zst`) to contain the `cmd` documentation for its own host, and compresses the output with zstd (`.db.zst`). The archive, package repositories (nfpm, AUR) and GitHub release all ship `aws.db.zst` next to the binaries; carapace-bin imports the release asset into its own `carapace.db.zst` at its release.
 
 ## Spec Format
 

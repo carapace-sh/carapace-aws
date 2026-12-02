@@ -3,9 +3,8 @@ before:
   hooks:
     - go mod download
     - go generate ./...
-    - sh -c 'curl -fsSL https://github.com/carapace-sh/carapace-man/releases/download/v0.0.11/carapace-man_0.0.11_linux_amd64.tar.gz | tar -xz -C /usr/local/bin'
-    - carapace-man compile man cmd.db.gz
-    - carapace-man compile cmd.db.gz aws.db.gz
+    - sh -c 'curl -fsSL https://github.com/carapace-sh/carapace-man/releases/download/v0.1.0/carapace-man_0.1.0_linux_amd64.tar.gz | tar -xz -C /usr/local/bin'
+    - carapace-man compile man aws.db.zst
 builds:
   - id: default
     env:
@@ -34,8 +33,8 @@ archives:
     ids:
      - default
     files:
-      - src: ./aws.db.gz
-        dst: aws.db.gz
+      - src: ./aws.db.zst
+        dst: aws.db.zst
     format_overrides:
       - goos: windows
         formats: [zip]
@@ -43,13 +42,13 @@ archives:
     ids:
       - termux
     files:
-      - src: ./aws.db.gz
-        dst: aws.db.gz
+      - src: ./aws.db.zst
+        dst: aws.db.zst
     name_template: '{{ .Binary }}_{{ .Version }}_termux_{{ .Arch }}{{ with .Arm }}v{{ . }}{{ end }}{{ with .Mips }}_{{ . }}{{ end }}{{ if not (eq .Amd64 "v1") }}{{ .Amd64 }}{{ end }}'
 
 release:
   extra_files:
-    - glob: ./aws.db.gz
+    - glob: ./aws.db.zst
 
 brews:
   -
@@ -85,7 +84,7 @@ aurs:
     git_url: 'ssh://aur@aur.archlinux.org/carapace-aws-bin.git'
     package: |-
       install -Dm755 "./carapace-aws" "${pkgdir}/usr/bin/carapace-aws"
-      install -Dm644 "./aws.db.gz" "${pkgdir}/usr/share/carapace/man/aws.db.gz"
+      install -Dm644 "./aws.db.zst" "${pkgdir}/usr/share/carapace/man/aws.db.zst"
 
 nfpms:
   -
@@ -99,8 +98,8 @@ nfpms:
       - rpm
       - termux.deb
     contents:
-      - src: aws.db.gz
-        dst: '{{ if eq .Format "termux.deb" }}/data/data/com.termux/files{{ end }}/usr/share/carapace/man/aws.db.gz'
+      - src: aws.db.zst
+        dst: '{{ if eq .Format "termux.deb" }}/data/data/com.termux/files{{ end }}/usr/share/carapace/man/aws.db.zst'
         type: file
         file_info:
           mode: 0644
