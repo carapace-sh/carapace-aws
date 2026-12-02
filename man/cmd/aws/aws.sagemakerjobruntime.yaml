@@ -1,0 +1,70 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+name: sagemakerjobruntime
+description: Sagemaker Job Runtime Service
+commands:
+    - name: complete-rollout
+      description: Marks a rollout as complete, indicating that no further turns will be appended to the trajectory.
+      documentation:
+        command: Marks a rollout as complete, indicating that no further turns will be appended to the trajectory. After calling this operation, the trajectory is sealed and eligible for reward submission via the UpdateReward operation.
+        flag:
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            client-token: A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            job-arn: The job ARN.
+            status: The target status for the trajectory. Defaults to READY if not specified. Set to FAILED if the rollout encountered an error and the trajectory should not be used for processing.
+            trajectory-id: The trajectory ID to mark as complete.
+    - name: sample
+      description: Sends an inference request to the model during a job execution.
+      documentation:
+        command: Sends an inference request to the model during a job execution. The request and response bodies are forwarded to and from the model without modification. Each turn (prompt and response) is captured for later use.
+        flag:
+            body: The raw inference request body in OpenAI-compatible JSON format.
+            job-arn: The job ARN that identifies which model session to route the inference request to.
+            trajectory-id: The trajectory ID for grouping turns into a single rollout. Each turn (prompt and response) is captured for later use.
+    - name: sample-with-response-stream
+      description: Sends a streaming inference request to the model during a job execution.
+      documentation:
+        command: Sends a streaming inference request to the model during a job execution. Returns the response as a stream of payload chunks. Each turn is captured for later use.
+        flag:
+            body: The raw inference request body in OpenAI-compatible JSON format.
+            job-arn: The job ARN that identifies which model session to route the inference request to.
+            trajectory-id: The trajectory ID for grouping turns into a single rollout. Each turn is captured for later use.
+    - name: update-reward
+      description: Updates the reward values for a trajectory and transitions it to reward-received status, signaling that it is eligible for processing.
+      documentation:
+        command: Updates the reward values for a trajectory and transitions it to reward-received status, signaling that it is eligible for processing. Call this operation after CompleteRollout to provide the computed reward scores.
+        flag:
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            client-token: A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            job-arn: The job ARN.
+            rewards: The list of reward values to assign to this trajectory. Provide one reward value per turn in the trajectory.
+            trajectory-id: The trajectory ID to update with reward values.
+documentation:
+    command: Agentic RFT Runtime Service - manages trajectory and transition data for reinforcement fine-tuning jobs.

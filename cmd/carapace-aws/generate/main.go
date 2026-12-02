@@ -49,6 +49,20 @@ func main() {
 		panic(err.Error())
 	}
 
+	manDir := "../../../man/cmd/aws"
+	if err := os.RemoveAll(manDir); err != nil {
+		panic(err.Error())
+	}
+	if err := os.MkdirAll(manDir, os.ModePerm); err != nil {
+		panic(err.Error())
+	}
+	if err := execCommand("go", "run", "../../carapace-spec-botocore",
+		"--docs-only",
+		"--target", manDir,
+		filepath.Join(dir, "awscli/botocore/data")); err != nil {
+		panic(err.Error())
+	}
+
 	services, err := services("../cmd/botocore")
 	if err != nil {
 		panic(err.Error())

@@ -3,6 +3,8 @@ before:
   hooks:
     - go mod download
     - go generate ./...
+    - sh -c 'curl -fsSL https://github.com/carapace-sh/carapace-man/releases/download/v0.1.0/carapace-man_0.1.0_linux_amd64.tar.gz | tar -xz -C /usr/local/bin'
+    - carapace-man compile man aws.db.zst
 builds:
   - id: default
     env:
@@ -30,13 +32,23 @@ archives:
   - id: default
     ids:
      - default
+    files:
+      - src: ./aws.db.zst
+        dst: aws.db.zst
     format_overrides:
       - goos: windows
         formats: [zip]
   - id: termux
     ids:
       - termux
+    files:
+      - src: ./aws.db.zst
+        dst: aws.db.zst
     name_template: '{{ .Binary }}_{{ .Version }}_termux_{{ .Arch }}{{ with .Arm }}v{{ . }}{{ end }}{{ with .Mips }}_{{ . }}{{ end }}{{ if not (eq .Amd64 "v1") }}{{ .Amd64 }}{{ end }}'
+
+release:
+  extra_files:
+    - glob: ./aws.db.zst
 
 brews:
   -
@@ -70,6 +82,9 @@ aurs:
       - rsteube <rsteube@users.noreply.github.com>
     private_key: '{{ .Env.AUR_KEY }}'
     git_url: 'ssh://aur@aur.archlinux.org/carapace-aws-bin.git'
+    package: |-
+      install -Dm755 "./carapace-aws" "${pkgdir}/usr/bin/carapace-aws"
+      install -Dm644 "./aws.db.zst" "${pkgdir}/usr/share/carapace/man/aws.db.zst"
 
 nfpms:
   -
@@ -82,6 +97,12 @@ nfpms:
       - deb
       - rpm
       - termux.deb
+    contents:
+      - src: aws.db.zst
+        dst: '{{ if eq .Format "termux.deb" }}/data/data/com.termux/files{{ end }}/usr/share/carapace/man/aws.db.zst'
+        type: file
+        file_info:
+          mode: 0644
 
 publishers:
   - name: fury
