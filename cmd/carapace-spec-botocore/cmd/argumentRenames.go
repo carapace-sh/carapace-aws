@@ -6,6 +6,8 @@ import (
 
 // https://github.com/aws/aws-cli/blob/develop/awscli/customizations/argrename.py
 var argumentRenames = map[string]string{
+	"agent-toolkit.*.name":                               "skill-name",
+	"agent-toolkit.search-skills.query":                  "search-query",
 	"apigateway.create-rest-api.version":                 "api-version",
 	"apigatewayv2.create-api.version":                    "api-version",
 	"apigatewayv2.update-api.version":                    "api-version",
@@ -76,6 +78,7 @@ var argumentRenames = map[string]string{
 	"pinpoint.update-voice-template.version":             "template-version",
 	"rekognition.create-stream-processor.output":         "stream-processor-output",
 	"route53.delete-traffic-policy.version":              "traffic-policy-version",
+	"rtbfabric.get-available-module-version.version":     "module-version",
 	"route53domains.view-billing.end":                    "end-time",
 	"route53domains.view-billing.start":                  "start-time",
 	"route53.get-traffic-policy.version":                 "traffic-policy-version",
