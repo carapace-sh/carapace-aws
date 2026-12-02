@@ -88,7 +88,7 @@ goreleaser release --clean   # Triggered by git tags
 3. `carapace-spec-botocore` parses botocore data and outputs YAML files
 4. Customizations modify specs (add/remove commands, flags, descriptions)
 5. `botocore_generated.go` is regenerated with service map
-6. A second `carapace-spec-botocore` run (`--docs-only`) writes the man documentation specs to `man/cmd/aws/` (gitignored, regenerated at release build)
+6. A second `carapace-spec-botocore` run (`--docs-only`) writes the man documentation specs to `man/cmd/aws/` (committed, regenerated with each `go generate`)
 
 ### Man Documentation Database
 
