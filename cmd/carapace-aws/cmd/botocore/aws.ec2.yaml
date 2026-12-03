@@ -68,6 +68,15 @@ commands:
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
         --no-dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
         --transit-gateway-attachment-id=!: The ID of the transit gateway attachment.
+    - name: accept-transit-gateway-sse-connect-attachment
+      description: Accepts an SSE Connect attachment to a transit gateway.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --no-dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+        --transit-gateway-attachment-id=!: The ID of the SSE Connect attachment to accept.
     - name: accept-transit-gateway-vpc-attachment
       description: Accepts a request to attach a VPC to a transit gateway.
       flags:
@@ -1641,6 +1650,7 @@ commands:
             aws-service:
                 - ec2
                 - global-services
+                - virtual-edge-network
             public-ip-source:
                 - amazon
                 - byoip
@@ -2312,21 +2322,73 @@ commands:
     - name: create-secondary-network
       description: Creates a secondary network.
       flags:
+        --availability-zone-id=: The ID of the Availability Zone or Local Zone where you run the secondary network.
+        --availability-zone=: The Availability Zone or Local Zone where you run the secondary network.
         --cli-input-json=: Read arguments from the JSON string provided.
         --cli-input-yaml=: Read arguments from the YAML string provided.
         --client-token=: Unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+        --default-native-vlan=: The default native VLAN ID for the secondary network.
         --dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
-        --ipv4-cidr-block=!: The IPv4 CIDR block for the secondary network.
+        --ipv4-cidr-block=: The IPv4 CIDR block for the secondary network.
         --network-type=!: The type of secondary network.
         --no-dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
         --tag-specifications=:
             description: The tags to assign to the secondary network.
             nargs: -1
+        --vlan-mode=: The VLAN mode of the secondary network.
       completion:
         flag:
             network-type:
                 - rdma
+                - virtual-edge
+            vlan-mode:
+                - access
+    - name: create-secondary-network-acl
+      description: Creates a secondary network ACL in a secondary network.
+      flags:
+        --address-type=: The address family of the secondary network ACL.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: Unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+        --dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --no-dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+        --secondary-network-id=!: The ID of the secondary network in which to create the secondary network ACL.
+        --tag-specifications=:
+            description: The tags to assign to the secondary network ACL.
+            nargs: -1
+      completion:
+        flag:
+            address-type:
+                - ipv4
+                - ipv6
+    - name: create-secondary-network-acl-association
+      description: Associates a secondary network ACL with a secondary subnet.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: Unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+        --dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --no-dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+        --secondary-network-acl-id=!: The ID of the secondary network ACL.
+        --secondary-subnet-id=!: The ID of the secondary subnet.
+        --tag-specifications=:
+            description: The tags to assign to the secondary network ACL association.
+            nargs: -1
+    - name: create-secondary-network-acl-entries
+      description: Creates one or more entries in a secondary network ACL.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+        --entries=!:
+            description: The entries to create.
+            nargs: -1
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --no-dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+        --secondary-network-acl-id=!: The ID of the secondary network ACL.
     - name: create-secondary-subnet
       description: Creates a secondary subnet in a secondary network.
       flags:
@@ -2337,7 +2399,8 @@ commands:
         --client-token=: Unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
         --dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
-        --ipv4-cidr-block=!: The IPv4 CIDR block for the secondary subnet.
+        --ipv4-cidr-block=: The IPv4 CIDR block for the secondary subnet.
+        --ipv6-cidr-block=: The IPv6 CIDR block for the secondary subnet.
         --no-dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
         --secondary-network-id=!: The ID of the secondary network in which to create the secondary subnet.
         --tag-specifications=:
@@ -2649,6 +2712,7 @@ commands:
                 - tgw-peering
                 - network-function
                 - client-vpn
+                - sse-connect
             metered-account:
                 - source-attachment-owner
                 - destination-attachment-owner
@@ -2663,6 +2727,7 @@ commands:
                 - tgw-peering
                 - network-function
                 - client-vpn
+                - sse-connect
     - name: create-transit-gateway-multicast-domain
       description: Creates a multicast domain using the specified transit gateway.
       flags:
@@ -2905,6 +2970,105 @@ commands:
             user-trust-provider-type:
                 - iam-identity-center
                 - oidc
+    - name: create-virtual-edge-network-gateway
+      description: Creates a virtual edge network gateway in a secondary network.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: Unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+        --dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --no-dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+        --secondary-network-id=!: The ID of the secondary network in which to create the virtual edge network gateway.
+        --tag-specifications=:
+            description: The tags to assign to the virtual edge network gateway.
+            nargs: -1
+    - name: create-virtual-edge-network-gateway-allowed-advertisement
+      description: Creates an allowed advertisement for a virtual edge network gateway.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --ipam-pool-id=: The ID of the IPAM pool that manages the CIDR block to advertise.
+        --ipv4-cidr-block=: The IPv4 CIDR block that the virtual edge network gateway is allowed to advertise.
+        --ipv4-netmask-length=: The netmask length of the IPv4 CIDR block for Amazon to allocate.
+        --ipv6-cidr-block=: The IPv6 CIDR block that the virtual edge network gateway is allowed to advertise.
+        --ipv6-netmask-length=: The netmask length of the IPv6 CIDR block for Amazon to allocate.
+        --no-dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+        --types=:
+            description: The locations where the CIDR block can be advertised.
+            nargs: -1
+        --virtual-edge-network-gateway-id=!: The ID of the virtual edge network gateway.
+    - name: create-virtual-edge-network-gateway-route-table
+      description: Creates a route table for a virtual edge network gateway.
+      flags:
+        --address-type=: The address family of the route table.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: Unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+        --dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --no-dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+        --tag-specifications=:
+            description: The tags to assign to the virtual edge network gateway route table.
+            nargs: -1
+        --virtual-edge-network-gateway-id=!: The ID of the virtual edge network gateway in which to create the route table.
+      completion:
+        flag:
+            address-type:
+                - ipv4
+                - ipv6
+    - name: create-virtual-edge-network-gateway-route-table-association
+      description: Associates a virtual edge network gateway route table with a secondary subnet.
+      flags:
+        --bgp-options=: The BGP options for routes advertised by route server peers in the secondary subnet.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: Unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+        --dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --no-dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+        --secondary-subnet-id=!: The ID of the secondary subnet.
+        --tag-specifications=:
+            description: The tags to assign to the virtual edge network gateway route table association.
+            nargs: -1
+        --virtual-edge-network-gateway-route-table-id=!: The ID of the virtual edge network gateway route table.
+    - name: create-virtual-edge-network-gateway-routes
+      description: Creates one or more static routes in a virtual edge network gateway route table.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --no-dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+        --routes=!:
+            description: The routes to create.
+            nargs: -1
+        --virtual-edge-network-gateway-route-table-id=!: The ID of the virtual edge network gateway route table.
+    - name: create-virtual-edge-network-route-server-peer
+      description: Creates a virtual edge network route server peer in a secondary subnet.
+      flags:
+        --amazon-side-asn=!: The autonomous system number (ASN) for the Amazon side of the BGP session.
+        --bgp-options=!: The BGP options for the route server peer.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: Unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+        --dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --ipv4-peer-address-range=: The IPv4 CIDR block of the instance IP addresses that are authorized to establish BGP sessions with the route server endpoint.
+        --ipv6-peer-address-range=: The IPv6 CIDR block of the instance IP addresses that are authorized to establish BGP sessions with the route server endpoint.
+        --no-dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+        --route-server-endpoint=: The route server endpoint in the secondary subnet to peer with.
+        --secondary-subnet-id=!: The ID of the secondary subnet in which to create the route server peer.
+        --tag-specifications=:
+            description: The tags to assign to the route server peer.
+            nargs: -1
+      completion:
+        flag:
+            route-server-endpoint:
+                - endpoint-1
+                - endpoint-2
     - name: create-volume
       description: Creates an EBS volume that can be attached to an instance in the same Availability Zone.
       flags:
@@ -3733,6 +3897,38 @@ commands:
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
         --no-dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
         --secondary-network-id=!: The ID of the secondary network.
+    - name: delete-secondary-network-acl
+      description: Deletes a secondary network ACL.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: Unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+        --dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --no-dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+        --secondary-network-acl-id=!: The ID of the secondary network ACL.
+    - name: delete-secondary-network-acl-association
+      description: Deletes an association between a secondary network ACL and a secondary subnet.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: Unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+        --dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --no-dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+        --secondary-network-acl-association-id=!: The ID of the secondary network ACL association.
+    - name: delete-secondary-network-acl-entries
+      description: Deletes one or more entries from a secondary network ACL.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+        --entries=:
+            description: The entries to delete.
+            nargs: -1
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --no-dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+        --secondary-network-acl-id=!: The ID of the secondary network ACL.
     - name: delete-secondary-subnet
       description: Deletes a secondary subnet.
       flags:
@@ -4026,6 +4222,72 @@ commands:
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
         --no-dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
         --verified-access-trust-provider-id=!: The ID of the Verified Access trust provider.
+    - name: delete-virtual-edge-network-gateway
+      description: Deletes a virtual edge network gateway.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: Unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+        --dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --no-dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+        --virtual-edge-network-gateway-id=!: The ID of the virtual edge network gateway.
+    - name: delete-virtual-edge-network-gateway-allowed-advertisement
+      description: Deletes an allowed advertisement from a virtual edge network gateway.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --ipv4-cidr-block=: The IPv4 CIDR block of the allowed advertisement.
+        --ipv6-cidr-block=: The IPv6 CIDR block of the allowed advertisement.
+        --no-dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+        --virtual-edge-network-gateway-id=!: The ID of the virtual edge network gateway.
+    - name: delete-virtual-edge-network-gateway-route-table
+      description: Deletes a virtual edge network gateway route table.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: Unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+        --dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --no-dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+        --virtual-edge-network-gateway-route-table-id=!: The ID of the virtual edge network gateway route table.
+    - name: delete-virtual-edge-network-gateway-route-table-association
+      description: Deletes an association between a virtual edge network gateway route table and a secondary subnet.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: Unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+        --dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --no-dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+        --virtual-edge-network-gateway-route-table-association-id=!: The ID of the virtual edge network gateway route table association.
+    - name: delete-virtual-edge-network-gateway-routes
+      description: Deletes one or more static routes from a virtual edge network gateway route table.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --ipv4-destination-cidr-blocks=:
+            description: The IPv4 destination CIDR blocks of the routes to delete.
+            nargs: -1
+        --ipv6-destination-cidr-blocks=:
+            description: The IPv6 destination CIDR blocks of the routes to delete.
+            nargs: -1
+        --no-dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+        --virtual-edge-network-gateway-route-table-id=!: The ID of the virtual edge network gateway route table.
+    - name: delete-virtual-edge-network-route-server-peer
+      description: Deletes a virtual edge network route server peer.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: Unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+        --dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --no-dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+        --virtual-edge-network-route-server-peer-id=!: The ID of the route server peer.
     - name: delete-volume
       description: Deletes the specified EBS volume.
       flags:
@@ -8116,6 +8378,60 @@ commands:
             description: The IDs of the secondary interfaces.
             nargs: -1
         --starting-token=: A token to specify where to start paginating.
+    - name: describe-secondary-network-acl-associations
+      description: Describes one or more secondary network ACL associations.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+        --filters=:
+            description: The filters.
+            nargs: -1
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of results to return with a single call.
+        --next-token=: The token for the next page of results.
+        --no-dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+        --page-size=: The size of each page to get in the AWS service call.
+        --secondary-network-acl-association-ids=:
+            description: The IDs of the secondary network ACL associations.
+            nargs: -1
+        --starting-token=: A token to specify where to start paginating.
+    - name: describe-secondary-network-acl-entries
+      description: Describes the entries in your secondary network ACLs.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+        --filters=:
+            description: The filters.
+            nargs: -1
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of results to return with a single call.
+        --next-token=: The token for the next page of results.
+        --no-dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+        --page-size=: The size of each page to get in the AWS service call.
+        --starting-token=: A token to specify where to start paginating.
+    - name: describe-secondary-network-acls
+      description: Describes one or more secondary network ACLs.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+        --filters=:
+            description: The filters.
+            nargs: -1
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of results to return with a single call.
+        --next-token=: The token for the next page of results.
+        --no-dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+        --page-size=: The size of each page to get in the AWS service call.
+        --secondary-network-acl-ids=:
+            description: The IDs of the secondary network ACLs.
+            nargs: -1
+        --starting-token=: A token to specify where to start paginating.
     - name: describe-secondary-networks
       description: Describes one or more secondary networks.
       flags:
@@ -8877,6 +9193,148 @@ commands:
         --starting-token=: A token to specify where to start paginating.
         --verified-access-trust-provider-ids=:
             description: The IDs of the Verified Access trust providers.
+            nargs: -1
+    - name: describe-virtual-edge-network-gateway-allowed-advertisements
+      description: Describes the allowed advertisements for your virtual edge network gateways.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+        --filters=:
+            description: The filters.
+            nargs: -1
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of results to return with a single call.
+        --next-token=: The token for the next page of results.
+        --no-dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+        --page-size=: The size of each page to get in the AWS service call.
+        --starting-token=: A token to specify where to start paginating.
+    - name: describe-virtual-edge-network-gateway-route-table-associations
+      description: Describes one or more virtual edge network gateway route table associations.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+        --filters=:
+            description: The filters.
+            nargs: -1
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of results to return with a single call.
+        --next-token=: The token for the next page of results.
+        --no-dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+        --page-size=: The size of each page to get in the AWS service call.
+        --starting-token=: A token to specify where to start paginating.
+        --virtual-edge-network-gateway-route-table-association-ids=:
+            description: The IDs of the virtual edge network gateway route table associations.
+            nargs: -1
+    - name: describe-virtual-edge-network-gateway-route-table-fib
+      description: Describes the forwarding information base (FIB) of a virtual edge network gateway route table.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+        --filters=:
+            description: The filters.
+            nargs: -1
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of results to return with a single call.
+        --next-token=: The token for the next page of results.
+        --no-dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+        --page-size=: The size of each page to get in the AWS service call.
+        --starting-token=: A token to specify where to start paginating.
+        --virtual-edge-network-gateway-route-table-id=!: The ID of the virtual edge network gateway route table.
+    - name: describe-virtual-edge-network-gateway-route-table-rib
+      description: Describes the routing information base (RIB) of a virtual edge network gateway route table.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+        --filters=:
+            description: The filters.
+            nargs: -1
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of results to return with a single call.
+        --next-token=: The token for the next page of results.
+        --no-dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+        --page-size=: The size of each page to get in the AWS service call.
+        --starting-token=: A token to specify where to start paginating.
+        --virtual-edge-network-gateway-route-table-id=!: The ID of the virtual edge network gateway route table.
+    - name: describe-virtual-edge-network-gateway-route-tables
+      description: Describes one or more virtual edge network gateway route tables.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+        --filters=:
+            description: The filters.
+            nargs: -1
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of results to return with a single call.
+        --next-token=: The token for the next page of results.
+        --no-dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+        --page-size=: The size of each page to get in the AWS service call.
+        --starting-token=: A token to specify where to start paginating.
+        --virtual-edge-network-gateway-route-table-ids=:
+            description: The IDs of the virtual edge network gateway route tables.
+            nargs: -1
+    - name: describe-virtual-edge-network-gateway-routes
+      description: Describes the static routes in your virtual edge network gateway route tables.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+        --filters=:
+            description: The filters.
+            nargs: -1
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of results to return with a single call.
+        --next-token=: The token for the next page of results.
+        --no-dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+        --page-size=: The size of each page to get in the AWS service call.
+        --starting-token=: A token to specify where to start paginating.
+    - name: describe-virtual-edge-network-gateways
+      description: Describes one or more virtual edge network gateways.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+        --filters=:
+            description: The filters.
+            nargs: -1
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of results to return with a single call.
+        --next-token=: The token for the next page of results.
+        --no-dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+        --page-size=: The size of each page to get in the AWS service call.
+        --starting-token=: A token to specify where to start paginating.
+        --virtual-edge-network-gateway-ids=:
+            description: The IDs of the virtual edge network gateways.
+            nargs: -1
+    - name: describe-virtual-edge-network-route-server-peers
+      description: Describes one or more virtual edge network route server peers.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+        --filters=:
+            description: The filters.
+            nargs: -1
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of results to return with a single call.
+        --next-token=: The token for the next page of results.
+        --no-dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+        --page-size=: The size of each page to get in the AWS service call.
+        --starting-token=: A token to specify where to start paginating.
+        --virtual-edge-network-route-server-peer-ids=:
+            description: The IDs of the route server peers.
             nargs: -1
     - name: describe-volume-attribute
       description: Describes the specified attribute of the specified volume.
@@ -13450,6 +13908,15 @@ commands:
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
         --no-dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
         --transit-gateway-attachment-id=!: The ID of the transit gateway peering attachment.
+    - name: reject-transit-gateway-sse-connect-attachment
+      description: Rejects an SSE Connect attachment to a transit gateway.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --no-dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+        --transit-gateway-attachment-id=!: The ID of the SSE Connect attachment to reject.
     - name: reject-transit-gateway-vpc-attachment
       description: Rejects a request to attach a VPC to a transit gateway.
       flags:
@@ -16163,6 +16630,82 @@ commands:
             --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
             --instance-id=!: The ID of the Windows instance.
             --no-dry-run: Checks whether you have the required permissions for the operation, without actually making the request, and provides an error response.
+        - name: secondary-network-acl-association-create-complete
+          description: Describes one or more secondary network ACL associations.
+          flags:
+            --cli-input-json=: Read arguments from the JSON string provided.
+            --cli-input-yaml=: Read arguments from the YAML string provided.
+            --dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+            --filters=:
+                description: The filters.
+                nargs: -1
+            --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+            --max-items=: The  total number of items to return in the command's output.
+            --max-results=: The maximum number of results to return with a single call.
+            --next-token=: The token for the next page of results.
+            --no-dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+            --page-size=: The size of each page to get in the AWS service call.
+            --secondary-network-acl-association-ids=:
+                description: The IDs of the secondary network ACL associations.
+                nargs: -1
+            --starting-token=: A token to specify where to start paginating.
+        - name: secondary-network-acl-association-delete-complete
+          description: Describes one or more secondary network ACL associations.
+          flags:
+            --cli-input-json=: Read arguments from the JSON string provided.
+            --cli-input-yaml=: Read arguments from the YAML string provided.
+            --dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+            --filters=:
+                description: The filters.
+                nargs: -1
+            --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+            --max-items=: The  total number of items to return in the command's output.
+            --max-results=: The maximum number of results to return with a single call.
+            --next-token=: The token for the next page of results.
+            --no-dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+            --page-size=: The size of each page to get in the AWS service call.
+            --secondary-network-acl-association-ids=:
+                description: The IDs of the secondary network ACL associations.
+                nargs: -1
+            --starting-token=: A token to specify where to start paginating.
+        - name: secondary-network-acl-create-complete
+          description: Describes one or more secondary network ACLs.
+          flags:
+            --cli-input-json=: Read arguments from the JSON string provided.
+            --cli-input-yaml=: Read arguments from the YAML string provided.
+            --dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+            --filters=:
+                description: The filters.
+                nargs: -1
+            --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+            --max-items=: The  total number of items to return in the command's output.
+            --max-results=: The maximum number of results to return with a single call.
+            --next-token=: The token for the next page of results.
+            --no-dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+            --page-size=: The size of each page to get in the AWS service call.
+            --secondary-network-acl-ids=:
+                description: The IDs of the secondary network ACLs.
+                nargs: -1
+            --starting-token=: A token to specify where to start paginating.
+        - name: secondary-network-acl-delete-complete
+          description: Describes one or more secondary network ACLs.
+          flags:
+            --cli-input-json=: Read arguments from the JSON string provided.
+            --cli-input-yaml=: Read arguments from the YAML string provided.
+            --dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+            --filters=:
+                description: The filters.
+                nargs: -1
+            --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+            --max-items=: The  total number of items to return in the command's output.
+            --max-results=: The maximum number of results to return with a single call.
+            --next-token=: The token for the next page of results.
+            --no-dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+            --page-size=: The size of each page to get in the AWS service call.
+            --secondary-network-acl-ids=:
+                description: The IDs of the secondary network ACLs.
+                nargs: -1
+            --starting-token=: A token to specify where to start paginating.
         - name: secondary-network-create-complete
           description: Describes one or more secondary networks.
           flags:
@@ -16417,6 +16960,158 @@ commands:
             --no-include-managed-resources: Indicates whether to include managed resources in the output.
             --page-size=: The size of each page to get in the AWS service call.
             --starting-token=: A token to specify where to start paginating.
+        - name: virtual-edge-network-gateway-create-complete
+          description: Describes one or more virtual edge network gateways.
+          flags:
+            --cli-input-json=: Read arguments from the JSON string provided.
+            --cli-input-yaml=: Read arguments from the YAML string provided.
+            --dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+            --filters=:
+                description: The filters.
+                nargs: -1
+            --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+            --max-items=: The  total number of items to return in the command's output.
+            --max-results=: The maximum number of results to return with a single call.
+            --next-token=: The token for the next page of results.
+            --no-dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+            --page-size=: The size of each page to get in the AWS service call.
+            --starting-token=: A token to specify where to start paginating.
+            --virtual-edge-network-gateway-ids=:
+                description: The IDs of the virtual edge network gateways.
+                nargs: -1
+        - name: virtual-edge-network-gateway-delete-complete
+          description: Describes one or more virtual edge network gateways.
+          flags:
+            --cli-input-json=: Read arguments from the JSON string provided.
+            --cli-input-yaml=: Read arguments from the YAML string provided.
+            --dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+            --filters=:
+                description: The filters.
+                nargs: -1
+            --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+            --max-items=: The  total number of items to return in the command's output.
+            --max-results=: The maximum number of results to return with a single call.
+            --next-token=: The token for the next page of results.
+            --no-dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+            --page-size=: The size of each page to get in the AWS service call.
+            --starting-token=: A token to specify where to start paginating.
+            --virtual-edge-network-gateway-ids=:
+                description: The IDs of the virtual edge network gateways.
+                nargs: -1
+        - name: virtual-edge-network-gateway-route-table-association-create-complete
+          description: Describes one or more virtual edge network gateway route table associations.
+          flags:
+            --cli-input-json=: Read arguments from the JSON string provided.
+            --cli-input-yaml=: Read arguments from the YAML string provided.
+            --dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+            --filters=:
+                description: The filters.
+                nargs: -1
+            --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+            --max-items=: The  total number of items to return in the command's output.
+            --max-results=: The maximum number of results to return with a single call.
+            --next-token=: The token for the next page of results.
+            --no-dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+            --page-size=: The size of each page to get in the AWS service call.
+            --starting-token=: A token to specify where to start paginating.
+            --virtual-edge-network-gateway-route-table-association-ids=:
+                description: The IDs of the virtual edge network gateway route table associations.
+                nargs: -1
+        - name: virtual-edge-network-gateway-route-table-association-delete-complete
+          description: Describes one or more virtual edge network gateway route table associations.
+          flags:
+            --cli-input-json=: Read arguments from the JSON string provided.
+            --cli-input-yaml=: Read arguments from the YAML string provided.
+            --dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+            --filters=:
+                description: The filters.
+                nargs: -1
+            --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+            --max-items=: The  total number of items to return in the command's output.
+            --max-results=: The maximum number of results to return with a single call.
+            --next-token=: The token for the next page of results.
+            --no-dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+            --page-size=: The size of each page to get in the AWS service call.
+            --starting-token=: A token to specify where to start paginating.
+            --virtual-edge-network-gateway-route-table-association-ids=:
+                description: The IDs of the virtual edge network gateway route table associations.
+                nargs: -1
+        - name: virtual-edge-network-gateway-route-table-create-complete
+          description: Describes one or more virtual edge network gateway route tables.
+          flags:
+            --cli-input-json=: Read arguments from the JSON string provided.
+            --cli-input-yaml=: Read arguments from the YAML string provided.
+            --dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+            --filters=:
+                description: The filters.
+                nargs: -1
+            --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+            --max-items=: The  total number of items to return in the command's output.
+            --max-results=: The maximum number of results to return with a single call.
+            --next-token=: The token for the next page of results.
+            --no-dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+            --page-size=: The size of each page to get in the AWS service call.
+            --starting-token=: A token to specify where to start paginating.
+            --virtual-edge-network-gateway-route-table-ids=:
+                description: The IDs of the virtual edge network gateway route tables.
+                nargs: -1
+        - name: virtual-edge-network-gateway-route-table-delete-complete
+          description: Describes one or more virtual edge network gateway route tables.
+          flags:
+            --cli-input-json=: Read arguments from the JSON string provided.
+            --cli-input-yaml=: Read arguments from the YAML string provided.
+            --dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+            --filters=:
+                description: The filters.
+                nargs: -1
+            --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+            --max-items=: The  total number of items to return in the command's output.
+            --max-results=: The maximum number of results to return with a single call.
+            --next-token=: The token for the next page of results.
+            --no-dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+            --page-size=: The size of each page to get in the AWS service call.
+            --starting-token=: A token to specify where to start paginating.
+            --virtual-edge-network-gateway-route-table-ids=:
+                description: The IDs of the virtual edge network gateway route tables.
+                nargs: -1
+        - name: virtual-edge-network-route-server-peer-create-complete
+          description: Describes one or more virtual edge network route server peers.
+          flags:
+            --cli-input-json=: Read arguments from the JSON string provided.
+            --cli-input-yaml=: Read arguments from the YAML string provided.
+            --dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+            --filters=:
+                description: The filters.
+                nargs: -1
+            --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+            --max-items=: The  total number of items to return in the command's output.
+            --max-results=: The maximum number of results to return with a single call.
+            --next-token=: The token for the next page of results.
+            --no-dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+            --page-size=: The size of each page to get in the AWS service call.
+            --starting-token=: A token to specify where to start paginating.
+            --virtual-edge-network-route-server-peer-ids=:
+                description: The IDs of the route server peers.
+                nargs: -1
+        - name: virtual-edge-network-route-server-peer-delete-complete
+          description: Describes one or more virtual edge network route server peers.
+          flags:
+            --cli-input-json=: Read arguments from the JSON string provided.
+            --cli-input-yaml=: Read arguments from the YAML string provided.
+            --dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+            --filters=:
+                description: The filters.
+                nargs: -1
+            --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+            --max-items=: The  total number of items to return in the command's output.
+            --max-results=: The maximum number of results to return with a single call.
+            --next-token=: The token for the next page of results.
+            --no-dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+            --page-size=: The size of each page to get in the AWS service call.
+            --starting-token=: A token to specify where to start paginating.
+            --virtual-edge-network-route-server-peer-ids=:
+                description: The IDs of the route server peers.
+                nargs: -1
         - name: volume-available
           description: Describes the specified EBS volumes or all of your EBS volumes.
           flags:

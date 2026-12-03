@@ -2318,7 +2318,10 @@ commands:
     - name: delete-resource-policy
       description: Deletes a specified policy.
       documentation:
-        command: Deletes a specified policy.
+        command: |-
+            Deletes a specified policy.
+
+            To restrict who can delete the Data Catalog resource policy, use a `Deny` statement for `glue:DeleteResourcePolicy` in an identity-based policy or a service control policy (SCP), not in the Data Catalog resource policy. This prevents a resource policy from blocking its own removal.
         flag:
             cli-input-json: |-
                 Reads arguments from the JSON string provided.
@@ -2850,6 +2853,26 @@ commands:
         command: The name of the Catalog to retrieve. This should be all lowercase.
         flag:
             catalog-id: The ID of the parent catalog in which the catalog resides. If none is provided, the Amazon Web Services Account Number is used by default.
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+    - name: get-catalog-discovery
+      description: Retrieves the catalog discovery mode for the Glue Data Catalog in your account, and any problems with the last change to it.
+      documentation:
+        command: Retrieves the catalog discovery mode for the Glue Data Catalog in your account, and any problems with the last change to it.
+        flag:
             cli-input-json: |-
                 Reads arguments from the JSON string provided.
                 The JSON string follows the  format  provided  by --generate-cli-skeleton.
@@ -4030,6 +4053,27 @@ commands:
                 This is the NextToken from a previously truncated response.
 
                 For usage examples, see Pagination in the AWS Command Line Interface User Guide.
+    - name: get-lineage-node
+      description: Retrieves a lineage node from the Glue Data Catalog, with the nodes immediately upstream and downstream of it.
+      documentation:
+        command: Retrieves a lineage node from the Glue Data Catalog, with the nodes immediately upstream and downstream of it. A node represents one dataset or one run in the lineage graph.
+        flag:
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            identifier: The identifier of the lineage node that you want to get. Both a lineage node identifier and the `SourceIdentifier` of the lineage node are supported.
     - name: get-mapping
       description: Creates mappings.
       documentation:
@@ -4738,6 +4782,27 @@ commands:
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
             id: The ID of the session.
+    - name: get-system-table
+      description: Retrieves the status and configuration of a single Glue system table for the account in the current Region.
+      documentation:
+        command: Retrieves the status and configuration of a single Glue system table for the account in the current Region.
+        flag:
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            system-table-type: The type of the system table to retrieve. Valid values are `GLUE_JOB_RUNS` and `GLUE_SESSIONS`.
     - name: get-table
       description: Retrieves the `Table` definition in a Data Catalog for a specified table.
       documentation:
@@ -6629,6 +6694,27 @@ commands:
             integration-config: The configuration settings for the integration. Currently, only the RefreshInterval can be modified.
             integration-identifier: The Amazon Resource Name (ARN) for the integration.
             integration-name: A unique name for an integration in Glue.
+    - name: post-lineage-event
+      description: Publishes a lineage event to the Glue Data Catalog.
+      documentation:
+        command: Publishes a lineage event to the Glue Data Catalog. The event describes a run and the datasets that it reads and writes. Glue uses the event to build the lineage graph that you retrieve with `GetLineageNode`.
+        flag:
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            event: The lineage event that you want to post, in OpenLineage format. Supported event types are run events and dataset events.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
     - name: publish-data-quality-result-v2
       description: This operation is intended for internal use.
       documentation:
@@ -6722,6 +6808,30 @@ commands:
                 This may  not  be  specified  along with --cli-input-yaml.
             item-identifier: The identifier of the item within the iterable form. Required when `iterableFormName` is specified.
             iterable-form-name: The name of the iterable form. When specified along with `itemIdentifier`, the attachment targets an item within the iterable form rather than the asset itself.
+    - name: put-catalog-discovery
+      description: Turns business context and search on or off for the Glue Data Catalog in your account.
+      documentation:
+        command: |-
+            Turns business context and search on or off for the Glue Data Catalog in your account. Set `Mode` to `OPTED_IN` to turn it on, or to `OPTED_OUT` to turn it off.
+
+            A call with the mode that is already set has no effect, unless the last change failed. In that case the call runs the change again. If an earlier change is still in progress, the call fails with a `ConflictException`.
+        flag:
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            mode: The catalog discovery mode to set. Valid values are `OPTED_IN` and `OPTED_OUT`. This field is required.
     - name: put-data-catalog-encryption-settings
       description: Sets the security configuration for a specified catalog.
       documentation:
@@ -6763,9 +6873,11 @@ commands:
                 It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
             client-token: A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+            data-quality: The export setting for data quality results. Set `S3TablesExport` to `ENABLED` to start exporting Glue Data Quality results to tables in the same `aws-catalog` table bucket and with the same encryption configuration as the catalog metadata export, or to `DISABLED` to stop exporting. Results produced before the export is enabled are not exported.
             generate-cli-skeleton: |-
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
+            lineage: The export setting for lineage events. Set `S3TablesExport` to `ENABLED` to start exporting lineage events to the `lineage.events` table in the same `aws-catalog` table bucket and with the same encryption configuration as the catalog metadata export, or to `DISABLED` to stop exporting.
             s3-tables-configuration: The S3 Tables configuration for the export. The encryption configuration applies only when Glue creates the table bucket that holds the exported catalog metadata. If not specified, the default encryption settings are used.
     - name: put-data-quality-profile-annotation
       description: Annotate all datapoints for a Profile.
@@ -8625,6 +8737,30 @@ commands:
             provider: 'The provider for the remote repository. Possible values: GITHUB, AWS\_CODE\_COMMIT, GITLAB, BITBUCKET.'
             repository-name: The name of the remote repository that contains the job artifacts. For BitBucket providers, `RepositoryName` should include `WorkspaceName`. Use the format `<WorkspaceName>/<RepositoryName>`.
             repository-owner: The owner of the remote repository that contains the job artifacts.
+    - name: update-system-table
+      description: Updates the status of a single Glue system table for the account in the current Region.
+      documentation:
+        command: Updates the status of a single Glue system table for the account in the current Region. Provisioning happens asynchronously; use `GetSystemTable` to retrieve the resulting state of the table.
+        flag:
+            action: The action to perform on the system table. Valid values are `ENABLE` and `DISABLE`.
+            additional-configuration: A map of additional configuration properties to apply to the system table.
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            encryption-configuration: The encryption configuration to apply to the system table. This field is valid only when `Action` is `ENABLE`. If you don't specify it, the table is encrypted using `SSE_S3`.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            system-table-type: The type of the system table to update. Valid values are `GLUE_JOB_RUNS` and `GLUE_SESSIONS`.
     - name: update-table
       description: Updates a metadata table in the Data Catalog.
       documentation:

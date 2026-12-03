@@ -59,13 +59,20 @@ commands:
             logging-configuration: The configuration for workflow logging. Specifies the CloudWatch log group where workflow execution logs are stored. Amazon Managed Workflows for Apache Airflow Serverless automatically exports worker logs and task-level information to the specified log group in your account using remote logging functionality. This provides comprehensive observability for debugging and monitoring workflow execution across the distributed, serverless environment.
             name: The name of the workflow. You must use unique workflow names within your Amazon Web Services account. The service generates a unique identifier that is appended to ensure temporal uniqueness across the account lifecycle.
             network-configuration: Network configuration for the workflow execution environment, including VPC security groups and subnets for secure network access. When specified, Amazon Managed Workflows for Apache Airflow Serverless deploys ECS worker tasks in your customer VPC to provide secure connectivity to your resources. If not specified, tasks run in the service's default worker VPC with network isolation from other customers. This configuration enables secure access to VPC-only resources like RDS databases or private endpoints.
+            on-behalf-of: |-
+                Specifies whether scheduled runs of the workflow carry your identity context in addition to the execution role. Identity context is information about your user identity that Amazon Web Services propagates with your credentials, for example when you sign in through IAM Identity Center. Specify one of the following values:
+
+                - `EXECUTION_ROLE` – If you specify this value, scheduled runs use only the execution role that you specify in `RoleArn`. This is the default value.
+                - `ORIGIN_IDENTITY` – If you specify this value, scheduled runs use the execution role that you specify in `RoleArn`, with your identity context attached. To use this value, the workflow definition must include a schedule. The credentials that you sign the request with must also include identity context.
+
+                If you don't specify this parameter, scheduled runs use `EXECUTION_ROLE`.
             role-arn: The Amazon Resource Name (ARN) of the IAM role that Amazon Managed Workflows for Apache Airflow Serverless assumes when executing the workflow. This role must have the necessary permissions to access the required Amazon Web Services services and resources that your workflow tasks will interact with. The role is used for task execution in the isolated, multi-tenant environment and should follow the principle of least privilege. Amazon Managed Workflows for Apache Airflow Serverless validates role access during workflow creation but runtime permission checks are performed by the target services.
             tags: A map of tags to assign to the workflow resource. Tags are key-value pairs that are used for resource organization and cost allocation.
             trigger-mode: The trigger mode for the workflow execution.
     - name: delete-workflow
-      description: Deletes a workflow and all its versions.
+      description: Deletes a workflow.
       documentation:
-        command: Deletes a workflow and all its versions. This operation permanently removes the workflow and cannot be undone. Amazon Managed Workflows for Apache Airflow Serverless ensures that all associated resources are properly cleaned up, including stopping any running executions, removing scheduled triggers, and cleaning up execution history. The deletion process respects the multi-tenant isolation boundaries and ensures that no residual data or configurations remain that could affect other customers or workflows.
+        command: Deletes a workflow. By default, this operation deletes the workflow and all of its versions. To delete only a specific version, provide the `WorkflowVersion` parameter. This operation is permanent and can't be undone.
         flag:
             cli-input-json: |-
                 Reads arguments from the JSON string provided.
@@ -461,6 +468,13 @@ commands:
                 This may  not  be  specified  along with --cli-input-yaml.
             logging-configuration: Updated logging configuration for the workflow.
             network-configuration: Updated network configuration for the workflow execution environment.
+            on-behalf-of: |-
+                Specifies whether scheduled runs of the new workflow version carry your identity context in addition to the execution role. Identity context is information about your user identity that Amazon Web Services propagates with your credentials, for example when you sign in through IAM Identity Center. Specify one of the following values:
+
+                - `EXECUTION_ROLE` – If you specify this value, scheduled runs use only the execution role that you specify in `RoleArn`.
+                - `ORIGIN_IDENTITY` – If you specify this value, scheduled runs use the execution role that you specify in `RoleArn`, with your identity context attached. To use this value, the workflow definition must include a schedule. The credentials that you sign the request with must also include identity context.
+
+                If you don't specify this parameter, the new workflow version uses `EXECUTION_ROLE`, and its scheduled runs no longer carry your identity context. To keep your identity context attached to scheduled runs, specify `ORIGIN_IDENTITY` again. Scheduled runs of the new version then carry the identity context from your update request.
             role-arn: The Amazon Resource Name (ARN) of the IAM role that Amazon Managed Workflows for Apache Airflow Serverless assumes when it executes the updated workflow.
             trigger-mode: The trigger mode for the workflow execution.
             workflow-arn: The Amazon Resource Name (ARN) of the workflow you want to update.

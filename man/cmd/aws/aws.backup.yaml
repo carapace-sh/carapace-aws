@@ -211,6 +211,44 @@ commands:
             recovery-point-selection: The criteria to assign a set of resources, such as resource types or backup vaults.
             tags: 'Optional tags to include. A tag is a key-value pair you can use to manage, filter, and search for your resources. Allowed characters include UTF-8 letters, numbers, spaces, and the following characters: + - = . _ : /.'
             title: The title of the legal hold.
+    - name: create-local-backup-vault
+      description: Creates a local backup vault for a backup appliance.
+      documentation:
+        command: |-
+            Creates a local backup vault for a backup appliance. A local backup vault represents, in the Amazon Web Services Cloud, the backup storage on a backup appliance that runs in your own environment. Recovery points in a local backup vault are stored on the appliance.
+
+            Resources that you register with a backup appliance always back up to the appliance's local backup vault. To store those recovery points in the Amazon Web Services Cloud, copy them to a backup vault or a logically air-gapped backup vault.
+
+            Each backup appliance can have one local backup vault. A local backup vault must be encrypted with a customer managed KMS key, and you can't change the key after you create the vault.
+
+            Do not include sensitive data, such as passport numbers, in the name of a backup vault.
+        flag:
+            appliance-arn: The Amazon Resource Name (ARN) of the backup appliance to associate with the local backup vault. The appliance must be activated and exist in the same account and Region. You cannot create a local backup vault for an appliance that is pending activation or being deleted.
+            backup-vault-name: The name of the local backup vault. The local backup vault represents, in the Amazon Web Services Cloud, the backup storage on the backup appliance. Recovery points in a local backup vault are stored on the appliance, not in the Amazon Web Services Cloud. Backup vault names are unique to the account used to create them and the Amazon Web Services Region where they are created. They consist of letters, numbers, and hyphens.
+            backup-vault-tags: The tags to assign to the local backup vault.
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            creator-request-id: |-
+                A unique string that identifies the request and allows failed requests to be retried without the risk of running the operation twice. This parameter is optional.
+
+                If used, this parameter must contain 1 to 50 alphanumeric or '-\_.' characters.
+            encryption-key-arn: |-
+                The ARN of the customer managed KMS key that is used to encrypt backups in the local backup vault; for example, `arn:aws:kms:us-west-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`.
+
+                A local backup vault can't use an Amazon Web Services owned key. You can't change the key after the vault is created.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
     - name: create-logically-air-gapped-backup-vault
       description: Creates a logical container to where backups may be copied.
       documentation:
@@ -3100,6 +3138,10 @@ commands:
             generate-cli-skeleton: |-
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
+            reports-in-s3: |-
+                The configuration for delivering file-level error reports to an Amazon S3 bucket. A file-level error report lists the individual files that Backup could not back up or restore during a job.
+
+                This parameter is supported only for local backup vaults.
             sns-topic-arn: The Amazon Resource Name (ARN) that specifies the topic for a backup vault’s events; for example, `arn:aws:sns:us-west-2:111122223333:MyVaultTopic`.
     - name: put-restore-validation-result
       description: This request allows you to send your independent self-run restore test validation results.

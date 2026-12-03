@@ -1,0 +1,767 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+name: appmonetization
+description: AWS App Monetization
+commands:
+    - name: archive-metric
+      description: Archives a metric, removing its definition from the app's draft configuration.
+      flags:
+        --app-id=!: The ID of the app.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --metric-id=!: The ID of the metric to archive.
+    - name: archive-plan
+      description: Archives a plan, removing it from the app's draft configuration so that it can no longer be subscribed to.
+      flags:
+        --app-id=!: The ID of the app.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --plan-id=!: The identifier of the plan.
+    - name: cancel-subscription
+      description: Cancels a user's subscription at the end of the current billing period.
+      flags:
+        --app-id=!: The ID of the app.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --effective-at=!: The subscription's current effective time, as returned by GetSubscription, used as an optimistic-concurrency check.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --scope=!: Required.
+        --user-id=!: An opaque identifier that you assign to an end user.
+      completion:
+        flag:
+            scope:
+                - sandbox
+                - live
+    - name: create-app
+      description: Creates an app.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: A unique, case-sensitive identifier to ensure that the operation completes no more than one time.
+        --cost-tracking=: 'Optional cost-tracking configuration: the IAM role AWS App Monetization uses to track this app''s AWS costs.'
+        --description=: A longer description of what the app does.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --name=!: A human-readable display name for the app.
+        --tags=: Optional tags to add to the app when it is created.
+    - name: create-app-payment-registration
+      description: Creates a hosted URL that an app owner uses to register payment and tax details.
+      flags:
+        --app-id=!: The ID of the app being registered for payment.
+        --business-type=: Whether the seller is an individual or a registered business.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: A unique, case-sensitive identifier to ensure that the operation completes no more than one time.
+        --developer-address=: Your business address.
+        --display-name=: Customer-facing name (doing-business-as) shown to buyers on invoices, distinct from legalName.
+        --email=: Your primary contact email for this registration, distinct from supportEmail (the address shown to customers).
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --invoice-logo=: 'Logo printed on the seller''s invoices: raw PNG or JPEG bytes, up to 100 KiB.'
+        --legal-name=: Your registered legal name.
+        --refresh-url=!: The URL the seller's browser is redirected to if the hosted registration session expires.
+        --return-url=!: The URL the seller's browser is redirected to after completing hosted registration.
+        --scope=!: Required.
+        --support-email=: Your support email address, displayed in the invoice footer.
+        --support-phone=: Customer-facing support phone number shown to buyers on invoices.
+        --tax-registration-number=: Your tax registration number (for example, VAT, GST, or EIN).
+        --tax-registrations=:
+            description: The jurisdictions where the seller is registered to collect tax.
+            nargs: -1
+      completion:
+        flag:
+            business-type:
+                - INDIVIDUAL
+                - REGISTERED_BUSINESS
+            scope:
+                - sandbox
+                - live
+    - name: create-billing-portal-session
+      description: Opens the AWS App Monetization hosted customer billing portal for a user.
+      flags:
+        --app-id=!: The ID of the app the portal is for.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: A unique, case-sensitive identifier to ensure that the operation completes no more than one time.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --refresh-url=!: A URL in your app.
+        --return-url=!: A URL in your app.
+        --scope=!: Required.
+        --session-duration-seconds=: The lifetime of the hosted session, in seconds, counted from this call.
+        --user-id=!: The ID of the end user the portal is for.
+      completion:
+        flag:
+            scope:
+                - sandbox
+                - live
+    - name: create-metric
+      description: Creates a usage metric definition for an app.
+      flags:
+        --app-id=!: The ID of the app the metric belongs to.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: A unique, case-sensitive identifier to ensure that the operation completes no more than one time.
+        --definition=!: 'The aggregation definition: filters, aggregation function, grouping, and period.'
+        --description=!: A description of what the metric measures.
+        --event-type=!: The event type this metric aggregates.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --name=!: A human-readable display name for the metric (for example, `Riddles Solved`).
+        --tags=: Optional tags to add to the metric when it is created.
+        --unit-name=!: The unit of measure for the metric (for example, "requests" or "tokens").
+    - name: create-one-time-checkout-session
+      description: Creates a checkout session for a one-time purchase of usage packs or add-ons against the user's current subscription, or against the app when the user has no subscription.
+      flags:
+        --app-id=!: The ID of the app the purchase is for.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: A unique, case-sensitive identifier to ensure that the operation completes no more than one time.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --items=!:
+            description: The purchasables to buy.
+            nargs: -1
+        --return-url=!: The URL the buyer's browser is sent to after they complete payment at checkout (the checkout page's success-redirect target).
+        --scope=!: Required.
+        --user-id=!: The ID of the end user making the purchase.
+      completion:
+        flag:
+            scope:
+                - sandbox
+                - live
+    - name: create-one-time-price
+      description: Creates a one-time price for an app.
+      flags:
+        --app-id=!: The ID of the app the one-time price belongs to.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: A unique, case-sensitive identifier to ensure that the operation completes no more than one time.
+        --definition=!: The definition of the one-time price to create, including its display name, price, metric, and credited capacity.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --tags=: Optional tags to add to the one-time price when it is created.
+    - name: create-plan
+      description: Creates a pricing plan for an app.
+      flags:
+        --app-id=!: The ID of the app the plan belongs to.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: A unique, case-sensitive identifier to ensure that the operation completes no more than one time.
+        --definition=!: The pricing and packaging definition for the plan.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --tags=: Optional tags to add to the plan when it is created.
+    - name: create-subscription-checkout-session
+      description: Subscribes a user to a plan or changes the user's current plan.
+      flags:
+        --app-id=!: The ID of the app the subscription is for.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: A unique, case-sensitive identifier to ensure that the operation completes no more than one time.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --plan-id=: The plan to subscribe to or change to.
+        --refresh-url=!: The URL the buyer's browser is sent to if they cancel or abandon the hosted checkout page without completing payment (the checkout page's cancel-redirect target).
+        --return-url=!: The URL the buyer's browser is sent to after they complete payment at checkout.
+        --scope=!: Required.
+        --session-duration-seconds=: The lifetime of the hosted session, in seconds, counted from this call.
+        --user-id=!: The ID of the end user being subscribed.
+      completion:
+        flag:
+            scope:
+                - sandbox
+                - live
+    - name: delete-app
+      description: Deletes an app.
+      flags:
+        --app-id=!: The ID of the app to delete.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --identifier=: The Amazon Resource Name (ARN) of the app.
+        --scope=: 'The environment to act on: live or sandbox.'
+      completion:
+        flag:
+            scope:
+                - sandbox
+                - live
+    - name: delete-one-time-price
+      description: Deletes a one-time price from an app.
+      flags:
+        --app-id=!: The ID of the app the one-time price belongs to.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: A unique, case-sensitive identifier to ensure that the operation completes no more than one time.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --one-time-price-id=!: The ID of the one-time price to delete.
+    - name: delete-third-party-cost
+      description: Removes a third-party cost.
+      flags:
+        --app-id=!: The ID of the app.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --cost-id=!: The ID of the cost to remove.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+    - name: get-app
+      description: Returns the details of an app.
+      flags:
+        --app-id=!: The ID of the app to read.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --identifier=: The Amazon Resource Name (ARN) of the app.
+        --scope=: 'The environment to act on: live or sandbox.'
+      completion:
+        flag:
+            scope:
+                - sandbox
+                - live
+    - name: get-app-infra-cost-summary
+      description: Returns infrastructure cost for an app, grouped by service (the default), user, or time.
+      flags:
+        --app-id=!: The ID of the app.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --cost-type=!: Specifies which cost data to return.
+        --ended-at=!: End of the reporting window.
+        --filter-by=: Filter constraints keyed by dimension.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --group-by=: The breakdown dimension.
+        --scope=!: Required.
+        --started-at=!: Start of the reporting window.
+      completion:
+        flag:
+            cost-type:
+                - ESTIMATE
+                - ACTUAL
+            group-by:
+                - SERVICE
+                - USER
+                - TIME
+            scope:
+                - sandbox
+                - live
+    - name: get-app-payment-registration
+      description: Returns the current payment registration status and seller profile for an app.
+      flags:
+        --app-id=!: The ID of the app.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --scope=!: Required.
+      completion:
+        flag:
+            scope:
+                - sandbox
+                - live
+    - name: get-app-revenue-summary
+      description: Returns billed revenue for an app for a billing period, grouped by plan.
+      flags:
+        --app-id=!: The ID of the app.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --filter-by=: Filter constraints keyed by dimension.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --group-by=: The breakdown dimension.
+        --period=: The billing period, in "YYYY-MM" form.
+        --scope=!: Required.
+      completion:
+        flag:
+            group-by:
+                - PLAN
+            scope:
+                - sandbox
+                - live
+    - name: get-app-subscription-summary
+      description: Returns subscription counts for an app, grouped by status (the default) or by plan.
+      flags:
+        --app-id=!: The ID of the app.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --filter-by=: Filter constraints keyed by dimension.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --group-by=: The breakdown dimension.
+        --scope=!: Required.
+      completion:
+        flag:
+            group-by:
+                - STATUS
+                - PLAN
+            scope:
+                - sandbox
+                - live
+    - name: get-app-usage-summary
+      description: Returns usage for an app, grouped by metric (the default), user, or time.
+      flags:
+        --app-id=!: The ID of the app.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --ended-at=!: End of the reporting window.
+        --filter-by=: Filter constraints keyed by dimension.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --group-by=: The breakdown dimension.
+        --scope=!: Required.
+        --started-at=!: Start of the reporting window.
+      completion:
+        flag:
+            group-by:
+                - METRIC
+                - USER
+                - TIME
+            scope:
+                - sandbox
+                - live
+    - name: get-entitlement-decision
+      description: Returns an entitlement decision for a user action, indicating whether the action is allowed and why.
+      flags:
+        --app-id=!: The ID of the app.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --event-type=!: The type of action the user is attempting, used to determine the applicable plan capability and quota.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --properties=: The same event properties you will send on the event.
+        --quantity=!: The number of units the pending action will consume, as a non-negative decimal string (the same Quantity shape PutEvent uses).
+        --scope=!: The environment of the app that this operation applies to.
+        --user-id=!: An opaque identifier that you assign to an end user.
+      completion:
+        flag:
+            scope:
+                - sandbox
+                - live
+    - name: get-metric
+      description: Returns the details of a metric.
+      flags:
+        --app-id=!: The ID of the app.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --metric-id=!: The ID of the metric to retrieve.
+        --scope=!: Required.
+        --stage=: 'The offering stage to read the metric from: DRAFT (the latest draft) or PUBLISHED (the offering customers see).'
+      completion:
+        flag:
+            scope:
+                - sandbox
+                - live
+            stage:
+                - DRAFT
+                - PUBLISHED
+    - name: get-metric-usage
+      description: Returns a user's raw per-metric usage over a caller-supplied window.
+      flags:
+        --app-id=!: The ID of the app.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --ended-at=!: Exclusive end of the reporting window.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: Maximum number of per-metric usage entries to return in this page (1-25, default 25).
+        --next-token=: Opaque continuation token from a prior response.
+        --page-size=: The size of each page to get in the AWS service call.
+        --scope=!: Required.
+        --started-at=!: Inclusive start of the reporting window (half-open [startedAt, endedAt)).
+        --starting-token=: A token to specify where to start paginating.
+        --user-id=!: The end user whose usage is read.
+      completion:
+        flag:
+            scope:
+                - sandbox
+                - live
+    - name: get-one-time-price
+      description: Returns the details of a one-time price.
+      flags:
+        --app-id=!: The ID of the app the one-time price belongs to.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --one-time-price-id=!: The ID of the one-time price to return.
+        --scope=!: Required.
+      completion:
+        flag:
+            scope:
+                - sandbox
+                - live
+    - name: get-plan
+      description: Returns the details of a plan.
+      flags:
+        --app-id=!: The ID of the app.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --plan-id=!: The identifier of the plan.
+        --scope=!: Required.
+        --stage=: 'The offering stage to read the plan from: DRAFT (the latest draft) or PUBLISHED (the offering customers see).'
+      completion:
+        flag:
+            scope:
+                - sandbox
+                - live
+            stage:
+                - DRAFT
+                - PUBLISHED
+    - name: get-plan-recommendation
+      description: Returns a recommended pricing model and plan set for an app, calculated from the billable actions, costs, customer types, alternatives and preferences in the request.
+      flags:
+        --actions=!:
+            description: The things that your app charges for, each with its cost to serve, typical usage, and value to a customer.
+            nargs: -1
+        --alternatives=: 'What customers could use instead of the app: comparable apps and what they do without any product.'
+        --app-name=: Display name of the app, used in the rendered text.
+        --app-type=!: Kind of app.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --context=: Where the inputs came from, and notes on them.
+        --costs=: 'Cost inputs beyond each action''s `unitCost`: where the costs came from, any costs that could not be priced, fixed monthly cost and target margins.'
+        --features=: How this app scores on the characteristics customers decide on, and how much each one matters.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --hourly-rate=: 'What one hour of a customer''s time is worth, in USD: the hourly rate of the person whose time the app saves.'
+        --market=: Who the customers are, how many there are and, for a deployed app, how many pay today; and any checkout drop-off rates to use instead of the benchmarks.
+        --plan-options=: The pricing model and optional plans to consider, prices to evaluate, and the developer's own price (`publishedPrice`).
+        --segment=!: Who buys the app.
+        --value-kind=: What kind of value the app gives its users.
+        --value-share=: The most a typical customer would pay for the app, as a share of the time value it saves them (`minutesSaved` / 60 times `hourlyRate`).
+      completion:
+        flag:
+            app-type:
+                - INFRASTRUCTURE
+                - DAILY_WORKFLOW
+                - PERIODIC_WORKFLOW
+                - POINT_UTILITY
+                - CREATIVE
+                - API_WRAPPER
+            segment:
+                - CONSUMER
+                - PROSUMER
+                - ENTERPRISE
+            value-kind:
+                - PRODUCTIVITY
+                - EXPERIENTIAL
+    - name: get-subscription
+      description: Returns a user's current subscription and any pending change.
+      flags:
+        --app-id=!: The ID of the app.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --scope=!: Required.
+        --user-id=!: An opaque identifier that you assign to an end user.
+      completion:
+        flag:
+            scope:
+                - sandbox
+                - live
+    - name: get-subscription-history
+      description: Returns the historical subscription records for a user.
+      flags:
+        --app-id=!: The ID of the app.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --effective-after=: Returns records whose effectiveDate is at or after this instant (inclusive).
+        --effective-before=: Returns records whose effectiveDate is before this instant (exclusive).
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of items to return in a single page.
+        --next-token=: An opaque pagination token.
+        --page-size=: The size of each page to get in the AWS service call.
+        --scope=!: Required.
+        --starting-token=: A token to specify where to start paginating.
+        --user-id=!: An opaque identifier that you assign to an end user.
+      completion:
+        flag:
+            scope:
+                - sandbox
+                - live
+    - name: get-third-party-cost
+      description: Returns a single third-party cost by its identifier.
+      flags:
+        --app-id=!: The ID of the app.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --cost-id=!: The ID of the cost to return.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+    - name: list-apps
+      description: Returns the apps owned by the caller.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of items to return in a single page.
+        --next-token=: An opaque pagination token.
+        --page-size=: The size of each page to get in the AWS service call.
+        --starting-token=: A token to specify where to start paginating.
+    - name: list-metrics
+      description: Returns the metrics for an app.
+      flags:
+        --app-id=!: The ID of the app.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of items to return in a single page.
+        --next-token=: An opaque pagination token.
+        --page-size=: The size of each page to get in the AWS service call.
+        --scope=!: Required.
+        --stage=: 'The offering stage to list metrics from: DRAFT (the latest authored draft) or PUBLISHED (the published offering customers see).'
+        --starting-token=: A token to specify where to start paginating.
+      completion:
+        flag:
+            scope:
+                - sandbox
+                - live
+            stage:
+                - DRAFT
+                - PUBLISHED
+    - name: list-one-time-prices
+      description: Lists the one-time prices for an app.
+      flags:
+        --app-id=!: The ID of the app whose one-time prices are listed.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of one-time prices to return in a single call.
+        --next-token=: The pagination token that is returned by a previous call.
+        --page-size=: The size of each page to get in the AWS service call.
+        --scope=!: Required.
+        --stage=: 'The offering stage to list one-time prices from: DRAFT (the latest authored draft) or PUBLISHED (the published offering customers see).'
+        --starting-token=: A token to specify where to start paginating.
+      completion:
+        flag:
+            scope:
+                - sandbox
+                - live
+            stage:
+                - DRAFT
+                - PUBLISHED
+    - name: list-plans
+      description: Returns the plans for an app.
+      flags:
+        --app-id=!: The ID of the app.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of items to return in a single page.
+        --next-token=: An opaque pagination token.
+        --page-size=: The size of each page to get in the AWS service call.
+        --scope=!: Required.
+        --stage=: 'Which offering stage to list plans from: DRAFT (the latest authored draft) or PUBLISHED (the published offering customers see).'
+        --starting-token=: A token to specify where to start paginating.
+      completion:
+        flag:
+            scope:
+                - sandbox
+                - live
+            stage:
+                - DRAFT
+                - PUBLISHED
+    - name: list-subscriptions
+      description: Returns the subscriptions for an app.
+      flags:
+        --app-id=!: The ID of the app.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of items to return in a single page.
+        --next-token=: An opaque pagination token.
+        --page-size=: The size of each page to get in the AWS service call.
+        --scope=!: Required.
+        --starting-token=: A token to specify where to start paginating.
+      completion:
+        flag:
+            scope:
+                - sandbox
+                - live
+    - name: list-tags-for-resource
+      description: Lists the tags on an app, pricing plan, billing metric or one-time price.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --resource-arn=!: ARN of the app, pricing plan, billing metric or one-time price whose tags to list.
+    - name: list-third-party-costs
+      description: Returns the third-party costs for an app.
+      flags:
+        --app-id=!: The ID of the app.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of items to return in a single page.
+        --next-token=: An opaque pagination token.
+        --page-size=: The size of each page to get in the AWS service call.
+        --starting-token=: A token to specify where to start paginating.
+    - name: publish-draft
+      description: Publishes the app's current draft configuration to live in a single atomic operation.
+      flags:
+        --app-id=!: The ID of the app.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+    - name: put-aws-service-event
+      description: Records an AWS service usage event for cost attribution.
+      flags:
+        --app-id=!: The ID of the app.
+        --aws-region=: The AWS Region in which the event occurred.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: A unique, case-sensitive identifier to ensure that the operation completes no more than one time.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --operation=!: The AWS operation (API action) that produced the usage event.
+        --properties=: The key/value properties carried on a usage event.
+        --quantity=: A non-negative decimal quantity represented as a string (for example, "1500" or "12.5").
+        --scope=!: The environment of the app that this operation applies to.
+        --service=!: The AWS service name that emitted the usage event.
+        --timestamp=!: The time the event occurred, as an ISO-8601 date-time in UTC (for example, "2026-07-26T15:04:05Z").
+        --user-id=!: An opaque identifier that you assign to an end user.
+      completion:
+        flag:
+            scope:
+                - sandbox
+                - live
+    - name: put-custom-charges
+      description: Adds charges that you compute to the end user's next subscription invoice.
+      flags:
+        --app-id=!: The ID of the app.
+        --charges=!:
+            description: The custom charges to add to this user's next invoice.
+            nargs: -1
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --scope=!: Required.
+        --user-id=!: The end user these charges bill.
+      completion:
+        flag:
+            scope:
+                - sandbox
+                - live
+    - name: put-event
+      description: Records a usage event for a user of an app.
+      flags:
+        --app-id=!: The ID of the app the event belongs to.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: A unique, case-sensitive identifier to ensure that the operation completes no more than one time.
+        --event-type=!: The event type.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --properties=: The key/value properties carried on the event, usable in metric filters and grouping.
+        --quantity=!: The amount of usage the event represents, as a non-negative decimal string (for example, "1" or "12.5").
+        --scope=!: 'The environment of the app that this operation applies to: the live app or the app''s isolated sandbox test environment.'
+        --timestamp=!: The time the event occurred.
+        --user-id=!: The ID of the end user the event is attributed to.
+      completion:
+        flag:
+            scope:
+                - sandbox
+                - live
+    - name: put-third-party-cost
+      description: Adds or updates a seller-declared third-party (non-AWS) monthly cost for an app.
+      flags:
+        --amount=!: A flat monthly amount as a decimal string (for example, "12.50").
+        --app-id=!: The ID of the app the cost belongs to.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: AWS App Monetization does not use this value for this operation.
+        --cost-id=: The ID of the cost.
+        --currency=: The currency of the amount.
+        --description=: A free-form description of the cost.
+        --effective-from=: First month (YYYY-MM) the cost applies in.
+        --effective-to=: Last month (YYYY-MM) the cost applies in.
+        --frequency=: How often the cost recurs.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --label=!: A human-readable label for the cost (for example, "Anthropic API").
+      completion:
+        flag:
+            currency:
+                - USD
+            frequency:
+                - MONTHLY
+    - name: tag-resource
+      description: Adds or overwrites tags on an app, pricing plan, billing metric or one-time price.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --resource-arn=!: ARN of the app, pricing plan, billing metric or one-time price to tag.
+        --tags=!: Tags to add.
+    - name: untag-resource
+      description: Removes tags from an app, pricing plan, billing metric or one-time price.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --resource-arn=!: ARN of the app, pricing plan, billing metric or one-time price to remove tags from.
+        --tag-keys=!:
+            description: Keys of the tags to remove.
+            nargs: -1
+    - name: update-app
+      description: Updates an existing app.
+      flags:
+        --app-id=!: The ID of the app to update.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --cost-tracking=: 'Optional cost-tracking configuration: the IAM role AWS App Monetization uses to track this app''s AWS costs.'
+        --description=: The new description.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --identifier=: The Amazon Resource Name (ARN) of the app.
+        --name=: A human-readable display name for the app.
+        --scope=: 'The environment to act on: live or sandbox.'
+      completion:
+        flag:
+            scope:
+                - sandbox
+                - live
+    - name: update-app-payment-registration
+      description: Updates the payment and tax details on an app's payment registration.
+      flags:
+        --app-id=!: The ID of the app whose payment registration is updated.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --developer-address=: Your business address.
+        --display-name=: Customer-facing name (doing-business-as) shown to buyers on invoices, distinct from legalName.
+        --email=: Your primary contact email for this registration, distinct from supportEmail (the address shown to customers).
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --invoice-logo=: 'Logo printed on the seller''s invoices: raw PNG or JPEG bytes, up to 100 KiB.'
+        --legal-name=: Your registered legal name.
+        --payment-registration-id=: Binds the app to this payment registration, owned by the caller, or rebinds it from another one.
+        --scope=!: Required.
+        --support-email=: Your support email address, displayed in the invoice footer.
+        --support-phone=: Customer-facing support phone number shown to buyers on invoices.
+        --tax-registration-number=: Your tax registration number (for example, VAT, GST, or EIN).
+        --tax-registrations=:
+            description: The jurisdictions where the seller is registered to collect tax.
+            nargs: -1
+      completion:
+        flag:
+            scope:
+                - sandbox
+                - live
+    - name: update-metric
+      description: Updates an existing metric.
+      flags:
+        --app-id=!: The ID of the app.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --definition=: 'The aggregation definition: filters, aggregation function, grouping, and period.'
+        --description=: A description of what the metric measures.
+        --event-type=: The event type this metric aggregates.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --metric-id=!: The ID of the metric to update.
+        --name=: A human-readable display name for the metric.
+        --unit-name=: The unit of measure for the metric (for example, "requests"), in lowercase snake\_case.
+    - name: update-one-time-price
+      description: Updates the definition of a one-time price.
+      flags:
+        --app-id=!: The ID of the app the one-time price belongs to.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: A unique, case-sensitive identifier to ensure that the operation completes no more than one time.
+        --definition=!: The new definition to apply to the one-time price, including its display name, price, metric, and credited capacity.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --one-time-price-id=!: The ID of the one-time price to update.
+    - name: update-plan
+      description: Updates an existing plan.
+      flags:
+        --app-id=!: The ID of the app.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --definition=!: The plan's updated pricing and packaging definition.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --plan-id=!: The identifier of the plan.
