@@ -2,6 +2,43 @@
 name: bedrock-agentcore
 description: Amazon Bedrock AgentCore
 commands:
+    - name: authorize-payment-intent
+      description: Authorize a payment intent with its stored payment connector.
+      documentation:
+        command: |-
+            Authorize a payment intent with its stored payment connector.
+
+            Completes provider authorization and transitions the intent to AUTHORIZED (captureStrategy=FUTURE — funds held) or CAPTURED (captureStrategy=INSTANT — funds captured). For Stripe this is a server-side verify of the browser-confirmed authorization; for PayPal/Amazon Pay it is a mandatory server call that produces the authorization/charge-permission.
+
+            The partnerCallbackResult varies by partner:
+
+            - Stripe: not required (confirmed client-side)
+            - PayPal: not required
+            - Amazon Pay: amazonCheckoutSessionId (required)
+
+            Authentication: IAM or OAuth
+        flag:
+            agent-name: The agent name associated with this request, used for observability.
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            client-token: Idempotency token to ensure request uniqueness.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            partner-callback-result: Optional callback result returned by the payment partner after browser interaction. Stripe and PayPal do not require it in the current flow; Amazon Pay uses it.
+            payment-intent-id: The ID of the payment intent to authorize (must be in INITIATED status).
+            payment-manager-arn: The ARN of the payment manager that owns this payment intent.
+            user-id: The user ID associated with this payment intent.
     - name: batch-create-memory-records
       description: Creates multiple memory records in a single batch operation for the specified memory with custom content.
       documentation:
@@ -79,6 +116,72 @@ commands:
 
                 Providing an explicit `recordExpiryDurationDays` always takes precedence: it overwrites an existing expiry, or sets one on a record that previously had none.
             records: A list of memory record update inputs to be processed in the batch operation.
+    - name: cancel-payment-intent
+      description: Cancel a payment intent.
+      documentation:
+        command: |-
+            Cancel a payment intent.
+
+            Cancels an intent that has not been captured: a pre-authorization intent is abandoned (CANCELLED), and an authorized (held) intent has its authorization released / voided. Terminal intents (CAPTURED, FAILED, already CANCELLED) cannot be cancelled.
+
+            Authentication: IAM or OAuth
+        flag:
+            agent-name: The agent name associated with this request, used for observability.
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            client-token: Idempotency token to ensure request uniqueness.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            payment-intent-id: The ID of the payment intent to cancel.
+            payment-manager-arn: The ARN of the payment manager that owns this payment intent.
+            user-id: The user ID associated with this payment intent.
+    - name: capture-payment-intent
+      description: Capture previously-authorized funds for a payment intent (FUTURE capture strategy).
+      documentation:
+        command: |-
+            Capture previously-authorized funds for a payment intent (FUTURE capture strategy).
+
+            Settles funds held at Authorize using the intent's partnerAuthorizationReference. Transitions the intent to CAPTURED (full/final) or PARTIALLY\_CAPTURED. Not used for INSTANT intents (already captured at Authorize). Supported for Stripe and PayPal.
+
+            If the provider accepts the capture but has not settled it yet (e.g. PayPal capture status PENDING), the capture is returned with status CAPTURE\_PENDING, it is not counted in the intent's capturedAmount, and the intent status is unchanged. Do not retry with a new clientToken: the capture already exists at the provider. Any later CapturePaymentIntent call first refreshes pending captures, and GetPaymentIntent lists them.
+
+            Authentication: IAM or OAuth
+        flag:
+            agent-name: The agent name associated with this request, used for observability.
+            capture-amount: The amount to capture. Omit to capture the remaining authorized amount.
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            client-token: |-
+                Idempotency token identifying this capture. AWS SDKs and the CLI generate one automatically.
+
+                An intent can be captured more than once (partial captures), so the service cannot tell a retry from a new capture on its own: the token is what makes them distinguishable. Reuse the same clientToken when retrying the same capture (the original result is returned and the provider is not charged again); a new clientToken always requests a new capture.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            payment-intent-id: The ID of the payment intent to capture (must be in AUTHORIZED or PARTIALLY\_CAPTURED status).
+            payment-manager-arn: The ARN of the payment manager that owns this payment intent.
+            user-id: The user ID associated with this payment intent.
     - name: complete-resource-token-auth
       description: Confirms the user authentication session for obtaining OAuth2.0 tokens for a resource.
       documentation:
@@ -131,6 +234,35 @@ commands:
             role-arn: The IAM role ARN that grants permissions for the A/B test to access gateway and evaluation resources.
             tags: A map of tag keys and values to associate with the A/B test.
             variants: 'The list of variants for the A/B test. Must contain exactly two variants: a control (C) and a treatment (T1), each with a configuration bundle or target reference and a traffic weight.'
+    - name: create-buyer-approval-url
+      description: Create an opaque URL for collecting buyer approval of the current PaymentIntent version.
+      documentation:
+        command: |-
+            Create an opaque URL for collecting buyer approval of the current PaymentIntent version.
+
+            Authentication: IAM or OAuth
+        flag:
+            agent-name: The agent name associated with this request, used for observability.
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            client-token: Idempotency token used to replay the original created URL response.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            parent-origin: The exact origin that is permitted to embed the Buyer Approval widget.
+            payment-intent-id: The ID of the payment intent whose current version requires approval.
+            payment-manager-arn: The ARN of the payment manager that owns this payment intent.
+            user-id: The user ID associated with this payment intent.
     - name: create-event
       description: Creates an event in an AgentCore Memory resource.
       documentation:
@@ -193,6 +325,38 @@ commands:
             payment-instrument-type: The type of payment instrument being created.
             payment-manager-arn: The ARN of the payment manager that owns this payment instrument.
             user-id: The user ID associated with this payment instrument.
+    - name: create-payment-intent
+      description: Create a new payment intent.
+      documentation:
+        command: |-
+            Create a new payment intent.
+
+            A payment intent represents a customer's intention to make a payment. It captures the checkout details (line items, total amount, return URL) and serves as the entry point for the traditional payment flow before a specific connector is selected.
+
+            Authentication: IAM or OAuth
+        flag:
+            agent-name: The agent name associated with this request, used for observability.
+            capture-strategy: The capture timing strategy (INSTANT | FUTURE).
+            checkout-details: The checkout details for this payment intent including line items and total amount.
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            client-token: Idempotency token to ensure request uniqueness.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            payment-connector-id: The connector used for this payment intent.
+            payment-manager-arn: The ARN of the payment manager that owns this payment intent.
+            user-id: The user ID associated with this payment intent.
     - name: create-payment-session
       description: Create a new payment session.
       documentation:
@@ -729,6 +893,35 @@ commands:
             payment-manager-arn: The ARN of the payment manager that owns this payment instrument.
             token: The token to query balance for. Only tokens supported for X402 payments are returned.
             user-id: The user ID associated with this payment instrument.
+    - name: get-payment-intent
+      description: Get a payment intent by ID.
+      documentation:
+        command: |-
+            Get a payment intent by ID.
+
+            Returns the full payment intent record from the database.
+
+            Authentication: IAM or OAuth
+        flag:
+            agent-name: The agent name associated with this request, used for observability.
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            payment-intent-id: The ID of the payment intent to retrieve.
+            payment-manager-arn: The ARN of the payment manager that owns this payment intent.
+            user-id: The user ID associated with this payment intent.
     - name: get-payment-session
       description: Get a payment session.
       documentation:
@@ -946,6 +1139,36 @@ commands:
             metadata: The key-value metadata to attach to the content.
             session-id: The identifier of the session that the content belongs to. If not provided, a session identifier is generated and returned in the response.
             source: The content to ingest. Only inline content is supported.
+    - name: initiate-payment-intent
+      description: Initiate the approved payment intent with its stored payment connector.
+      documentation:
+        command: |-
+            Initiate the approved payment intent with its stored payment connector.
+
+            Creates a partner-side payment session only after Buyer Approval is confirmed for the current PaymentIntent version. The connector is selected at CreatePaymentIntent and loaded by the service.
+
+            Authentication: IAM or OAuth
+        flag:
+            agent-name: The agent name associated with this request, used for observability.
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            client-token: Idempotency token to ensure request uniqueness.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            payment-intent-id: The ID of the payment intent to initiate.
+            payment-manager-arn: The ARN of the payment manager that owns this payment intent.
+            user-id: The user ID associated with this payment intent.
     - name: invoke-agent-runtime
       description: Sends a request to an agent or tool hosted in an Amazon Bedrock AgentCore Runtime and receives responses in real-time.
       documentation:
@@ -1676,7 +1899,7 @@ commands:
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
             payment-input: The payment input details specific to the payment type.
-            payment-instrument-id: The ID of the payment instrument to use. For the `CRYPTO_X402` and `MPP` payment types, specify the ID of a payment instrument that you created. For the `AWS_BILLING_X402` payment type, specify the service-managed instrument ID `aws.agentcorepayments.awsbilling.v1`. You don't create this instrument; it's available for any payment manager that has an AWS Billing payment connector.
+            payment-instrument-id: The ID of the payment instrument to use. For the `CRYPTO_X402` and `MPP` payment types, specify the ID of a payment instrument that you created. For the `AWS_BILLING_X402` payment type, specify the service-managed instrument ID `aws.agentcorepayments.awsbilling.v1`. You don't create this instrument; it's available for any payment manager that has an Amazon Web Services Billing payment connector.
             payment-manager-arn: The ARN of the payment manager.
             payment-session-id: The ID of the payment session.
             payment-type: The type of payment to process.
