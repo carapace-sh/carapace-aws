@@ -2,6 +2,25 @@
 name: cloudwatchomni
 description: CloudWatch Omni
 commands:
+    - name: batch-get-omni-slo-report
+      description: 'Returns the current measurements of up to 50 SLOs in one space: state, attainment, error budget consumed, burn rate over one recent window, and the estimated time the budget runs out.'
+      flags:
+        --burn-rate=: The burn-rate window.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --slo-ids=!:
+            description: 'The SLOs to report on: 1 to 50 identifiers, each at most once.'
+            nargs: -1
+        --space-id=!: The unique ID of the space that owns the SLOs.
+    - name: complete-experiment-run
+      description: Completes a run that is reported from the caller's code.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --experiment-id=!: The ID of the experiment the run belongs to.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --run-id=!: The ID of the run to complete.
     - name: create-access-grant
       description: Creates an AccessGrant that authorizes a principal to perform a set of actions on resources in a space.
       flags:
@@ -97,6 +116,23 @@ commands:
             nargs: -1
         --name=!: A name that identifies the organization domain.
         --tags=: The tags to associate with the domain.
+    - name: create-experiment
+      description: Creates an experiment.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: Idempotency token for safe retries.
+        --description=: An optional description of the experiment.
+        --experiment-config=!: The configuration for the experiment's type.
+        --experiment-type=!: The type of the experiment.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --name=: The name of the experiment.
+        --tags=: The tags to associate with the experiment.
+        --target=!: The target that the experiment tests, including its service name, environment, and definition.
+      completion:
+        flag:
+            experiment-type:
+                - DATASET
     - name: create-integration
       description: Creates an integration with a third-party provider.
       flags:
@@ -115,9 +151,25 @@ commands:
             integration-type:
                 - AWS_CONFIG_SLREC
                 - AWS_CONFIG_AZURE_SLREC
+                - GITHUB
                 - SLACK
                 - EXTERNAL_AGENT
                 - AWS_INTEGRATION
+                - PAGERDUTY
+                - GITHUB_ENTERPRISE
+    - name: create-lookup
+      description: Creates a lookup table from CSV content.
+      flags:
+        --body=: The CSV content of the lookup table.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: Idempotency token for safe retries.
+        --description=: A description of the lookup table.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --kms-key-arn=: The ARN of a customer managed KMS key used to encrypt the lookup table's content.
+        --name=!: The name of the lookup table.
+        --query-id=: The identifier of a query whose results become the lookup table's content.
+        --tags=: Resource tags.
     - name: create-omni-dashboard
       description: Creates a new dashboard within a space.
       flags:
@@ -130,6 +182,20 @@ commands:
         --name=!: A name that identifies the dashboard.
         --space-id=!: The unique ID of the space to create the dashboard in.
         --tags=: The tags to associate with the dashboard.
+    - name: create-omni-slo
+      description: Creates a service level objective (SLO) within a space.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: Idempotency token for safe retries.
+        --description=: An optional description of the SLO.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --name=!: The display name of the SLO.
+        --objective=!: The reliability target, the warning threshold and the window the target is measured over.
+        --service-attributes=!: The service the SLO is about.
+        --sli=!: What the SLO measures.
+        --space-id=!: The unique ID of the space to create the SLO in.
+        --tags=: The tags to associate with the SLO.
     - name: create-one-time-deep-link-code
       description: Generates a one-time code for deep-link authentication.
       flags:
@@ -139,6 +205,17 @@ commands:
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
         --redirect-url=: The URL to redirect to after the deep-link code is used.
         --ttl-seconds=: How long the code remains valid, in seconds.
+    - name: create-provisioning-roles-for-organization
+      description: 'Creates the IAM roles that an organization member account needs before a space can be set up in it: the provisioning role, the space data access role, and the dataset integration role.'
+      flags:
+        --agent-core-evaluation-role-configuration=: Settings for the AgentCore evaluation role.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: A unique token that makes retries create a single set of roles.
+        --domain-id=!: The ID of the organization domain.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --space-data-access-role-configuration=: Settings for the space data access role, which is always created.
+        --target-account-id=!: The ID of the member account to create the roles in.
     - name: create-space
       description: Creates a space in a domain.
       flags:
@@ -150,6 +227,7 @@ commands:
         --domain-id=!: The ID of the domain to create the space in.
         --encryption-configuration=: How to encrypt the space's data at rest.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --identity-center-configuration=: Identity Center settings for this space.
         --name=!: A name that identifies the space.
         --tags=: The tags to associate with the space.
     - name: create-view
@@ -207,6 +285,21 @@ commands:
         --cli-input-yaml=: Read arguments from the YAML string provided.
         --domain-id=!: The ID of the organization domain to delete.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+    - name: delete-experiment
+      description: Deletes an experiment and its runs.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --experiment-id=!: The ID of the experiment to delete.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+    - name: delete-experiment-run
+      description: Deletes a run that has ended.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --experiment-id=!: The ID of the experiment the run belongs to.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --run-id=!: The ID of the run to delete.
     - name: delete-integration
       description: Deletes an integration.
       flags:
@@ -214,6 +307,13 @@ commands:
         --cli-input-yaml=: Read arguments from the YAML string provided.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
         --identifier=!: Identifies the integration to delete — exactly one of integrationId, integrationArn, or integrationName.
+    - name: delete-lookup
+      description: Deletes the specified lookup table.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --identifier=!: The id of the lookup table to delete.
     - name: delete-omni-dashboard
       description: Removes a dashboard from a space.
       flags:
@@ -222,6 +322,16 @@ commands:
         --dashboard-id=!: The unique ID of the dashboard.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
         --space-id=!: The unique ID of the space.
+    - name: delete-omni-slo
+      description: Deletes an SLO by its identifier and stops its evaluation.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --force: Delete the SLO even when alerts reference it.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --no-force: Delete the SLO even when alerts reference it.
+        --slo-id=!: The SLO to delete.
+        --space-id=!: The unique ID of the space that owns the SLO.
     - name: delete-space
       description: Removes a space and all of its resources.
       flags:
@@ -299,6 +409,21 @@ commands:
         --cli-input-yaml=: Read arguments from the YAML string provided.
         --domain-id=!: The ID of the organization domain.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+    - name: get-experiment
+      description: Retrieves the details of an experiment by ID.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --experiment-id=!: The ID of the experiment.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+    - name: get-experiment-run
+      description: Retrieves the details of a run.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --experiment-id=!: The ID of the experiment the run belongs to.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --run-id=!: The ID of the run to retrieve.
     - name: get-integration
       description: Returns the details of a single integration, identified by its identifier, Amazon Resource Name, or name.
       flags:
@@ -307,11 +432,25 @@ commands:
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
         --identifier=!: Identifies the integration to return — exactly one of integrationId, integrationArn, or integrationName.
     - name: get-intelligence-configuration
-      description: Retrieves the intelligence configuration for the calling account.
+      description: Retrieves the intelligence configuration for the calling account in the current Region.
       flags:
         --cli-input-json=: Read arguments from the JSON string provided.
         --cli-input-yaml=: Read arguments from the YAML string provided.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+    - name: get-lookup
+      description: Returns the metadata of the specified lookup table.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --identifier=!: The id of the lookup table to return.
+    - name: get-lookup-data
+      description: Returns the content of the specified lookup table as CSV.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --identifier=!: The id of the lookup table whose content to return.
     - name: get-omni-dashboard
       description: Retrieves a dashboard by ID within a space.
       flags:
@@ -320,6 +459,14 @@ commands:
         --dashboard-id=!: The unique ID of the dashboard.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
         --space-id=!: The unique ID of the space.
+    - name: get-omni-slo
+      description: Retrieves a single service level objective (SLO) by its identifier, including its definition and its current state.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --slo-id=!: The identifier of the SLO to retrieve.
+        --space-id=!: The unique ID of the space that owns the SLO.
     - name: get-space
       description: Retrieves the details of a space by ID.
       flags:
@@ -339,6 +486,7 @@ commands:
         flag:
             credential-type:
                 - SPACE_OPERATION
+                - PROVISIONING
     - name: get-space-data-access
       description: Returns temporary credentials for working with data in a space, limited to the actions you request.
       flags:
@@ -402,6 +550,7 @@ commands:
                 - ACCESS_PROFILE
                 - ALERT
                 - AGENT
+                - SLO
     - name: list-access-profiles
       description: Returns the access profiles in a space.
       flags:
@@ -437,6 +586,39 @@ commands:
             sort-order:
                 - ASC
                 - DESC
+    - name: list-anomalies
+      description: This operation is part of Observations, which is in preview release for Amazon CloudWatch Omni and is subject to change.
+      flags:
+        --anomaly-ids=:
+            description: Optional batch-get filter.
+            nargs: -1
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: Maximum number of anomalies to return per page.
+        --next-token=: Pagination token from a previous response.
+        --page-size=: The size of each page to get in the AWS service call.
+        --services=:
+            description: Filter by service names.
+            nargs: -1
+        --severity=: Filter by severity level.
+        --signal-types=:
+            description: Filter by signal types (e.g. logs, metrics, traces).
+            nargs: -1
+        --source-account-id=:
+            description: Filter by the accounts that produced the signal.
+            nargs: -1
+        --starting-token=: A token to specify where to start paginating.
+        --time-range=: Time window to scope the anomaly search.
+      completion:
+        flag:
+            severity:
+                - info
+                - low
+                - medium
+                - high
+                - critical
     - name: list-domain-access-grants-for-organization
       description: Returns organization-level domain access grants, with optional filtering by domain, principal, or permission.
       flags:
@@ -473,6 +655,37 @@ commands:
         --next-token=: A token to retrieve the next page of results.
         --page-size=: The size of each page to get in the AWS service call.
         --starting-token=: A token to specify where to start paginating.
+    - name: list-experiment-runs
+      description: Lists the runs of an experiment.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --experiment-id=!: The ID of the experiment to list runs for.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of runs to return in one page, from 1 to 100. Defaults to 50.
+        --next-token=: A token to retrieve the next page of results.
+        --page-size=: The size of each page to get in the AWS service call.
+        --starting-token=: A token to specify where to start paginating.
+    - name: list-experiments
+      description: Lists the experiments in the caller's account.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --created-after=: Returns only experiments created after this time.
+        --created-before=: Returns only experiments created before this time.
+        --experiment-type=: Filter by experiment type.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of experiments to return in one page, from 1 to 100. Defaults to 50.
+        --next-token=: A token to retrieve the next page of results.
+        --page-size=: The size of each page to get in the AWS service call.
+        --starting-token=: A token to specify where to start paginating.
+        --target-service-name=: Filter by target service name.
+      completion:
+        flag:
+            experiment-type:
+                - DATASET
     - name: list-integrations
       description: Lists the integrations in the account, optionally filtered by type, status, or name.
       flags:
@@ -492,9 +705,12 @@ commands:
             integration-type:
                 - AWS_CONFIG_SLREC
                 - AWS_CONFIG_AZURE_SLREC
+                - GITHUB
                 - SLACK
                 - EXTERNAL_AGENT
                 - AWS_INTEGRATION
+                - PAGERDUTY
+                - GITHUB_ENTERPRISE
             status:
                 - ACTIVE
                 - DELETED
@@ -502,6 +718,32 @@ commands:
                 - PENDING_OAUTH
                 - ERROR
                 - FAILED
+    - name: list-lookups
+      description: Lists the lookup tables in the caller's account and Region.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of lookup tables to return per page.
+        --next-token=: A token to retrieve the next page of results.
+        --page-size=: The size of each page to get in the AWS service call.
+        --starting-token=: A token to specify where to start paginating.
+    - name: list-observations
+      description: This operation is part of Observations, which is in preview release for Amazon CloudWatch Omni and is subject to change.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --filters=: Criteria restricting which observations are returned.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of observations to return in a single page.
+        --next-token=: Pagination token from a previous response, to retrieve the next page.
+        --observation-ids=:
+            description: Optional batch-get filter.
+            nargs: -1
+        --page-size=: The size of each page to get in the AWS service call.
+        --starting-token=: A token to specify where to start paginating.
     - name: list-omni-dashboards
       description: Returns the dashboards in a space, optionally filtered by name prefix.
       flags:
@@ -515,6 +757,29 @@ commands:
         --page-size=: The size of each page to get in the AWS service call.
         --space-id=!: The unique ID of the space.
         --starting-token=: A token to specify where to start paginating.
+    - name: list-omni-slos
+      description: Lists the SLOs in a space, with their current state, optionally filtered and sorted, with pagination.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --filter-criteria=: Filters that narrow which SLOs are returned.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of SLOs to return per page.
+        --next-token=: A token to retrieve the next page of results.
+        --page-size=: The size of each page to get in the AWS service call.
+        --sort-by=: The field to sort results by.
+        --sort-order=: The order in which to sort results.
+        --space-id=!: The unique ID of the space.
+        --starting-token=: A token to specify where to start paginating.
+      completion:
+        flag:
+            sort-by:
+                - NAME
+                - STATE
+            sort-order:
+                - ASC
+                - DESC
     - name: list-spaces
       description: Returns the spaces in the account, optionally filtered by domain.
       flags:
@@ -584,15 +849,36 @@ commands:
             type:
                 - USER
                 - MANAGED
-    - name: put-intelligence-configuration
-      description: Creates or updates the intelligence configuration for the calling account.
+    - name: put-experiment-run-results
+      description: Reports a batch of scored cases for a run.
       flags:
         --cli-input-json=: Read arguments from the JSON string provided.
         --cli-input-yaml=: Read arguments from the YAML string provided.
         --client-token=: Idempotency token for safe retries.
+        --experiment-id=!: The ID of the experiment the run belongs to.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --results=!:
+            description: 'The cases to report: up to 25 distinct cases, written atomically so that all are accepted or none are.'
+            nargs: -1
+        --run-id=!: The ID of the run, chosen by the caller.
+        --run=: The details of the run.
+    - name: put-intelligence-configuration
+      description: Creates or updates the intelligence configuration for the calling account in the current Region.
+      flags:
+        --auto-investigations=:
+            description: The automatic-investigation entries for the account in this Region.
+            nargs: -1
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: 'A token that identifies the request: 1 to 64 printable ASCII characters, with no spaces.'
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --intelligence-enabled: Whether to enable Observations, which detects anomalies and correlates them into observations, for the calling account.
         --kms-key-arn=: Optional KMS key ARN to configure customer-managed encryption for anomaly data.
+        --no-intelligence-enabled: Whether to enable Observations, which detects anomalies and correlates them into observations, for the calling account.
         --no-remove-kms-key: Set to true to disassociate the configured KMS key.
+        --notification-targets=:
+            description: The destinations Intelligence notifications are sent to.
+            nargs: -1
         --remove-kms-key: Set to true to disassociate the configured KMS key.
     - name: search-principals
       description: Searches Identity Center for users and groups in a domain.
@@ -607,6 +893,23 @@ commands:
         --page-size=: The size of each page to get in the AWS service call.
         --search-query=!: A search term to match against user names, display names, and IDs.
         --starting-token=: A token to specify where to start paginating.
+    - name: start-experiment-run
+      description: Starts a hosted run of an experiment.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: Idempotency token for safe retries.
+        --control=: An optional control to compare the run with.
+        --dataset=!: The dataset to run, with source AGENTCORE, an id and a published version.
+        --description=: An optional description of the run, up to 1024 characters with no control characters.
+        --evaluators=!:
+            description: The evaluators to score the run with, from 1 to 10 for a hosted run.
+            nargs: -1
+        --experiment-id=!: The ID of the experiment to start the run in.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --metadata=: Additional details about what the run tested, beyond the target and dataset versions.
+        --rule=: An optional rule.
+        --target=!: The version of the experiment's target to run.
     - name: start-telemetry-query
       description: Starts a telemetry query within a session.
       flags:
@@ -622,6 +925,15 @@ commands:
         --cli-input-yaml=: Read arguments from the YAML string provided.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
         --session-name=: A human-readable name for the session.
+    - name: stop-experiment-run
+      description: Stops a run.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --detail=: An optional reason for stopping the run, stored as the run's statusDetail.
+        --experiment-id=!: The ID of the experiment the run belongs to.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --run-id=!: The ID of the run to stop.
     - name: stop-telemetry-query
       description: Stops a running telemetry query.
       flags:
@@ -636,6 +948,13 @@ commands:
         --cli-input-yaml=: Read arguments from the YAML string provided.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
         --session-id=!: The unique ID of the session.
+    - name: submit-feedback
+      description: This operation is in preview release for Amazon CloudWatch Omni and is subject to change.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --text=!: The feedback to record, as free text — what was helpful, wrong, or missing.
     - name: update-access-profile
       description: Updates the name or description of an access profile.
       flags:
@@ -687,6 +1006,17 @@ commands:
             description: The identity providers to configure for the domain.
             nargs: -1
         --name=: A new name for the organization domain.
+    - name: update-experiment
+      description: Updates an experiment.
+      flags:
+        --baseline-run-id=: The ID of the run to make the experiment's baseline.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --description=: A new description of the experiment.
+        --experiment-config=: A new configuration for the experiment.
+        --experiment-id=!: The ID of the experiment to update.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --name=: A new name for the experiment.
     - name: update-integration
       description: Updates an existing integration, identified by its id, ARN, or name.
       flags:
@@ -697,6 +1027,17 @@ commands:
         --identifier=!: Identifies the integration to update — exactly one of integrationId, integrationArn, or integrationName.
         --integration-attributes=: The provider-specific attributes to associate with the integration.
         --role-arn=: The Amazon Resource Name of the IAM role assumed to access the integration.
+    - name: update-lookup
+      description: Replaces a lookup table's content, its description, or both.
+      flags:
+        --body=: The replacement CSV content of the lookup table.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --description=: The new description of the lookup table.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --identifier=!: The id of the lookup table to update.
+        --kms-key-arn=: The ARN of a customer managed KMS key used to encrypt the lookup table's content.
+        --query-id=: The identifier of a query whose results become the lookup table's content.
     - name: update-omni-dashboard
       description: Updates an existing dashboard within a space.
       flags:
@@ -708,6 +1049,19 @@ commands:
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
         --name=: A new name for the dashboard.
         --space-id=!: The unique ID of the space.
+    - name: update-omni-slo
+      description: Updates an existing SLO.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --description=: A new description.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --name=: A new display name.
+        --objective=: Replaces the whole objective, including the time window, so resend every member to keep.
+        --service-attributes=: Replaces the whole service attributes block, so resend every member to keep.
+        --sli=: Replaces the whole SLI.
+        --slo-id=!: The SLO to update.
+        --space-id=!: The unique ID of the space that owns the SLO.
     - name: update-space
       description: Updates a space.
       flags:
@@ -716,6 +1070,7 @@ commands:
         --cli-input-yaml=: Read arguments from the YAML string provided.
         --encryption-configuration=: How to encrypt the space's data at rest.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --identity-center-configuration=: Identity Center settings for this space.
         --name=: A new name for the space.
         --space-id=!: The unique ID of the space to update.
     - name: update-view

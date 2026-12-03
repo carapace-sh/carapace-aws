@@ -104,7 +104,7 @@ commands:
         --sse-customer-key=: Specifies the customer-provided encryption key for Amazon S3 to use in encrypting data.
         --ssekms-encryption-context=: Specifies the Amazon Web Services KMS Encryption Context as an additional encryption context to use for the destination object encryption.
         --ssekms-key-id=: Specifies the KMS key ID (Key ID, Key ARN, or Key Alias) to use for object encryption.
-        --storage-class=: If the `x-amz-storage-class` header is not used, the copied object will be stored in the `STANDARD` Storage Class by default.
+        --storage-class=: If you don't specify a storage class, the copied object is stored in the destination bucket's default storage class, which is `STANDARD` unless you set a different default.
         --tagging-directive=: Specifies whether the object tag-set is copied from the source object or replaced with the tag-set that's provided in the request.
         --tagging=: The tag-set for the object copy in the destination bucket.
         --website-redirect-location=: If the destination bucket is configured as a website, redirects requests for this object copy to another object in the same bucket or to an external URL.
@@ -289,7 +289,7 @@ commands:
         --sse-customer-key=: Specifies the customer-provided encryption key for Amazon S3 to use in encrypting data.
         --ssekms-encryption-context=: Specifies the Amazon Web Services KMS Encryption Context to use for object encryption.
         --ssekms-key-id=: Specifies the KMS key ID (Key ID, Key ARN, or Key Alias) to use for object encryption.
-        --storage-class=: By default, Amazon S3 uses the STANDARD Storage Class to store newly created objects.
+        --storage-class=: If you don't specify a storage class, Amazon S3 uses the bucket's default storage class, which is `STANDARD` unless you set a different default.
         --tagging=: The tag-set for the object.
         --website-redirect-location=: If the bucket is configured as a website, redirects requests for this object to another object in the same bucket or to an external URL.
       completion:
@@ -628,6 +628,14 @@ commands:
         --cli-input-yaml=: Read arguments from the YAML string provided.
         --expected-bucket-owner=: The account ID of the expected bucket owner.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+    - name: get-bucket-default-storage-class
+      description: This operation is not supported for directory buckets.
+      flags:
+        --bucket=!: The name of the general purpose bucket.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --expected-bucket-owner=: The Amazon Web Services account ID of the general purpose bucket's owner.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
     - name: get-bucket-encryption
       description: Returns the default encryption configuration for an Amazon S3 bucket.
       flags:
@@ -941,6 +949,25 @@ commands:
         --request-payer=: ""
       completion:
         flag:
+            request-payer:
+                - requester
+        positional:
+            - - $files
+    - name: get-part
+      description: Retrieves a single part of an in-progress or completed multipart upload.
+      flags:
+        --bucket=!: The name of the bucket containing the part to retrieve.
+        --checksum-mode=: To retrieve the checksum, this mode must be enabled.
+        --expected-bucket-owner=: The account ID of the expected bucket owner.
+        --key=!: Object key for which the multipart upload was initiated.
+        --part-number=!: Part number of the part to retrieve.
+        --range=: Downloads the specified byte range of a part.
+        --request-payer=: ""
+        --upload-id=!: Upload ID identifying the multipart upload to retrieve the specified part from.
+      completion:
+        flag:
+            checksum-mode:
+                - ENABLED
             request-payer:
                 - requester
         positional:
@@ -1306,6 +1333,30 @@ commands:
         --content-md5=: The Base64 encoded 128-bit `MD5` digest of the data.
         --cors-configuration=!: Describes the cross-origin access configuration for objects in an Amazon S3 bucket.
         --expected-bucket-owner=: The account ID of the expected bucket owner.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+      completion:
+        flag:
+            checksum-algorithm:
+                - CRC32
+                - CRC32C
+                - SHA1
+                - SHA256
+                - CRC64NVME
+                - SHA512
+                - MD5
+                - XXHASH64
+                - XXHASH3
+                - XXHASH128
+    - name: put-bucket-default-storage-class
+      description: This operation is not supported for directory buckets.
+      flags:
+        --bucket=!: The name of the general purpose bucket.
+        --checksum-algorithm=: Indicates the algorithm that you want Amazon S3 to use to create the checksum.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --content-md5=: The MD5 hash of the `PutBucketDefaultStorageClass` request body.
+        --default-storage-class-configuration=!: The configuration that specifies the default storage class of the general purpose bucket.
+        --expected-bucket-owner=: The Amazon Web Services account ID of the general purpose bucket's owner.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
       completion:
         flag:
@@ -1708,7 +1759,7 @@ commands:
         --sse-customer-key=: Specifies the customer-provided encryption key for Amazon S3 to use in encrypting data.
         --ssekms-encryption-context=: Specifies the Amazon Web Services KMS Encryption Context as an additional encryption context to use for object encryption.
         --ssekms-key-id=: Specifies the KMS key ID (Key ID, Key ARN, or Key Alias) to use for object encryption.
-        --storage-class=: By default, Amazon S3 uses the STANDARD Storage Class to store newly created objects.
+        --storage-class=: If you don't specify a storage class, Amazon S3 uses the bucket's default storage class, which is `STANDARD` unless you set a different default.
         --tagging=: The tag-set for the object.
         --website-redirect-location=: If the bucket is configured as a website, redirects requests for this object to another object in the same bucket or to an external URL.
         --write-offset-bytes=: Specifies the offset for appending data to existing objects in bytes.
