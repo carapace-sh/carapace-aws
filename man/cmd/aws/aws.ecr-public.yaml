@@ -2,6 +2,39 @@
 name: ecr-public
 description: Amazon Elastic Container Registry Public
 commands:
+    - name: associate-repositories
+      description: Associates a repository with another repository of a different type in the same public registry, so that the Amazon ECR Public Gallery shows them side by side.
+      documentation:
+        command: Associates a repository with another repository of a different type in the same public registry, so that the Amazon ECR Public Gallery shows them side by side. One repository must be `FREE` and the other must be `PREMIUM`. Both repositories must already exist, and each repository can have at most one associated repository.
+        flag:
+            associated-repository-name: The name of the repository to associate with the source repository.
+            associated-repository-type: |-
+                The type of the repository to associate with the source repository. This must be different from the type of the source repository. Valid values:
+
+                - `FREE`: A free repository.
+                - `PREMIUM`: A premium repository that holds paid content.
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            registry-id: The Amazon Web Services account ID that's associated with the public registry that contains the repositories to associate. If you do not specify a registry, the default public registry is assumed. You can specify only your own account ID. Cross-account access through a repository policy isn't supported for this operation.
+            repository-name: The name of the source repository.
+            repository-type: |-
+                The type of the source repository. Valid values:
+
+                - `FREE`: A free repository.
+                - `PREMIUM`: A premium repository that holds paid content.
     - name: batch-check-layer-availability
       description: Checks the availability of one or more image layers that are within a repository in a public registry.
       documentation:
@@ -28,6 +61,11 @@ commands:
             layer-digests: The digests of the image layers to check.
             registry-id: The Amazon Web Services account ID, or registry alias, associated with the public registry that contains the image layers to check. If you do not specify a registry, the default public registry is assumed.
             repository-name: The name of the repository that's associated with the image layers to check.
+            repository-type: |-
+                The type of the repository. If you don't specify a type, Amazon ECR uses `FREE`. Valid values:
+
+                - `FREE`: A free repository.
+                - `PREMIUM`: A premium repository that holds paid content.
     - name: batch-delete-image
       description: Deletes a list of specified images that are within a repository in a public registry.
       documentation:
@@ -56,6 +94,11 @@ commands:
             image-ids: A list of image ID references that correspond to images to delete. The format of the `imageIds` reference is `imageTag=tag` or `imageDigest=digest`.
             registry-id: The Amazon Web Services account ID, or registry alias, that's associated with the registry that contains the image to delete. If you do not specify a registry, the default public registry is assumed.
             repository-name: The repository in a public registry that contains the image to delete.
+            repository-type: |-
+                The type of the repository. If you don't specify a type, Amazon ECR uses `FREE`. Valid values:
+
+                - `FREE`: A free repository.
+                - `PREMIUM`: A premium repository that holds paid content.
     - name: complete-layer-upload
       description: Informs Amazon ECR that the image layer upload is complete for a specified public registry, repository name, and upload ID.
       documentation:
@@ -84,11 +127,40 @@ commands:
             layer-digests: The `sha256` digest of the image layer.
             registry-id: The Amazon Web Services account ID, or registry alias, associated with the registry where layers are uploaded. If you do not specify a registry, the default public registry is assumed.
             repository-name: The name of the repository in a public registry to associate with the image layer.
-            upload-id: The upload ID from a previous [InitiateLayerUpload]() operation to associate with the image layer.
+            repository-type: |-
+                The type of the repository. If you don't specify a type, Amazon ECR uses `FREE`. Valid values:
+
+                - `FREE`: A free repository.
+                - `PREMIUM`: A premium repository that holds paid content.
+            upload-id: The upload ID from a previous `InitiateLayerUpload` operation to associate with the image layer.
+    - name: create-premium-repository
+      description: Creates a premium repository in a public registry for paid content that's sold through Amazon Web Services Marketplace.
+      documentation:
+        command: Creates a premium repository in a public registry for paid content that's sold through Amazon Web Services Marketplace. Your registry must be verified and have an approved custom registry alias; otherwise, the request fails with `ValidationException`. The repository starts in the `DRAFT` state, and you make it available with `SetRepositoryState`.
+        flag:
+            catalog-data: The details about the premium repository that are publicly visible in the Amazon ECR Public Gallery. A premium repository is listed in the Amazon ECR Public Gallery when it's `AVAILABLE` and at least one of its Amazon Web Services Marketplace products is public.
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            marketplace-products: The list of Amazon Web Services Marketplace product IDs for the premium repository. You can specify from one to five product IDs. Your account must own each product, and each product must have an Amazon ECR Public Premium delivery option. You can't specify the same product ID more than once.
+            repository-name: The name to use for the premium repository. You can specify the name on its own (for example `nginx-web-app`) or prepend a namespace to group the repository into a category (for example `project-a/nginx-web-app`). You can give a premium repository the same name as a free repository in the same registry.
+            tags: The metadata that you apply to the premium repository to help categorize and organize your repositories. Each tag consists of a key and an optional value. You define both of them. Tag keys can have a maximum character length of 128 characters, and tag values can have a maximum length of 256 characters.
     - name: create-repository
       description: Creates a repository in a public registry.
       documentation:
-        command: Creates a repository in a public registry. For more information, see [Amazon ECR repositories](https://docs.aws.amazon.com/AmazonECR/latest/userguide/Repositories.html) in the *Amazon Elastic Container Registry User Guide*.
+        command: Creates a repository in a public registry. For more information, see [Public repositories](https://docs.aws.amazon.com/AmazonECR/latest/public/public-repositories.html) in the *Amazon Elastic Container Registry Public User Guide*.
         flag:
             catalog-data: The details about the repository that are publicly visible in the Amazon ECR Public Gallery.
             cli-input-json: |-
@@ -108,6 +180,50 @@ commands:
                 This may  not  be  specified  along with --cli-input-yaml.
             repository-name: The name to use for the repository. This appears publicly in the Amazon ECR Public Gallery. The repository name can be specified on its own (for example `nginx-web-app`) or prepended with a namespace to group the repository into a category (for example `project-a/nginx-web-app`).
             tags: The metadata that you apply to each repository to help categorize and organize your repositories. Each tag consists of a key and an optional value. You define both of them. Tag keys can have a maximum character length of 128 characters, and tag values can have a maximum length of 256 characters.
+    - name: delete-premium-repository
+      description: Deletes a premium repository in a public registry.
+      documentation:
+        command: Deletes a premium repository in a public registry. The repository must be empty before you can delete it. While the repository is in the `DRAFT` state, you can remove images with `BatchDeleteImage`; after it leaves the `DRAFT` state, deprecate images with `SetImageStatus`.
+        flag:
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            registry-id: The Amazon Web Services account ID that's associated with the public registry that contains the premium repository to delete. If you do not specify a registry, the default public registry is assumed. You can specify only your own account ID. Cross-account access through a repository policy isn't supported for this operation.
+            repository-name: The name of the premium repository to delete.
+    - name: delete-premium-repository-policy
+      description: Deletes the repository policy that's associated with the specified premium repository.
+      documentation:
+        command: Deletes the repository policy that's associated with the specified premium repository.
+        flag:
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            registry-id: The Amazon Web Services account ID that's associated with the public registry that contains the premium repository policy to delete. If you do not specify a registry, the default public registry is assumed. You can specify only your own account ID. Cross-account access through a repository policy isn't supported for this operation.
+            repository-name: The name of the premium repository that's associated with the repository policy to delete.
     - name: delete-repository
       description: Deletes a repository in a public registry.
       documentation:
@@ -153,6 +269,191 @@ commands:
                 This may  not  be  specified  along with --cli-input-yaml.
             registry-id: The Amazon Web Services account ID that's associated with the public registry that contains the repository policy to delete. If you do not specify a registry, the default public registry is assumed.
             repository-name: The name of the repository that's associated with the repository policy to delete.
+    - name: describe-entitled-image-tags
+      description: Returns the image tag details for a premium repository that you're entitled to through an Amazon Web Services Marketplace purchase.
+      documentation:
+        command: Returns the image tag details for a premium repository that you're entitled to through an Amazon Web Services Marketplace purchase.
+        flag:
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            max-items: |-
+                The total number of items to return in the command's output.
+                If the total number of items available is more than the value specified, a NextToken is provided in the command's output.
+                To resume pagination, provide the NextToken value in the starting-token argument of a subsequent  command.
+                Do not use the NextToken response element directly outside of the AWS CLI.
+
+                For usage examples, see Pagination in the AWS Command Line Interface User Guide.
+            max-results: The maximum number of results that `DescribeEntitledImageTags` returns in paginated output. When you use this parameter, `DescribeEntitledImageTags` returns only `maxResults` results in a single page along with a `nextToken` response element. To see the remaining results, send another `DescribeEntitledImageTags` request with the returned `nextToken` value. You can specify a value between 1 and 1000. If you don't use this parameter, `DescribeEntitledImageTags` returns up to 100 results and a `nextToken` value, if applicable.
+            next-token: |-
+                The `nextToken` value that's returned from a previous paginated `DescribeEntitledImageTags` request where you used `maxResults` and the results exceeded the value of that parameter. Pagination continues from the end of the previous results that returned the `nextToken` value. If there are no more results to return, this value is `null`.
+
+                This token should be treated as an opaque identifier that is only used to retrieve the next items in a list and not for other programmatic purposes.
+            page-size: |-
+                The size of each page to get in the AWS service call.
+                This does not affect the number of items returned in the command's output.
+                Setting a smaller page size results in more calls to the AWS service, retrieving fewer items in each call.
+                This can help prevent the AWS service calls from timing out.
+
+                For usage examples, see Pagination in the AWS Command Line Interface User Guide.
+            registry-alias: The registry alias of the publisher that owns the premium repository. The alias is the first part of the premium repository URI.
+            repository-name: The name of the premium repository that contains the image tags to describe.
+            starting-token: |-
+                A token to specify where to start paginating.
+                This is the NextToken from a previously truncated response.
+
+                For usage examples, see Pagination in the AWS Command Line Interface User Guide.
+    - name: describe-entitled-images
+      description: Returns metadata about the images in a premium repository that you're entitled to through an Amazon Web Services Marketplace purchase.
+      documentation:
+        command: Returns metadata about the images in a premium repository that you're entitled to through an Amazon Web Services Marketplace purchase.
+        flag:
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            image-ids: The list of image IDs for the requested premium repository. If you specify images with `imageIds`, you can't use `maxResults` or `nextToken`.
+            max-items: |-
+                The total number of items to return in the command's output.
+                If the total number of items available is more than the value specified, a NextToken is provided in the command's output.
+                To resume pagination, provide the NextToken value in the starting-token argument of a subsequent  command.
+                Do not use the NextToken response element directly outside of the AWS CLI.
+
+                For usage examples, see Pagination in the AWS Command Line Interface User Guide.
+            max-results: The maximum number of results that `DescribeEntitledImages` returns in paginated output. When you use this parameter, `DescribeEntitledImages` returns only `maxResults` results in a single page along with a `nextToken` response element. To see the remaining results, send another `DescribeEntitledImages` request with the returned `nextToken` value. You can specify a value between 1 and 1000. If you don't use this parameter, `DescribeEntitledImages` returns up to 100 results and a `nextToken` value, if applicable.
+            next-token: |-
+                The `nextToken` value that's returned from a previous paginated `DescribeEntitledImages` request where you used `maxResults` and the results exceeded the value of that parameter. Pagination continues from the end of the previous results that returned the `nextToken` value. If there are no more results to return, this value is `null`.
+
+                This token should be treated as an opaque identifier that is only used to retrieve the next items in a list and not for other programmatic purposes.
+            page-size: |-
+                The size of each page to get in the AWS service call.
+                This does not affect the number of items returned in the command's output.
+                Setting a smaller page size results in more calls to the AWS service, retrieving fewer items in each call.
+                This can help prevent the AWS service calls from timing out.
+
+                For usage examples, see Pagination in the AWS Command Line Interface User Guide.
+            registry-alias: The registry alias of the publisher that owns the premium repository. The alias is the first part of the premium repository URI.
+            repository-name: The name of the premium repository that contains the images to describe.
+            starting-token: |-
+                A token to specify where to start paginating.
+                This is the NextToken from a previously truncated response.
+
+                For usage examples, see Pagination in the AWS Command Line Interface User Guide.
+    - name: describe-entitled-repositories
+      description: Returns the premium repositories that you're entitled to through your active Amazon Web Services Marketplace purchases.
+      documentation:
+        command: Returns the premium repositories that you're entitled to through your active Amazon Web Services Marketplace purchases. Amazon ECR looks up your purchases by calling the Amazon Web Services Marketplace `SearchAgreements` operation on your behalf, so you need permission for the `aws-marketplace:SearchAgreements` action in addition to `ecr-public:DescribeEntitledRepositories`.
+        flag:
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            max-items: |-
+                The total number of items to return in the command's output.
+                If the total number of items available is more than the value specified, a NextToken is provided in the command's output.
+                To resume pagination, provide the NextToken value in the starting-token argument of a subsequent  command.
+                Do not use the NextToken response element directly outside of the AWS CLI.
+
+                For usage examples, see Pagination in the AWS Command Line Interface User Guide.
+            max-results: The maximum number of results that `DescribeEntitledRepositories` returns in paginated output. You can specify a value between 1 and 1000. If you don't use this parameter, `DescribeEntitledRepositories` returns up to 100 results. A page can contain fewer than `maxResults` results, or none, and still return a `nextToken`. Keep sending requests until `nextToken` is `null`.
+            next-token: |-
+                The `nextToken` value that's returned from a previous paginated `DescribeEntitledRepositories` request. Pagination continues from the end of the previous results. A `nextToken` is valid only for the account that received it. If the request fails with `InvalidParameterException` because the token no longer matches, start again without a `nextToken`.
+
+                This token should be treated as an opaque identifier that is only used to retrieve the next items in a list and not for other programmatic purposes.
+            page-size: |-
+                The size of each page to get in the AWS service call.
+                This does not affect the number of items returned in the command's output.
+                Setting a smaller page size results in more calls to the AWS service, retrieving fewer items in each call.
+                This can help prevent the AWS service calls from timing out.
+
+                For usage examples, see Pagination in the AWS Command Line Interface User Guide.
+            starting-token: |-
+                A token to specify where to start paginating.
+                This is the NextToken from a previously truncated response.
+
+                For usage examples, see Pagination in the AWS Command Line Interface User Guide.
+    - name: describe-image-scan-findings
+      description: Returns the scan status and vulnerability findings for an image in a premium repository.
+      documentation:
+        command: Returns the scan status and vulnerability findings for an image in a premium repository. Images in premium repositories are scanned automatically when they're pushed, and are rescanned as new vulnerabilities are published. Image scanning isn't currently supported for free repositories.
+        flag:
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            image-id: The image ID of the image to describe scan findings for.
+            max-items: |-
+                The total number of items to return in the command's output.
+                If the total number of items available is more than the value specified, a NextToken is provided in the command's output.
+                To resume pagination, provide the NextToken value in the starting-token argument of a subsequent  command.
+                Do not use the NextToken response element directly outside of the AWS CLI.
+
+                For usage examples, see Pagination in the AWS Command Line Interface User Guide.
+            max-results: The maximum number of results that `DescribeImageScanFindings` returns in paginated output. When you use this parameter, `DescribeImageScanFindings` returns only `maxResults` results in a single page along with a `nextToken` response element. To see the remaining results, send another `DescribeImageScanFindings` request with the returned `nextToken` value. You can specify a value between 1 and 100. If you don't use this parameter, `DescribeImageScanFindings` returns up to 100 results and a `nextToken` value, if applicable.
+            next-token: |-
+                The `nextToken` value that's returned from a previous paginated `DescribeImageScanFindings` request where you used `maxResults` and the results exceeded the value of that parameter. Pagination continues from the end of the previous results that returned the `nextToken` value. If there are no more results to return, this value is `null`.
+
+                This token should be treated as an opaque identifier that is only used to retrieve the next items in a list and not for other programmatic purposes.
+            page-size: |-
+                The size of each page to get in the AWS service call.
+                This does not affect the number of items returned in the command's output.
+                Setting a smaller page size results in more calls to the AWS service, retrieving fewer items in each call.
+                This can help prevent the AWS service calls from timing out.
+
+                For usage examples, see Pagination in the AWS Command Line Interface User Guide.
+            registry-id: The Amazon Web Services account ID that's associated with the public registry that contains the repository where the image is. If you do not specify a registry, the default public registry is assumed. You can specify only your own account ID. Cross-account access through a repository policy isn't supported for this operation.
+            repository-name: The repository that contains the image to describe scan findings for.
+            repository-type: The type of the repository. Currently, image scanning is supported only for premium repositories, so you must specify `PREMIUM`. If you don't specify a type, Amazon ECR uses `FREE`, and the request fails with `ValidationException`.
+            starting-token: |-
+                A token to specify where to start paginating.
+                This is the NextToken from a previously truncated response.
+
+                For usage examples, see Pagination in the AWS Command Line Interface User Guide.
     - name: describe-image-tags
       description: Returns the image tag details for a repository in a public registry.
       documentation:
@@ -191,6 +492,11 @@ commands:
                 For usage examples, see Pagination in the AWS Command Line Interface User Guide.
             registry-id: The Amazon Web Services account ID that's associated with the public registry that contains the repository where images are described. If you do not specify a registry, the default public registry is assumed.
             repository-name: The name of the repository that contains the image tag details to describe.
+            repository-type: |-
+                The type of the repository. If you don't specify a type, Amazon ECR uses `FREE`. Valid values:
+
+                - `FREE`: A free repository.
+                - `PREMIUM`: A premium repository that holds paid content.
             starting-token: |-
                 A token to specify where to start paginating.
                 This is the NextToken from a previously truncated response.
@@ -202,7 +508,7 @@ commands:
         command: |-
             Returns metadata that's related to the images in a repository in a public registry.
 
-            Beginning with Docker version 1.9, the Docker client compresses image layers before pushing them to a V2 Docker registry. The output of the `docker images` command shows the uncompressed image size. Therefore, it might return a larger image size than the image sizes that are returned by [DescribeImages]().
+            Beginning with Docker version 1.9, the Docker client compresses image layers before pushing them to a V2 Docker registry. The output of the `docker images` command shows the uncompressed image size. Therefore, it might return a larger image size than the image sizes that are returned by `DescribeImages`.
         flag:
             cli-input-json: |-
                 Reads arguments from the JSON string provided.
@@ -238,6 +544,57 @@ commands:
                 For usage examples, see Pagination in the AWS Command Line Interface User Guide.
             registry-id: The Amazon Web Services account ID that's associated with the public registry that contains the repository where images are described. If you do not specify a registry, the default public registry is assumed.
             repository-name: The repository that contains the images to describe.
+            repository-type: |-
+                The type of the repository. If you don't specify a type, Amazon ECR uses `FREE`. Valid values:
+
+                - `FREE`: A free repository.
+                - `PREMIUM`: A premium repository that holds paid content.
+            starting-token: |-
+                A token to specify where to start paginating.
+                This is the NextToken from a previously truncated response.
+
+                For usage examples, see Pagination in the AWS Command Line Interface User Guide.
+    - name: describe-premium-repositories
+      description: Describes the premium repositories in a public registry, including their Amazon Web Services Marketplace products, associated repositories, and state.
+      documentation:
+        command: Describes the premium repositories in a public registry, including their Amazon Web Services Marketplace products, associated repositories, and state. Repositories in the `DRAFT`, `AVAILABLE`, and `HIDDEN` states are returned.
+        flag:
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            max-items: |-
+                The total number of items to return in the command's output.
+                If the total number of items available is more than the value specified, a NextToken is provided in the command's output.
+                To resume pagination, provide the NextToken value in the starting-token argument of a subsequent  command.
+                Do not use the NextToken response element directly outside of the AWS CLI.
+
+                For usage examples, see Pagination in the AWS Command Line Interface User Guide.
+            max-results: The maximum number of results that `DescribePremiumRepositories` returns in paginated output. When you use this parameter, `DescribePremiumRepositories` returns only `maxResults` results in a single page along with a `nextToken` response element. To see the remaining results, send another `DescribePremiumRepositories` request with the returned `nextToken` value. You can specify a value between 1 and 1000. If you don't use this parameter, `DescribePremiumRepositories` returns up to 100 results and a `nextToken` value, if applicable.
+            next-token: |-
+                The `nextToken` value that's returned from a previous paginated `DescribePremiumRepositories` request where you used `maxResults` and the results exceeded the value of that parameter. Pagination continues from the end of the previous results that returned the `nextToken` value. If there are no more results to return, this value is `null`.
+
+                This token should be treated as an opaque identifier that is only used to retrieve the next items in a list and not for other programmatic purposes.
+            page-size: |-
+                The size of each page to get in the AWS service call.
+                This does not affect the number of items returned in the command's output.
+                Setting a smaller page size results in more calls to the AWS service, retrieving fewer items in each call.
+                This can help prevent the AWS service calls from timing out.
+
+                For usage examples, see Pagination in the AWS Command Line Interface User Guide.
+            registry-id: The Amazon Web Services account ID that's associated with the public registry that contains the premium repositories to describe. If you do not specify a registry, the default public registry is assumed. You can specify only your own account ID. Cross-account access through a repository policy isn't supported for this operation.
+            repository-names: The names of the premium repositories to describe. If this parameter isn't specified, all premium repositories in the registry are described. If you specify repository names, you can't use `maxResults` or `nextToken`.
             starting-token: |-
                 A token to specify where to start paginating.
                 This is the NextToken from a previously truncated response.
@@ -333,6 +690,39 @@ commands:
                 This is the NextToken from a previously truncated response.
 
                 For usage examples, see Pagination in the AWS Command Line Interface User Guide.
+    - name: disassociate-repositories
+      description: Removes the association between two repositories in a public registry.
+      documentation:
+        command: Removes the association between two repositories in a public registry. One repository must be `FREE` and the other must be `PREMIUM`.
+        flag:
+            associated-repository-name: The name of the repository to disassociate from the source repository.
+            associated-repository-type: |-
+                The type of the repository to disassociate from the source repository. Valid values:
+
+                - `FREE`: A free repository.
+                - `PREMIUM`: A premium repository that holds paid content.
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            registry-id: The Amazon Web Services account ID that's associated with the public registry that contains the repositories to disassociate. If you do not specify a registry, the default public registry is assumed. You can specify only your own account ID. Cross-account access through a repository policy isn't supported for this operation.
+            repository-name: The name of the source repository.
+            repository-type: |-
+                The type of the source repository. Valid values:
+
+                - `FREE`: A free repository.
+                - `PREMIUM`: A premium repository that holds paid content.
     - name: get-authorization-token
       description: Retrieves an authorization token.
       documentation:
@@ -353,6 +743,27 @@ commands:
             generate-cli-skeleton: |-
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
+    - name: get-download-url-for-publisher-report
+      description: Returns a URL that you can use to download a publisher report as a compressed CSV file.
+      documentation:
+        command: Returns a URL that you can use to download a publisher report as a compressed CSV file. You can download only reports for your own account. Use `ListPublisherReports` to get the report IDs.
+        flag:
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            report-id: The ID of the publisher report to download.
     - name: get-login-password
       description: Retrieves and displays an authentication token.
       documentation:
@@ -363,6 +774,50 @@ commands:
             you can use the client to push and pull images from that registry as long as your IAM principal has access to do so until the token expires.
             The authorization token is valid for 12 hours.
             This command requires the ‘ecr-public:GetAuthorizationToken’ and ‘sts:GetServiceBearerToken’ permissions.
+    - name: get-premium-repository-catalog-data
+      description: Retrieves the catalog data that's associated with a premium repository.
+      documentation:
+        command: Retrieves the catalog data that's associated with a premium repository.
+        flag:
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            registry-id: The Amazon Web Services account ID that's associated with the public registry that contains the premium repository. If you do not specify a registry, the default public registry is assumed. You can specify only your own account ID. Cross-account access through a repository policy isn't supported for this operation.
+            repository-name: The name of the premium repository to retrieve the catalog data for.
+    - name: get-premium-repository-policy
+      description: Retrieves the repository policy for the specified premium repository.
+      documentation:
+        command: Retrieves the repository policy for the specified premium repository.
+        flag:
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            registry-id: The Amazon Web Services account ID that's associated with the public registry that contains the premium repository. If you do not specify a registry, the default public registry is assumed. You can specify only your own account ID. Cross-account access through a repository policy isn't supported for this operation.
+            repository-name: The name of the premium repository with the policy to retrieve.
     - name: get-registry-catalog-data
       description: Retrieves catalog metadata for a public registry.
       documentation:
@@ -454,6 +909,65 @@ commands:
                 This may  not  be  specified  along with --cli-input-yaml.
             registry-id: The Amazon Web Services account ID, or registry alias, that's associated with the registry to which you intend to upload layers. If you do not specify a registry, the default public registry is assumed.
             repository-name: The name of the repository that you want to upload layers to.
+            repository-type: |-
+                The type of the repository. If you don't specify a type, Amazon ECR uses `FREE`. Valid values:
+
+                - `FREE`: A free repository.
+                - `PREMIUM`: A premium repository that holds paid content.
+    - name: list-publisher-reports
+      description: Lists the publisher reports for your public registry that were created in the last 365 days.
+      documentation:
+        command: Lists the publisher reports for your public registry that were created in the last 365 days. Each report is a compressed CSV file. Reports include images in your premium repositories and in free repositories that are associated with a premium repository.
+        flag:
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            granularity: |-
+                The time period that each report covers. If you don't specify a granularity, reports of all granularities are listed. Valid values:
+
+                - `WEEKLY`: Each report covers one week, from Monday to Sunday.
+                - `MONTHLY`: Each report covers one calendar month.
+            max-items: |-
+                The total number of items to return in the command's output.
+                If the total number of items available is more than the value specified, a NextToken is provided in the command's output.
+                To resume pagination, provide the NextToken value in the starting-token argument of a subsequent  command.
+                Do not use the NextToken response element directly outside of the AWS CLI.
+
+                For usage examples, see Pagination in the AWS Command Line Interface User Guide.
+            max-results: The maximum number of results that `ListPublisherReports` returns in paginated output. When you use this parameter, `ListPublisherReports` returns only `maxResults` results in a single page along with a `nextToken` response element. To see the remaining results, send another `ListPublisherReports` request with the returned `nextToken` value. You can specify a value between 1 and 1000. If you don't use this parameter, `ListPublisherReports` returns up to 100 results and a `nextToken` value, if applicable. A page can contain fewer than `maxResults` reports, so use `nextToken` to check for more.
+            next-token: |-
+                The `nextToken` value that's returned from a previous paginated `ListPublisherReports` request. Pagination continues from the end of the previous results. You must specify the same `reportType` and `granularity` values as the request that returned the token; otherwise, the request fails with `InvalidParameterException`.
+
+                This token should be treated as an opaque identifier that is only used to retrieve the next items in a list and not for other programmatic purposes.
+            page-size: |-
+                The size of each page to get in the AWS service call.
+                This does not affect the number of items returned in the command's output.
+                Setting a smaller page size results in more calls to the AWS service, retrieving fewer items in each call.
+                This can help prevent the AWS service calls from timing out.
+
+                For usage examples, see Pagination in the AWS Command Line Interface User Guide.
+            report-type: |-
+                The type of report to list. If you don't specify a type, reports of all types are listed. Valid values:
+
+                - `SUMMARY`: The number of pulls and version checks for each image.
+                - `TRENDS`: The same counts for each image, broken down by the country, cloud provider, client, domain and company of the puller.
+            starting-token: |-
+                A token to specify where to start paginating.
+                This is the NextToken from a previously truncated response.
+
+                For usage examples, see Pagination in the AWS Command Line Interface User Guide.
     - name: list-tags-for-resource
       description: List the tags for an Amazon ECR Public resource.
       documentation:
@@ -503,9 +1017,63 @@ commands:
             image-digest: The image digest of the image manifest that corresponds to the image.
             image-manifest: The image manifest that corresponds to the image to be uploaded.
             image-manifest-media-type: The media type of the image manifest. If you push an image manifest that doesn't contain the `mediaType` field, you must specify the `imageManifestMediaType` in the request.
-            image-tag: The tag to associate with the image. This parameter is required for images that use the Docker Image Manifest V2 Schema 2 or Open Container Initiative (OCI) formats.
+            image-tag: The tag to associate with the image. This parameter is optional.
             registry-id: The Amazon Web Services account ID, or registry alias, that's associated with the public registry that contains the repository where the image is put. If you do not specify a registry, the default public registry is assumed.
             repository-name: The name of the repository where the image is put.
+            repository-type: |-
+                The type of the repository. If you don't specify a type, Amazon ECR uses `FREE`. Valid values:
+
+                - `FREE`: A free repository.
+                - `PREMIUM`: A premium repository that holds paid content.
+    - name: put-premium-repository-catalog-data
+      description: Updates the catalog data for a premium repository.
+      documentation:
+        command: Updates the catalog data for a premium repository. Fields that you include replace the stored values, and fields that you leave out aren't changed. A premium repository is listed in the Amazon ECR Public Gallery when it's `AVAILABLE` and at least one of its Amazon Web Services Marketplace products is public.
+        flag:
+            catalog-data: An object that contains the catalog data to update for the premium repository. Fields that you leave out aren't changed. To remove the logo, specify an empty `logoImageBlob`.
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            registry-id: The Amazon Web Services account ID that's associated with the public registry that contains the premium repository. If you do not specify a registry, the default public registry is assumed. You can specify only your own account ID. Cross-account access through a repository policy isn't supported for this operation.
+            repository-name: The name of the premium repository to create or update the catalog data for.
+    - name: put-premium-repository-products
+      description: Replaces the list of Amazon Web Services Marketplace products for a premium repository.
+      documentation:
+        command: |-
+            Replaces the list of Amazon Web Services Marketplace products for a premium repository. You must specify the full list of products, from one to five. To add a product, include it with the existing products.
+
+            You can remove a product only while the repository is in the `DRAFT` state. After the repository leaves the `DRAFT` state, you can only add products. A request that leaves out an existing product fails with `InvalidParameterException`.
+        flag:
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            marketplace-products: The full list of Amazon Web Services Marketplace product IDs for the premium repository. This list replaces the existing list. You can specify from one to five product IDs. Your account must own each product, and each product must have an Amazon ECR Public Premium delivery option. You can't specify the same product ID more than once.
+            registry-id: The Amazon Web Services account ID that's associated with the public registry that contains the premium repository. If you do not specify a registry, the default public registry is assumed. You can specify only your own account ID. Cross-account access through a repository policy isn't supported for this operation.
+            repository-name: The name of the premium repository to set the products for.
     - name: put-registry-catalog-data
       description: Create or update the catalog data for a public registry.
       documentation:
@@ -523,6 +1091,7 @@ commands:
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
                 It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
+            description: A description of the public registry. This description is shown in the Amazon ECR Public Gallery.
             display-name: |-
                 The display name for a public registry. The display name is shown as the repository author in the Amazon ECR Public Gallery.
 
@@ -530,6 +1099,7 @@ commands:
             generate-cli-skeleton: |-
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
+            logo-image-blob: The base64-encoded logo image for the public registry. This logo is shown in the Amazon ECR Public Gallery.
     - name: put-repository-catalog-data
       description: Creates or updates the catalog data for a repository in a public registry.
       documentation:
@@ -553,10 +1123,10 @@ commands:
                 This may  not  be  specified  along with --cli-input-yaml.
             registry-id: The Amazon Web Services account ID that's associated with the public registry the repository is in. If you do not specify a registry, the default public registry is assumed.
             repository-name: The name of the repository to create or update the catalog data for.
-    - name: set-repository-policy
-      description: Applies a repository policy to the specified public repository to control access permissions.
+    - name: set-image-status
+      description: Sets the status of an image in a premium repository to `ACTIVE` or `DEPRECATED`.
       documentation:
-        command: Applies a repository policy to the specified public repository to control access permissions. For more information, see [Amazon ECR Repository Policies](https://docs.aws.amazon.com/AmazonECR/latest/userguide/repository-policies.html) in the *Amazon Elastic Container Registry User Guide*.
+        command: Sets the status of an image in a premium repository to `ACTIVE` or `DEPRECATED`. When you deprecate an image, Amazon ECR deletes it after the deprecation period ends. You can't use this operation while the repository is in the `DRAFT` state.
         flag:
             cli-input-json: |-
                 Reads arguments from the JSON string provided.
@@ -570,13 +1140,101 @@ commands:
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
                 It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
-            force: If the policy that you want to set on a repository policy would prevent you from setting another policy in the future, you must force the [SetRepositoryPolicy]() operation. This prevents accidental repository lockouts.
+            deprecation-period-days: The number of days that Amazon ECR waits before it deletes the deprecated image. You can specify a value between 90 and 365. This parameter is required when you set `status` to `DEPRECATED`. Don't specify it when you set `status` to `ACTIVE`.
             generate-cli-skeleton: |-
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
-            policy-text: The JSON repository policy text to apply to the repository. For more information, see [Amazon ECR Repository Policies](https://docs.aws.amazon.com/AmazonECR/latest/userguide/repository-policy-examples.html) in the *Amazon Elastic Container Registry User Guide*.
+            image-id: The image ID of the image to set the status for. If you specify a tag, the tag is resolved to the digest of the image that it currently points to, and the status is set on that image.
+            registry-id: The Amazon Web Services account ID that's associated with the public registry that contains the image. If you do not specify a registry, the default public registry is assumed. You can specify only your own account ID. Cross-account access through a repository policy isn't supported for this operation.
+            repository-name: The name of the repository that contains the image.
+            repository-type: The type of the repository. You can set the image status only in a `PREMIUM` repository.
+            status: |-
+                The status to set on the image. Valid values:
+
+                - `ACTIVE`: Cancels a pending deletion. You can do this only before the scheduled deletion time.
+                - `DEPRECATED`: Schedules the image for deletion after the deprecation period.
+
+                After the scheduled deletion time, you can't change the status of the image.
+
+                If the image is part of a manifest list, Amazon ECR requires that a manifest list is deleted before the images that it references. To deprecate an image that a manifest list references, deprecate the manifest list first, with a scheduled deletion time before the image's. You can't set a manifest list to `ACTIVE` while it references deprecated images. Requests that break these rules fail with `ValidationException`.
+    - name: set-premium-repository-policy
+      description: Applies a repository policy to the specified premium repository to control access permissions.
+      documentation:
+        command: Applies a repository policy to the specified premium repository to control access permissions. For more information, see [Amazon ECR repository policies](https://docs.aws.amazon.com/AmazonECR/latest/public/public-repository-policies.html) in the *Amazon Elastic Container Registry Public User Guide*.
+        flag:
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            force: If the policy that you want to set on a premium repository policy would prevent you from setting another policy in the future, you must force the `SetPremiumRepositoryPolicy` operation. This prevents accidental premium repository lockouts.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            policy-text: The JSON repository policy text to apply to the premium repository. For more information, see [Amazon ECR repository policies](https://docs.aws.amazon.com/AmazonECR/latest/public/public-repository-policies.html) in the *Amazon Elastic Container Registry Public User Guide*.
+            registry-id: The Amazon Web Services account ID that's associated with the public registry that contains the premium repository. If you do not specify a registry, the default public registry is assumed. You can specify only your own account ID. Cross-account access through a repository policy isn't supported for this operation.
+            repository-name: The name of the premium repository to receive the policy.
+    - name: set-repository-policy
+      description: Applies a repository policy to the specified public repository to control access permissions.
+      documentation:
+        command: Applies a repository policy to the specified public repository to control access permissions. For more information, see [Amazon ECR repository policies](https://docs.aws.amazon.com/AmazonECR/latest/public/public-repository-policies.html) in the *Amazon Elastic Container Registry Public User Guide*.
+        flag:
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            force: If the policy that you want to set on a repository policy would prevent you from setting another policy in the future, you must force the `SetRepositoryPolicy` operation. This prevents accidental repository lockouts.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            policy-text: The JSON repository policy text to apply to the repository. For more information, see [Amazon ECR repository policies](https://docs.aws.amazon.com/AmazonECR/latest/public/public-repository-policies.html) in the *Amazon Elastic Container Registry Public User Guide*.
             registry-id: The Amazon Web Services account ID that's associated with the registry that contains the repository. If you do not specify a registry, the default public registry is assumed.
             repository-name: The name of the repository to receive the policy.
+    - name: set-repository-state
+      description: Sets the state of a premium repository.
+      documentation:
+        command: Sets the state of a premium repository. Use the state to control whether the repository is shown in the Amazon ECR Public Gallery. A premium repository is listed in the Amazon ECR Public Gallery when it's `AVAILABLE` and at least one of its Amazon Web Services Marketplace products is public.
+        flag:
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            registry-id: The Amazon Web Services account ID that's associated with the public registry that contains the repository. If you do not specify a registry, the default public registry is assumed. You can specify only your own account ID. Cross-account access through a repository policy isn't supported for this operation.
+            repository-name: The name of the repository to set the state for.
+            repository-type: The type of the repository. Currently, you can set the state only for a `PREMIUM` repository. `FREE` isn't supported, and the request fails with `InvalidParameterException`.
+            state: |-
+                The state to set on the repository. Valid values:
+
+                - `AVAILABLE`: Entitled buyers can pull from the repository, and it's listed in the Amazon ECR Public Gallery when at least one of its Amazon Web Services Marketplace products is public.
+                - `HIDDEN`: The repository isn't listed in the Amazon ECR Public Gallery. Buyers with an active entitlement can still pull from it.
+
+                A repository can move from `DRAFT` to `AVAILABLE`, and between `AVAILABLE` and `HIDDEN`. It can't return to `DRAFT`. Other changes fail with `InvalidParameterException`. If you specify the current state, the request succeeds and nothing changes.
     - name: tag-resource
       description: Associates the specified tags to a resource with the specified `resourceArn`.
       documentation:
@@ -651,7 +1309,63 @@ commands:
             part-last-byte: The position of the last byte of the layer part within the overall image layer.
             registry-id: The Amazon Web Services account ID, or registry alias, that's associated with the registry that you're uploading layer parts to. If you do not specify a registry, the default public registry is assumed.
             repository-name: The name of the repository that you're uploading layer parts to.
-            upload-id: The upload ID from a previous [InitiateLayerUpload]() operation to associate with the layer part upload.
+            repository-type: |-
+                The type of the repository. If you don't specify a type, Amazon ECR uses `FREE`. Valid values:
+
+                - `FREE`: A free repository.
+                - `PREMIUM`: A premium repository that holds paid content.
+            upload-id: The upload ID from a previous `InitiateLayerUpload` operation to associate with the layer part upload.
+    - name: wait
+      description: Wait  until  a particular condition is satisfied.
+      commands:
+        - name: image-scan-complete
+          description: Returns the scan status and vulnerability findings for an image in a premium repository.
+          documentation:
+            command: Returns the scan status and vulnerability findings for an image in a premium repository. Images in premium repositories are scanned automatically when they're pushed, and are rescanned as new vulnerabilities are published. Image scanning isn't currently supported for free repositories.
+            flag:
+                cli-input-json: |-
+                    Reads arguments from the JSON string provided.
+                    The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                    If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                    It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                    This may  not  be  specified  along with --cli-input-yaml.
+                cli-input-yaml: |-
+                    Reads arguments from the JSON string provided.
+                    The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                    If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                    It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                    This may  not  be  specified  along with --cli-input-yaml.
+                generate-cli-skeleton: |-
+                    If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                    This may  not  be  specified  along with --cli-input-yaml.
+                image-id: The image ID of the image to describe scan findings for.
+                max-items: |-
+                    The total number of items to return in the command's output.
+                    If the total number of items available is more than the value specified, a NextToken is provided in the command's output.
+                    To resume pagination, provide the NextToken value in the starting-token argument of a subsequent  command.
+                    Do not use the NextToken response element directly outside of the AWS CLI.
+
+                    For usage examples, see Pagination in the AWS Command Line Interface User Guide.
+                max-results: The maximum number of results that `DescribeImageScanFindings` returns in paginated output. When you use this parameter, `DescribeImageScanFindings` returns only `maxResults` results in a single page along with a `nextToken` response element. To see the remaining results, send another `DescribeImageScanFindings` request with the returned `nextToken` value. You can specify a value between 1 and 100. If you don't use this parameter, `DescribeImageScanFindings` returns up to 100 results and a `nextToken` value, if applicable.
+                next-token: |-
+                    The `nextToken` value that's returned from a previous paginated `DescribeImageScanFindings` request where you used `maxResults` and the results exceeded the value of that parameter. Pagination continues from the end of the previous results that returned the `nextToken` value. If there are no more results to return, this value is `null`.
+
+                    This token should be treated as an opaque identifier that is only used to retrieve the next items in a list and not for other programmatic purposes.
+                page-size: |-
+                    The size of each page to get in the AWS service call.
+                    This does not affect the number of items returned in the command's output.
+                    Setting a smaller page size results in more calls to the AWS service, retrieving fewer items in each call.
+                    This can help prevent the AWS service calls from timing out.
+
+                    For usage examples, see Pagination in the AWS Command Line Interface User Guide.
+                registry-id: The Amazon Web Services account ID that's associated with the public registry that contains the repository where the image is. If you do not specify a registry, the default public registry is assumed. You can specify only your own account ID. Cross-account access through a repository policy isn't supported for this operation.
+                repository-name: The repository that contains the image to describe scan findings for.
+                repository-type: The type of the repository. Currently, image scanning is supported only for premium repositories, so you must specify `PREMIUM`. If you don't specify a type, Amazon ECR uses `FREE`, and the request fails with `ValidationException`.
+                starting-token: |-
+                    A token to specify where to start paginating.
+                    This is the NextToken from a previously truncated response.
+
+                    For usage examples, see Pagination in the AWS Command Line Interface User Guide.
 documentation:
     command: |-
         Amazon Elastic Container Registry Public

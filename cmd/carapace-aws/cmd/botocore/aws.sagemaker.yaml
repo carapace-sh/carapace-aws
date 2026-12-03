@@ -19,6 +19,20 @@ commands:
                 - DerivedFrom
                 - Produced
                 - SameAs
+    - name: add-candidate
+      description: Adds a candidate and its evaluation metrics to a leaderboard, or adds evaluation metrics to an existing candidate.
+      flags:
+        --candidate-config=!: The configuration that identifies the candidate.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: A unique, case-sensitive identifier for the request.
+        --display-name=: A display name for the candidate.
+        --evaluation-results=!:
+            description: The evaluation metrics to add to the candidate, grouped by evaluation criterion.
+            nargs: -1
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --labels=: Key-value pairs that describe the candidate.
+        --leaderboard-arn=!: The Amazon Resource Name (ARN) of the leaderboard to add the candidate to.
     - name: add-inference-gateway
       description: Adds an in-cluster inference gateway to a global inference gateway.
       flags:
@@ -589,6 +603,7 @@ commands:
         --tags=:
             description: An array of key-value pairs.
             nargs: -1
+        --tracing-config=: The configuration for tracing the inference requests that the endpoint receives.
         --vpc-config=: ""
     - name: create-experiment
       description: Creates a SageMaker *experiment*.
@@ -879,6 +894,8 @@ commands:
                 - SyntheticDataGeneration
                 - DataQualityEvaluation
                 - AgentRFTEvaluation
+                - GenAIEvaluation
+                - GapAnalysis
                 - DataTransformation
     - name: create-labeling-job
       description: Creates a job that uses workers to label the data objects in your input dataset.
@@ -898,9 +915,30 @@ commands:
         --tags=:
             description: An array of key/value pairs.
             nargs: -1
+    - name: create-leaderboard
+      description: Creates a leaderboard.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: A unique, case-sensitive identifier for the request.
+        --description=: A description of the leaderboard.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --name=!: The name of the leaderboard.
+        --required-metrics=:
+            description: The metrics that you expect each candidate on the leaderboard to report, grouped by evaluation criterion.
+            nargs: -1
+        --tags=:
+            description: Tags to apply to the leaderboard.
+            nargs: -1
+        --type=!: The type of the leaderboard.
+      completion:
+        flag:
+            type:
+                - CUSTOMER_MODEL
     - name: create-mlflow-app
       description: Creates an MLflow Tracking Server using a general purpose Amazon S3 bucket as the artifact store.
       flags:
+        --access-control-configuration=: Specifies the fine-grained access control (FGAC) configuration for the MLflow App, including whether FGAC is enabled and the Platform Admin.
         --account-default-status=: Indicates whether this MLflow app is the default for the entire account.
         --artifact-store-uri=!: The S3 URI for a general purpose bucket to use as the MLflow App artifact store.
         --cli-input-json=: Read arguments from the JSON string provided.
@@ -1035,6 +1073,21 @@ commands:
         --stopping-condition=: ""
         --tags=:
             description: (Optional) An array of key-value pairs.
+            nargs: -1
+    - name: create-model-monitor-config
+      description: Creates a model monitor configuration.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time.
+        --evaluation-config=: The evaluation monitoring settings.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --model-monitor-config-name=!: The name of the model monitor configuration.
+        --monitoring-source=!: The source that the model monitor configuration monitors.
+        --role-arn=!: The Amazon Resource Name (ARN) of the IAM role that the model monitor configuration uses.
+        --schedule-config=!: The schedule on which the model monitor configuration runs.
+        --tags=:
+            description: A list of key-value pairs to apply to the model monitor configuration.
             nargs: -1
     - name: create-model-package
       description: Creates a model package that you can use to create SageMaker models or list on Amazon Web Services Marketplace, or a versioned model that is part of a model group.
@@ -1579,11 +1632,12 @@ commands:
             description: (Optional) An array of key-value pairs.
             nargs: -1
     - name: create-project
-      description: Creates a machine learning (ML) project that can contain one or more templates that set up an ML pipeline from training to deploying an approved model.
+      description: Creates a machine learning (ML) project.
       flags:
         --cli-input-json=: Read arguments from the JSON string provided.
         --cli-input-yaml=: Read arguments from the YAML string provided.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --project-config=: The configuration for a `STANDARD` project.
         --project-description=: A description for the project.
         --project-name=!: The name of the project.
         --service-catalog-provisioning-details=: The product ID and provisioning artifact ID to provision a service catalog.
@@ -1890,6 +1944,14 @@ commands:
         --destination-arn=!: The Amazon Resource Name (ARN) of the destination.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
         --source-arn=!: The ARN of the source.
+    - name: delete-candidate
+      description: Deletes a candidate and all of its evaluation metrics from a leaderboard.
+      flags:
+        --candidate-id=!: The ID of the candidate to delete.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --leaderboard-arn=!: The Amazon Resource Name (ARN) of the leaderboard that the candidate belongs to.
     - name: delete-cluster
       description: Delete a SageMaker HyperPod cluster.
       flags:
@@ -2134,7 +2196,16 @@ commands:
                 - SyntheticDataGeneration
                 - DataQualityEvaluation
                 - AgentRFTEvaluation
+                - GenAIEvaluation
+                - GapAnalysis
                 - DataTransformation
+    - name: delete-leaderboard
+      description: Deletes a leaderboard and its tags.
+      flags:
+        --arn=!: The Amazon Resource Name (ARN) of the leaderboard to delete.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
     - name: delete-mlflow-app
       description: Deletes an MLflow App.
       flags:
@@ -2177,6 +2248,13 @@ commands:
         --cli-input-yaml=: Read arguments from the YAML string provided.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
         --job-definition-name=!: The name of the model explainability job definition to delete.
+    - name: delete-model-monitor-config
+      description: Deletes a model monitor configuration.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --model-monitor-config-name-or-arn=!: The name or Amazon Resource Name (ARN) of the model monitor configuration.
     - name: delete-model-package
       description: Deletes a model package.
       flags:
@@ -2713,6 +2791,8 @@ commands:
                 - SyntheticDataGeneration
                 - DataQualityEvaluation
                 - AgentRFTEvaluation
+                - GenAIEvaluation
+                - GapAnalysis
                 - DataTransformation
     - name: describe-job-schema-version
       description: Returns the JSON schema for a specified job category and schema version.
@@ -2729,6 +2809,8 @@ commands:
                 - SyntheticDataGeneration
                 - DataQualityEvaluation
                 - AgentRFTEvaluation
+                - GenAIEvaluation
+                - GapAnalysis
                 - DataTransformation
     - name: describe-labeling-job
       description: Gets information about a labeling job.
@@ -3054,6 +3136,14 @@ commands:
         --cli-input-yaml=: Read arguments from the YAML string provided.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
         --training-plan-extension-offering-id=!: The unique identifier of the extension offering to purchase.
+    - name: get-candidate
+      description: Returns information about a candidate on a leaderboard, including all of its evaluation metrics.
+      flags:
+        --candidate-id=!: The ID of the candidate.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --leaderboard-arn=!: The Amazon Resource Name (ARN) of the leaderboard that the candidate belongs to.
     - name: get-capacity-reservation-usage
       description: Returns the number of instances in use from a SageMaker Capacity Reservation, for each account that uses them.
       flags:
@@ -3080,6 +3170,13 @@ commands:
         --cli-input-yaml=: Read arguments from the YAML string provided.
         --endpoint-name=!: The name of the endpoint.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+    - name: get-leaderboard
+      description: Returns information about a leaderboard.
+      flags:
+        --arn=!: The Amazon Resource Name (ARN) of the leaderboard.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
     - name: get-lineage-group-policy
       description: The resource policy for the lineage group.
       flags:
@@ -3087,6 +3184,21 @@ commands:
         --cli-input-yaml=: Read arguments from the YAML string provided.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
         --lineage-group-name=!: The name or Amazon Resource Name (ARN) of the lineage group.
+    - name: get-model-monitor-config
+      description: Returns information about a model monitor configuration.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --model-monitor-config-name-or-arn=!: The name or Amazon Resource Name (ARN) of the model monitor configuration.
+    - name: get-model-monitor-execution
+      description: Returns information about one execution of a model monitor configuration.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --model-monitor-config-name-or-arn=!: The name or Amazon Resource Name (ARN) of the model monitor configuration.
+        --scheduled-at=!: The date and time that the execution was scheduled to run.
     - name: get-model-package-group-policy
       description: Gets a resource policy that manages access for a model group.
       flags:
@@ -3472,6 +3584,30 @@ commands:
                 - Failed
                 - Stopped
                 - Stopping
+    - name: list-candidates
+      description: Lists the candidates on a leaderboard.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --filters=: Filters that return only the candidates that match all of the filter values that you specify.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --leaderboard-arn=!: The Amazon Resource Name (ARN) of the leaderboard.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of candidates to return in the response.
+        --next-token=: If the result of the previous `ListCandidates` request was truncated, the response includes a `NextToken`.
+        --page-size=: The size of each page to get in the AWS service call.
+        --sort-by=: The field to sort the candidates by.
+        --sort-metric=: The metric to sort the candidates by.
+        --sort-order=: The sort order.
+        --starting-token=: A token to specify where to start paginating.
+      completion:
+        flag:
+            sort-by:
+                - CREATION_TIME
+                - METRIC
+            sort-order:
+                - ASCENDING
+                - DESCENDING
     - name: list-candidates-for-auto-ml-job
       description: List the candidates created for the job.
       flags:
@@ -4510,6 +4646,8 @@ commands:
                 - SyntheticDataGeneration
                 - DataQualityEvaluation
                 - AgentRFTEvaluation
+                - GenAIEvaluation
+                - GapAnalysis
                 - DataTransformation
     - name: list-jobs
       description: Lists jobs in a specified category.
@@ -4538,6 +4676,8 @@ commands:
                 - SyntheticDataGeneration
                 - DataQualityEvaluation
                 - AgentRFTEvaluation
+                - GenAIEvaluation
+                - GapAnalysis
                 - DataTransformation
             sort-by:
                 - Name
@@ -4613,6 +4753,17 @@ commands:
             sort-order:
                 - Ascending
                 - Descending
+    - name: list-leaderboards
+      description: Lists the leaderboards in the caller's account and Region.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of leaderboards to return in the response.
+        --next-token=: If the result of the previous `ListLeaderboards` request was truncated, the response includes a `NextToken`.
+        --page-size=: The size of each page to get in the AWS service call.
+        --starting-token=: A token to specify where to start paginating.
     - name: list-lineage-groups
       description: A list of lineage groups shared with your Amazon Web Services account.
       flags:
@@ -4874,6 +5025,48 @@ commands:
         --page-size=: The size of each page to get in the AWS service call.
         --search-expression=: One or more filters that searches for the specified resource or resources in a search.
         --starting-token=: A token to specify where to start paginating.
+    - name: list-model-monitor-configs
+      description: Lists the model monitor configurations that are attached to a single target, a SageMaker AI endpoint or an Amazon Bedrock model, in your account.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of results to return in the response.
+        --next-token=: If the previous response was truncated, you receive this token.
+        --page-size=: The size of each page to get in the AWS service call.
+        --starting-token=: A token to specify where to start paginating.
+        --target-name=!: 'The name of the target whose model monitor configurations you want to list: the endpoint name or the Amazon Bedrock model ID, depending on `TargetType`.'
+        --target-type=!: The type of the target whose model monitor configurations you want to list.
+      completion:
+        flag:
+            target-type:
+                - SageMakerEndpoint
+                - BedrockModel
+    - name: list-model-monitor-executions
+      description: Lists the executions of a model monitor configuration, newest first.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of results to return in the response.
+        --model-monitor-config-name-or-arn=!: The name or Amazon Resource Name (ARN) of the model monitor configuration.
+        --next-token=: If the previous response was truncated, you receive this token.
+        --page-size=: The size of each page to get in the AWS service call.
+        --scheduled-after=: A filter that returns only executions that were scheduled to run after the specified time.
+        --scheduled-before=: A filter that returns only executions that were scheduled to run before the specified time.
+        --starting-token=: A token to specify where to start paginating.
+        --status-equals=: A filter that returns only executions with the specified status.
+      completion:
+        flag:
+            status-equals:
+                - Pending
+                - InProgress
+                - Completed
+                - Failed
+                - Stopping
+                - Stopped
     - name: list-model-package-groups
       description: Gets a list of the model groups in your Amazon Web Services account.
       flags:
@@ -5379,11 +5572,15 @@ commands:
         --name-contains=: A filter that returns the projects whose name contains a specified string.
         --next-token=: If the result of the previous `ListProjects` request was truncated, the response includes a `NextToken`.
         --page-size=: The size of each page to get in the AWS service call.
+        --project-type=: A filter that returns only projects of the specified type.
         --sort-by=: The field by which to sort results.
         --sort-order=: The sort order for results.
         --starting-token=: A token to specify where to start paginating.
       completion:
         flag:
+            project-type:
+                - CLASSIC
+                - STANDARD
             sort-by:
                 - Name
                 - CreationTime
@@ -5844,10 +6041,12 @@ commands:
         --filters=: A set of filtering parameters that allow you to specify which entities should be returned.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
         --include-edges: Setting this value to `True` retrieves not only the entities of interest but also the [Associations](https://docs.aws.amazon.com/sagemaker/latest/dg/lineage-tracking-entities.html) and lineage entities on the path.
+        --include-source: Set to `True` to include the `Source` of each lineage entity in the response.
         --max-depth=: The maximum depth in lineage relationships from the `StartArns` that are traversed.
         --max-results=: Limits the number of vertices in the results.
         --next-token=: Limits the number of vertices in the request.
         --no-include-edges: Setting this value to `True` retrieves not only the entities of interest but also the [Associations](https://docs.aws.amazon.com/sagemaker/latest/dg/lineage-tracking-entities.html) and lineage entities on the path.
+        --no-include-source: Set to `True` to include the `Source` of each lineage entity in the response.
         --start-arns=:
             description: A list of resource Amazon Resource Name (ARN) that represent the starting point for your lineage query.
             nargs: -1
@@ -6160,6 +6359,8 @@ commands:
                 - SyntheticDataGeneration
                 - DataQualityEvaluation
                 - AgentRFTEvaluation
+                - GenAIEvaluation
+                - GapAnalysis
                 - DataTransformation
     - name: stop-labeling-job
       description: Stops a running labeling job.
@@ -6657,6 +6858,7 @@ commands:
     - name: update-mlflow-app
       description: Updates an MLflow App.
       flags:
+        --access-control-configuration=: Specifies the fine-grained access control (FGAC) configuration for the MLflow App.
         --account-default-status=: Indicates whether this this MLflow App is the default for the account.
         --arn=!: The ARN of the MLflow App to update.
         --artifact-store-uri=: The new S3 URI for the general purpose bucket to use as the artifact store for the MLflow App.
@@ -6714,6 +6916,19 @@ commands:
                 - PendingReview
                 - Approved
                 - Archived
+    - name: update-model-monitor-config
+      description: Updates a model monitor configuration.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time.
+        --enabled: Specifies whether the model monitor configuration is enabled.
+        --evaluation-config=: The evaluation monitoring settings.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --model-monitor-config-name-or-arn=!: The name or Amazon Resource Name (ARN) of the model monitor configuration.
+        --no-enabled: Specifies whether the model monitor configuration is enabled.
+        --role-arn=: The Amazon Resource Name (ARN) of the IAM role that the model monitor configuration uses.
+        --schedule-config=: The schedule on which the model monitor configuration runs.
     - name: update-model-package
       description: Updates a versioned model.
       flags:

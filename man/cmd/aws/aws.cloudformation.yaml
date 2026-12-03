@@ -254,9 +254,9 @@ commands:
             on-stack-failure: |-
                 Determines what action will be taken if stack creation fails. If this parameter is specified, the `DisableRollback` parameter to the [ExecuteChangeSet](https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_ExecuteChangeSet.html) API operation must not be specified. This must be one of these values:
 
-                - `DELETE` - Deletes the change set if the stack creation fails. This is only valid when the `ChangeSetType` parameter is set to `CREATE`. If the deletion of the stack fails, the status of the stack is `DELETE_FAILED`.
-                - `DO_NOTHING` - if the stack creation fails, do nothing. This is equivalent to specifying `true` for the `DisableRollback` parameter to the [ExecuteChangeSet](https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_ExecuteChangeSet.html) API operation.
-                - `ROLLBACK` - if the stack creation fails, roll back the stack. This is equivalent to specifying `false` for the `DisableRollback` parameter to the [ExecuteChangeSet](https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_ExecuteChangeSet.html) API operation.
+                - `DELETE` – Deletes the stack if the stack creation fails. This is only valid when the `ChangeSetType` parameter is set to `CREATE`. If the deletion of the stack fails, the status of the stack is `DELETE_FAILED`.
+                - `DO_NOTHING` – If the stack creation fails, do nothing. This is equivalent to specifying `true` for the `DisableRollback` parameter to the [ExecuteChangeSet](https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_ExecuteChangeSet.html) API operation.
+                - `ROLLBACK` – If the stack creation fails, roll back the stack. This is equivalent to specifying `false` for the `DisableRollback` parameter to the [ExecuteChangeSet](https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_ExecuteChangeSet.html) API operation.
 
                 For nested stacks, when the `OnStackFailure` parameter is set to `DELETE` for the change set for the parent stack, any failure in a child stack will cause the parent stack creation to fail and all stacks to be deleted.
             parameters: A list of `Parameter` structures that specify input parameters for the change set. For more information, see the [Parameter]() data type.
@@ -2033,6 +2033,10 @@ commands:
             - `TypeArn` only: Returns summaries for a specific Hook.
             - `TypeArn` and `Status`: Returns summaries for a specific Hook filtered by status.
             - `TargetId` and `TargetType`: Returns summaries for a specific Hook invocation target.
+            - `HookCategory` only: Returns summaries for the specified category.
+            - `HookCategory`, `TargetId`, and `TargetType` set to `CHANGE_SET`: Returns summaries for the specified category and change set.
+
+            A response can contain no results and a `NextToken`. Continue calling with `NextToken` until no token is returned.
         flag:
             cli-input-json: |-
                 Reads arguments from the JSON string provided.
@@ -2049,6 +2053,16 @@ commands:
             generate-cli-skeleton: |-
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
+            hook-category: |-
+                Filters results by Hook category. Can be used alone or with a `CHANGE_SET` target. Can't be used with `TypeArn` or `Status`. Valid values are:
+
+                MANAGED
+
+                Results from Hooks managed by Amazon Web Services.
+
+                CUSTOM
+
+                Results from all other Hooks, including Amazon Web Services published Hooks that you activate.
             next-token: The token for the next set of items to return. (You received this token from a previous call.)
             status: |-
                 Filters results by the status of Hook invocations. Can only be used in combination with `TypeArn`. Valid values are:

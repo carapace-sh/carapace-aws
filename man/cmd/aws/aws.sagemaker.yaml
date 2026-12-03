@@ -31,6 +31,41 @@ commands:
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
             source-arn: The ARN of the source.
+    - name: add-candidate
+      description: Adds a candidate and its evaluation metrics to a leaderboard, or adds evaluation metrics to an existing candidate.
+      documentation:
+        command: |-
+            Adds a candidate and its evaluation metrics to a leaderboard, or adds evaluation metrics to an existing candidate.
+
+            The candidate configuration (`CandidateConfig`) identifies the candidate. SageMaker derives the `CandidateId` from the configuration, so the same configuration always produces the same `CandidateId` on a leaderboard. The display name and labels aren't part of the identity.
+
+            If a candidate with the same configuration already exists on the leaderboard, `AddCandidate` updates it as follows:
+
+            - Adds the evaluation metrics in the request to the candidate's existing metrics.
+            - Replaces the candidate's labels if you specify `Labels`. If you don't specify `Labels`, the existing labels are kept.
+            - Keeps the existing display name. `DisplayName` takes effect only when the candidate is created.
+        flag:
+            candidate-config: The configuration that identifies the candidate. Candidates with the same configuration have the same `CandidateId`.
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            client-token: A unique, case-sensitive identifier for the request. If you don't specify a client token, the Amazon Web Services SDKs and the Amazon Web Services CLI generate one for you.
+            display-name: A display name for the candidate. SageMaker uses this value only when it creates the candidate. If the candidate already exists, SageMaker keeps its existing display name. The display name can't contain control characters or format characters.
+            evaluation-results: The evaluation metrics to add to the candidate, grouped by evaluation criterion.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            labels: 'Key-value pairs that describe the candidate. Labels aren''t part of the candidate''s identity. If the candidate already exists, these labels replace its existing labels. To remove all labels, specify an empty map. If you don''t specify labels, the existing labels are kept. Label keys and values can contain only Unicode letters, numbers, spaces, and the following characters: `_ . : / = + - @`.'
+            leaderboard-arn: The Amazon Resource Name (ARN) of the leaderboard to add the candidate to.
     - name: add-inference-gateway
       description: Adds an in-cluster inference gateway to a global inference gateway.
       documentation:
@@ -1167,6 +1202,7 @@ commands:
             production-variants: An array of `ProductionVariant` objects, one for each model that you want to host at this endpoint.
             shadow-production-variants: An array of `ProductionVariant` objects, one for each model that you want to host at this endpoint in shadow mode with production traffic replicated from the model specified on `ProductionVariants`. If you use this field, you can only specify one variant for `ProductionVariants` and one variant for `ShadowProductionVariants`.
             tags: An array of key-value pairs. You can use tags to categorize your Amazon Web Services resources in different ways, for example, by purpose, owner, or environment. For more information, see [Tagging Amazon Web Services Resources](https://docs.aws.amazon.com/general/latest/gr/aws_tagging.html).
+            tracing-config: The configuration for tracing the inference requests that the endpoint receives.
             vpc-config: ""
     - name: create-experiment
       description: Creates a SageMaker *experiment*.
@@ -1734,6 +1770,14 @@ commands:
 
             Transform datasets into the format you need, for example for model customization.
 
+            GapAnalysis
+
+            Run a gap analysis job. Analyze completed model evaluation results against your evaluation criteria to find the records that fail and categorize the failures behind model underperformance in your domain.
+
+            GenAIEvaluation
+
+            Evaluate models against evaluation criteria, such as large language model (LLM)-as-a-judge evaluators, or score your own pre-generated responses. Use this category to check response quality before you deploy.
+
             SyntheticDataGeneration
 
             Generate synthetic training and testing datasets from your context data and specifications.
@@ -1844,11 +1888,41 @@ commands:
             role-arn: The Amazon Resource Number (ARN) that Amazon SageMaker assumes to perform tasks on your behalf during data labeling. You must grant this role the necessary permissions so that Amazon SageMaker can successfully complete data labeling.
             stopping-conditions: A set of conditions for stopping the labeling job. If any of the conditions are met, the job is automatically stopped. You can use these conditions to control the cost of data labeling.
             tags: An array of key/value pairs. For more information, see [Using Cost Allocation Tags](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html#allocation-what) in the *Amazon Web Services Billing and Cost Management User Guide*.
+    - name: create-leaderboard
+      description: Creates a leaderboard.
+      documentation:
+        command: |-
+            Creates a leaderboard. A leaderboard ranks candidates, such as your models, by the evaluation metrics that you add to it with `AddCandidate`.
+
+            The leaderboard name must be unique in your account in the current Region. If a leaderboard with the same name already exists, `CreateLeaderboard` returns a `ResourceAlreadyExists` error.
+        flag:
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            client-token: A unique, case-sensitive identifier for the request. If you don't specify a client token, the Amazon Web Services SDKs and the Amazon Web Services CLI generate one for you.
+            description: A description of the leaderboard.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            name: The name of the leaderboard. The name must be unique in your account in the current Region.
+            required-metrics: The metrics that you expect each candidate on the leaderboard to report, grouped by evaluation criterion. SageMaker stores this list with the leaderboard and returns it in `GetLeaderboard`. `AddCandidate` doesn't check evaluation metrics against this list. You can't change the list after you create the leaderboard.
+            tags: Tags to apply to the leaderboard. You can add tags to your leaderboard in the same way you add them in other Amazon Web Services services that support tagging. For more information about tagging Amazon Web Services resources, see [Tagging your Amazon Web Services resources](https://docs.aws.amazon.com/tag-editor/latest/userguide/tagging.html) in the *Tagging Amazon Web Services Resources User Guide*.
+            type: The type of the leaderboard. The type determines what kind of candidates the leaderboard ranks.
     - name: create-mlflow-app
       description: Creates an MLflow Tracking Server using a general purpose Amazon S3 bucket as the artifact store.
       documentation:
         command: Creates an MLflow Tracking Server using a general purpose Amazon S3 bucket as the artifact store.
         flag:
+            access-control-configuration: Specifies the fine-grained access control (FGAC) configuration for the MLflow App, including whether FGAC is enabled and the Platform Admin. To enable FGAC when you create the app, set `Status` to `ENABLED` and specify an `AdminPrincipalArn`. If you don't specify this parameter, the app doesn't use FGAC.
             account-default-status: Indicates whether this MLflow app is the default for the entire account.
             artifact-store-uri: The S3 URI for a general purpose bucket to use as the MLflow App artifact store.
             cli-input-json: |-
@@ -2064,6 +2138,38 @@ commands:
             role-arn: The Amazon Resource Name (ARN) of an IAM role that Amazon SageMaker AI can assume to perform tasks on your behalf.
             stopping-condition: ""
             tags: (Optional) An array of key-value pairs. For more information, see [Using Cost Allocation Tags](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html#allocation-whatURL) in the *Amazon Web Services Billing and Cost Management User Guide*.
+    - name: create-model-monitor-config
+      description: Creates a model monitor configuration.
+      documentation:
+        command: |-
+            Creates a model monitor configuration.
+
+            The operation runs synchronously and is idempotent. If you retry the request with the same `ClientToken`, you get the result of the original request.
+
+            This operation is in public preview release for Amazon SageMaker AI and is subject to change. This feature is not recommended for production environments.
+        flag:
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            client-token: A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token, you get the result of the original request and no error.
+            evaluation-config: The evaluation monitoring settings. Specify `EvaluationConfig`.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            model-monitor-config-name: The name of the model monitor configuration.
+            monitoring-source: The source that the model monitor configuration monitors.
+            role-arn: The Amazon Resource Name (ARN) of the IAM role that the model monitor configuration uses.
+            schedule-config: The schedule on which the model monitor configuration runs.
+            tags: A list of key-value pairs to apply to the model monitor configuration. For information about tagging, see [Tagging Amazon Web Services resources](https://docs.aws.amazon.com/general/latest/gr/aws_tagging.html) in the *Amazon Web Services General Reference*.
     - name: create-model-package
       description: Creates a model package that you can use to create SageMaker models or list on Amazon Web Services Marketplace, or a versioned model that is part of a model group.
       documentation:
@@ -2617,9 +2723,15 @@ commands:
 
                 Do not include any security-sensitive information including account access IDs, secrets, or tokens in any tags. As part of the shared responsibility model, you are responsible for any potential exposure, unauthorized access, or compromise of your sensitive data if caused by security-sensitive information included in the request tag variable or plain text fields.
     - name: create-project
-      description: Creates a machine learning (ML) project that can contain one or more templates that set up an ML pipeline from training to deploying an approved model.
+      description: Creates a machine learning (ML) project.
       documentation:
-        command: Creates a machine learning (ML) project that can contain one or more templates that set up an ML pipeline from training to deploying an approved model.
+        command: |-
+            Creates a machine learning (ML) project. You can create the following types of projects:
+
+            - `CLASSIC` - A project that contains one or more templates that set up an ML pipeline from training to deploying an approved model. To create a `CLASSIC` project, specify `ServiceCatalogProvisioningDetails` or `TemplateProviders`.
+            - `STANDARD` - A project that SageMaker sets up with an Amazon Web Services CodeCommit repository and a leaderboard. To create a `STANDARD` project, specify `ProjectConfig`.
+
+            `STANDARD` projects are available only in the US East (N. Virginia) and US West (Oregon) Regions.
         flag:
             cli-input-json: |-
                 Reads arguments from the JSON string provided.
@@ -2636,6 +2748,7 @@ commands:
             generate-cli-skeleton: |-
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
+            project-config: The configuration for a `STANDARD` project. Specify this to create a `STANDARD` project. You can't specify `ProjectConfig` together with `ServiceCatalogProvisioningDetails` or `TemplateProviders`.
             project-description: A description for the project.
             project-name: The name of the project.
             service-catalog-provisioning-details: The product ID and provisioning artifact ID to provision a service catalog. The provisioning artifact ID will default to the latest provisioning artifact ID of the product, if you don't provide the provisioning artifact ID. For more information, see [What is Amazon Web Services Service Catalog](https://docs.aws.amazon.com/servicecatalog/latest/adminguide/introduction.html).
@@ -3269,6 +3382,28 @@ commands:
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
             source-arn: The ARN of the source.
+    - name: delete-candidate
+      description: Deletes a candidate and all of its evaluation metrics from a leaderboard.
+      documentation:
+        command: Deletes a candidate and all of its evaluation metrics from a leaderboard.
+        flag:
+            candidate-id: The ID of the candidate to delete.
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            leaderboard-arn: The Amazon Resource Name (ARN) of the leaderboard that the candidate belongs to.
     - name: delete-cluster
       description: Delete a SageMaker HyperPod cluster.
       documentation:
@@ -3948,6 +4083,30 @@ commands:
                 This may  not  be  specified  along with --cli-input-yaml.
             job-category: The category of the job to delete.
             job-name: The name of the job to delete.
+    - name: delete-leaderboard
+      description: Deletes a leaderboard and its tags.
+      documentation:
+        command: |-
+            Deletes a leaderboard and its tags.
+
+            You can't delete a leaderboard that has candidates. Delete its candidates first with `DeleteCandidate`. If the leaderboard still has candidates, `DeleteLeaderboard` returns a `ConflictException` error.
+        flag:
+            arn: The Amazon Resource Name (ARN) of the leaderboard to delete.
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
     - name: delete-mlflow-app
       description: Deletes an MLflow App.
       documentation:
@@ -4074,6 +4233,34 @@ commands:
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
             job-definition-name: The name of the model explainability job definition to delete.
+    - name: delete-model-monitor-config
+      description: Deletes a model monitor configuration.
+      documentation:
+        command: |-
+            Deletes a model monitor configuration. You identify the configuration by its name or Amazon Resource Name (ARN). Deletion is asynchronous: the status of the configuration changes to `Deleting`, and SageMaker AI removes the configuration when deletion completes. The response is empty.
+
+            This operation is in public preview release for Amazon SageMaker AI and is subject to change. This feature is not recommended for production environments.
+        flag:
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            model-monitor-config-name-or-arn: |-
+                The name or Amazon Resource Name (ARN) of the model monitor configuration. Specify one of the following:
+
+                - The name of the model monitor configuration.
+                - The Amazon Resource Name (ARN) of the model monitor configuration.
     - name: delete-model-package
       description: Deletes a model package.
       documentation:
@@ -6588,6 +6775,28 @@ commands:
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
             training-plan-extension-offering-id: The unique identifier of the extension offering to purchase. You can retrieve this ID from the `TrainingPlanExtensionOfferings` in the response of the `SearchTrainingPlanOfferings` API.
+    - name: get-candidate
+      description: Returns information about a candidate on a leaderboard, including all of its evaluation metrics.
+      documentation:
+        command: Returns information about a candidate on a leaderboard, including all of its evaluation metrics.
+        flag:
+            candidate-id: The ID of the candidate.
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            leaderboard-arn: The Amazon Resource Name (ARN) of the leaderboard that the candidate belongs to.
     - name: get-capacity-reservation-usage
       description: Returns the number of instances in use from a SageMaker Capacity Reservation, for each account that uses them.
       documentation:
@@ -6675,6 +6884,27 @@ commands:
             generate-cli-skeleton: |-
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
+    - name: get-leaderboard
+      description: Returns information about a leaderboard.
+      documentation:
+        command: Returns information about a leaderboard.
+        flag:
+            arn: The Amazon Resource Name (ARN) of the leaderboard.
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
     - name: get-lineage-group-policy
       description: The resource policy for the lineage group.
       documentation:
@@ -6696,6 +6926,63 @@ commands:
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
             lineage-group-name: The name or Amazon Resource Name (ARN) of the lineage group.
+    - name: get-model-monitor-config
+      description: Returns information about a model monitor configuration.
+      documentation:
+        command: |-
+            Returns information about a model monitor configuration. You identify the configuration by its name or Amazon Resource Name (ARN).
+
+            This operation is in public preview release for Amazon SageMaker AI and is subject to change. This feature is not recommended for production environments.
+        flag:
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            model-monitor-config-name-or-arn: |-
+                The name or Amazon Resource Name (ARN) of the model monitor configuration. Specify one of the following:
+
+                - The name of the model monitor configuration.
+                - The Amazon Resource Name (ARN) of the model monitor configuration.
+    - name: get-model-monitor-execution
+      description: Returns information about one execution of a model monitor configuration.
+      documentation:
+        command: |-
+            Returns information about one execution of a model monitor configuration. You identify the execution by the name or Amazon Resource Name (ARN) of the configuration and the time that the execution was scheduled to run.
+
+            This operation is in public preview release for Amazon SageMaker AI and is subject to change. This feature is not recommended for production environments.
+        flag:
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            model-monitor-config-name-or-arn: |-
+                The name or Amazon Resource Name (ARN) of the model monitor configuration. Specify one of the following:
+
+                - The name of the model monitor configuration.
+                - The Amazon Resource Name (ARN) of the model monitor configuration.
+            scheduled-at: The date and time that the execution was scheduled to run.
     - name: get-model-package-group-policy
       description: Gets a resource policy that manages access for a model group.
       documentation:
@@ -7339,6 +7626,57 @@ commands:
 
                 For usage examples, see Pagination in the AWS Command Line Interface User Guide.
             status-equals: Request a list of jobs, using a filter for status.
+    - name: list-candidates
+      description: Lists the candidates on a leaderboard.
+      documentation:
+        command: |-
+            Lists the candidates on a leaderboard. You can filter the candidates by dataset or by evaluation criteria, and sort them by creation time or by a metric.
+
+            For each evaluation criterion, `ListCandidates` returns the metrics from the candidate's most recent evaluation run. To get all of a candidate's evaluation metrics, use `GetCandidate`.
+
+            Changes that you make with `AddCandidate` or `DeleteCandidate` can take a short time to appear in `ListCandidates` results.
+        flag:
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            filters: Filters that return only the candidates that match all of the filter values that you specify.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            leaderboard-arn: The Amazon Resource Name (ARN) of the leaderboard.
+            max-items: |-
+                The total number of items to return in the command's output.
+                If the total number of items available is more than the value specified, a NextToken is provided in the command's output.
+                To resume pagination, provide the NextToken value in the starting-token argument of a subsequent  command.
+                Do not use the NextToken response element directly outside of the AWS CLI.
+
+                For usage examples, see Pagination in the AWS Command Line Interface User Guide.
+            max-results: The maximum number of candidates to return in the response. The default is 20.
+            next-token: If the result of the previous `ListCandidates` request was truncated, the response includes a `NextToken`. To retrieve the next set of candidates, use the token in the next request. Use the same `Filters`, `SortBy`, `SortMetric`, and `SortOrder` as in the previous request. Otherwise, `ListCandidates` returns a `ValidationException` error.
+            page-size: |-
+                The size of each page to get in the AWS service call.
+                This does not affect the number of items returned in the command's output.
+                Setting a smaller page size results in more calls to the AWS service, retrieving fewer items in each call.
+                This can help prevent the AWS service calls from timing out.
+
+                For usage examples, see Pagination in the AWS Command Line Interface User Guide.
+            sort-by: The field to sort the candidates by. If you specify `METRIC`, you must also specify `SortMetric`. If you don't specify `SortBy`, the candidates are sorted by `CandidateId`.
+            sort-metric: The metric to sort the candidates by. Required when `SortBy` is `METRIC`. The response includes only the candidates whose most recent evaluation run reports this metric.
+            sort-order: The sort order. The default is `DESCENDING`.
+            starting-token: |-
+                A token to specify where to start paginating.
+                This is the NextToken from a previously truncated response.
+
+                For usage examples, see Pagination in the AWS Command Line Interface User Guide.
     - name: list-candidates-for-auto-ml-job
       description: List the candidates created for the job.
       documentation:
@@ -9293,6 +9631,47 @@ commands:
 
                 For usage examples, see Pagination in the AWS Command Line Interface User Guide.
             workteam-arn: The Amazon Resource Name (ARN) of the work team for which you want to see labeling jobs for.
+    - name: list-leaderboards
+      description: Lists the leaderboards in the caller's account and Region.
+      documentation:
+        command: Lists the leaderboards in the caller's account and Region.
+        flag:
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            max-items: |-
+                The total number of items to return in the command's output.
+                If the total number of items available is more than the value specified, a NextToken is provided in the command's output.
+                To resume pagination, provide the NextToken value in the starting-token argument of a subsequent  command.
+                Do not use the NextToken response element directly outside of the AWS CLI.
+
+                For usage examples, see Pagination in the AWS Command Line Interface User Guide.
+            max-results: The maximum number of leaderboards to return in the response. The default is 20.
+            next-token: If the result of the previous `ListLeaderboards` request was truncated, the response includes a `NextToken`. To retrieve the next set of leaderboards, use the token in the next request.
+            page-size: |-
+                The size of each page to get in the AWS service call.
+                This does not affect the number of items returned in the command's output.
+                Setting a smaller page size results in more calls to the AWS service, retrieving fewer items in each call.
+                This can help prevent the AWS service calls from timing out.
+
+                For usage examples, see Pagination in the AWS Command Line Interface User Guide.
+            starting-token: |-
+                A token to specify where to start paginating.
+                This is the NextToken from a previously truncated response.
+
+                For usage examples, see Pagination in the AWS Command Line Interface User Guide.
     - name: list-lineage-groups
       description: A list of lineage groups shared with your Amazon Web Services account.
       documentation:
@@ -9713,6 +10092,104 @@ commands:
                 This is the NextToken from a previously truncated response.
 
                 For usage examples, see Pagination in the AWS Command Line Interface User Guide.
+    - name: list-model-monitor-configs
+      description: Lists the model monitor configurations that are attached to a single target, a SageMaker AI endpoint or an Amazon Bedrock model, in your account.
+      documentation:
+        command: |-
+            Lists the model monitor configurations that are attached to a single target, a SageMaker AI endpoint or an Amazon Bedrock model, in your account. SageMaker AI lists the configurations newest first. Results are paginated. To get the next page, use `NextToken`. A target can have more than one configuration, so the response includes every configuration that is attached to the target that you specify.
+
+            This operation is in public preview release for Amazon SageMaker AI and is subject to change. This feature is not recommended for production environments.
+        flag:
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            max-items: |-
+                The total number of items to return in the command's output.
+                If the total number of items available is more than the value specified, a NextToken is provided in the command's output.
+                To resume pagination, provide the NextToken value in the starting-token argument of a subsequent  command.
+                Do not use the NextToken response element directly outside of the AWS CLI.
+
+                For usage examples, see Pagination in the AWS Command Line Interface User Guide.
+            max-results: The maximum number of results to return in the response.
+            next-token: If the previous response was truncated, you receive this token. To get the next set of results, use it in your next request.
+            page-size: |-
+                The size of each page to get in the AWS service call.
+                This does not affect the number of items returned in the command's output.
+                Setting a smaller page size results in more calls to the AWS service, retrieving fewer items in each call.
+                This can help prevent the AWS service calls from timing out.
+
+                For usage examples, see Pagination in the AWS Command Line Interface User Guide.
+            starting-token: |-
+                A token to specify where to start paginating.
+                This is the NextToken from a previously truncated response.
+
+                For usage examples, see Pagination in the AWS Command Line Interface User Guide.
+            target-name: 'The name of the target whose model monitor configurations you want to list: the endpoint name or the Amazon Bedrock model ID, depending on `TargetType`.'
+            target-type: The type of the target whose model monitor configurations you want to list.
+    - name: list-model-monitor-executions
+      description: Lists the executions of a model monitor configuration, newest first.
+      documentation:
+        command: |-
+            Lists the executions of a model monitor configuration, newest first. Results are paginated. To get the next page, use `NextToken`.
+
+            This operation is in public preview release for Amazon SageMaker AI and is subject to change. This feature is not recommended for production environments.
+        flag:
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            max-items: |-
+                The total number of items to return in the command's output.
+                If the total number of items available is more than the value specified, a NextToken is provided in the command's output.
+                To resume pagination, provide the NextToken value in the starting-token argument of a subsequent  command.
+                Do not use the NextToken response element directly outside of the AWS CLI.
+
+                For usage examples, see Pagination in the AWS Command Line Interface User Guide.
+            max-results: The maximum number of results to return in the response.
+            model-monitor-config-name-or-arn: |-
+                The name or Amazon Resource Name (ARN) of the model monitor configuration. Specify one of the following:
+
+                - The name of the model monitor configuration.
+                - The Amazon Resource Name (ARN) of the model monitor configuration.
+            next-token: If the previous response was truncated, you receive this token. To get the next set of results, use it in your next request.
+            page-size: |-
+                The size of each page to get in the AWS service call.
+                This does not affect the number of items returned in the command's output.
+                Setting a smaller page size results in more calls to the AWS service, retrieving fewer items in each call.
+                This can help prevent the AWS service calls from timing out.
+
+                For usage examples, see Pagination in the AWS Command Line Interface User Guide.
+            scheduled-after: A filter that returns only executions that were scheduled to run after the specified time.
+            scheduled-before: A filter that returns only executions that were scheduled to run before the specified time.
+            starting-token: |-
+                A token to specify where to start paginating.
+                This is the NextToken from a previously truncated response.
+
+                For usage examples, see Pagination in the AWS Command Line Interface User Guide.
+            status-equals: A filter that returns only executions with the specified status.
     - name: list-model-package-groups
       description: Gets a list of the model groups in your Amazon Web Services account.
       documentation:
@@ -10609,6 +11086,7 @@ commands:
                 This can help prevent the AWS service calls from timing out.
 
                 For usage examples, see Pagination in the AWS Command Line Interface User Guide.
+            project-type: A filter that returns only projects of the specified type. A `CLASSIC` filter also returns projects that have no project type.
             sort-by: The field by which to sort results. The default is `CreationTime`.
             sort-order: The sort order for results. The default is `Ascending`.
             starting-token: |-
@@ -11535,6 +12013,7 @@ commands:
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
             include-edges: Setting this value to `True` retrieves not only the entities of interest but also the [Associations](https://docs.aws.amazon.com/sagemaker/latest/dg/lineage-tracking-entities.html) and lineage entities on the path. Set to `False` to only return lineage entities that match your query.
+            include-source: Set to `True` to include the `Source` of each lineage entity in the response. The default is `False`.
             max-depth: The maximum depth in lineage relationships from the `StartArns` that are traversed. Depth is a measure of the number of `Associations` from the `StartArn` entity to the matched results.
             max-results: Limits the number of vertices in the results. Use the `NextToken` in a response to to retrieve the next page of results.
             next-token: Limits the number of vertices in the request. Use the `NextToken` in a response to to retrieve the next page of results.
@@ -13239,6 +13718,7 @@ commands:
       documentation:
         command: Updates an MLflow App.
         flag:
+            access-control-configuration: Specifies the fine-grained access control (FGAC) configuration for the MLflow App. Use this parameter to enable or disable FGAC, or to change the Platform Admin. Enable FGAC when you need to control which IAM principals can access specific MLflow resources in the app. If you disable FGAC, the app stops enforcing permissions. If you re-enable FGAC, the app enforces the permissions that you configured before you disabled it.
             account-default-status: Indicates whether this this MLflow App is the default for the account.
             arn: The ARN of the MLflow App to update.
             artifact-store-uri: The new S3 URI for the general purpose bucket to use as the artifact store for the MLflow App.
@@ -13323,6 +13803,47 @@ commands:
                 - `PendingReview`: The model card is pending review.
                 - `Approved`: The model card is approved.
                 - `Archived`: The model card is archived. No more updates should be made to the model card, but it can still be exported.
+    - name: update-model-monitor-config
+      description: Updates a model monitor configuration.
+      documentation:
+        command: |-
+            Updates a model monitor configuration. Parameters that you don't specify keep their current values. If another request modifies the configuration at the same time, you get a `ConflictException`.
+
+            The operation runs synchronously and is idempotent. If you retry the request with the same `ClientToken`, you get the result of the original request.
+
+            This operation is in public preview release for Amazon SageMaker AI and is subject to change. This feature is not recommended for production environments.
+        flag:
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            client-token: A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token, you get the result of the original request and no error.
+            enabled: |-
+                Specifies whether the model monitor configuration is enabled. Use this parameter to pause or resume the configuration.
+
+                - `true` - Resume the configuration. The status becomes `Active`, and the configuration runs on its schedule.
+                - `false` - Pause the configuration. The status becomes `Inactive`. The configuration keeps its schedule but doesn't run.
+
+                If you omit this parameter, the configuration stays enabled or disabled as it is. You can enable or disable a configuration only when its status is `Active` or `Inactive`. Otherwise, you get a `ConflictException`.
+            evaluation-config: The evaluation monitoring settings. The settings that you specify replace the current evaluation settings. If you omit this parameter, the current value doesn't change.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            model-monitor-config-name-or-arn: |-
+                The name or Amazon Resource Name (ARN) of the model monitor configuration. Specify one of the following:
+
+                - The name of the model monitor configuration.
+                - The Amazon Resource Name (ARN) of the model monitor configuration.
+            role-arn: The Amazon Resource Name (ARN) of the IAM role that the model monitor configuration uses. If you omit this parameter, the current value doesn't change.
+            schedule-config: The schedule on which the model monitor configuration runs. If you omit this parameter, the current value doesn't change.
     - name: update-model-package
       description: Updates a versioned model.
       documentation:
