@@ -2,6 +2,16 @@
 name: acm-pca
 description: AWS Certificate Manager Private Certificate Authority
 commands:
+    - name: batch-create-certificate-authority-replica
+      description: Creates replicas of an `ACTIVE` multi-Region private certificate authority (CA) in up to 20 Amazon Web Services Regions.
+      flags:
+        --certificate-authority-arn=!: The Amazon Resource Name (ARN) of the primary CA to replicate.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --replicas=!:
+            description: The replicas to create, one entry for each replica Region.
+            nargs: -1
     - name: create-certificate-authority
       description: Creates a root or subordinate private certificate authority (CA).
       flags:
@@ -13,10 +23,11 @@ commands:
         --idempotency-token=: Custom string that can be used to distinguish between calls to the **CreateCertificateAuthority** action.
         --key-storage-security-standard=: Specifies a cryptographic key management compliance standard for handling and protecting CA keys.
         --revocation-configuration=: Contains information to enable support for Online Certificate Status Protocol (OCSP), certificate revocation list (CRL), both protocols, or neither.
+        --service-affiliation=: Specifies the Amazon Web Services service that can issue certificates from the new private CA.
         --tags=:
             description: Key-value pairs that will be attached to the new private CA.
             nargs: -1
-        --usage-mode=: Specifies whether the CA issues general-purpose certificates that typically require a revocation mechanism, or short-lived certificates that may optionally omit revocation because they expire quickly.
+        --usage-mode=: Specifies whether the CA issues general-purpose certificates that typically require a revocation mechanism, short-lived certificates that might omit revocation because they expire quickly, or certificates that only an affiliated Amazon Web Services service can issue.
       completion:
         flag:
             certificate-authority-type:
@@ -29,6 +40,15 @@ commands:
             usage-mode:
                 - GENERAL_PURPOSE
                 - SHORT_LIVED_CERTIFICATE
+                - SERVICE_AFFILIATED
+    - name: create-certificate-authority-association
+      description: Associates an Amazon Web Services resource with a service-affiliated private certificate authority (CA), authorizing the affiliated Amazon Web Services service to use the CA to issue certificates for that resource.
+      flags:
+        --associated-resource-arn=!: The Amazon Resource Name (ARN) of the Amazon Web Services resource to associate with the private CA.
+        --certificate-authority-arn=!: The Amazon Resource Name (ARN) of the service-affiliated private CA to associate the resource with.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
     - name: create-certificate-authority-audit-report
       description: Creates an audit report that lists every time that your CA private key is used to issue a certificate.
       flags:
@@ -43,6 +63,18 @@ commands:
             audit-report-response-format:
                 - JSON
                 - CSV
+    - name: create-certificate-authority-replica
+      description: Creates a replica of an `ACTIVE` multi-Region private certificate authority (CA) in the Amazon Web Services Region that you specify.
+      flags:
+        --certificate-authority-arn=!: The Amazon Resource Name (ARN) of the primary CA to replicate.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --idempotency-token=: A unique, case-sensitive string that ensures the request completes no more than one time.
+        --replica-region=!: The Amazon Web Services Region in which to create the replica.
+        --tags=:
+            description: The key-value pairs to attach to the replica.
+            nargs: -1
     - name: create-permission
       description: Grants one or more permissions on a private CA to the Certificate Manager (ACM) service principal (`acm.amazonaws.com`).
       flags:
@@ -63,6 +95,14 @@ commands:
         --cli-input-yaml=: Read arguments from the YAML string provided.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
         --permanent-deletion-time-in-days=: The number of days to make a CA restorable after it has been deleted.
+    - name: delete-certificate-authority-association
+      description: Removes the association between an Amazon Web Services resource and a service-affiliated private certificate authority (CA).
+      flags:
+        --associated-resource-arn=!: The Amazon Resource Name (ARN) of the associated Amazon Web Services resource to remove.
+        --certificate-authority-arn=!: The Amazon Resource Name (ARN) of the service-affiliated private CA whose association you want to remove.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
     - name: delete-permission
       description: Revokes permissions on a private CA granted to the Certificate Manager (ACM) service principal (acm.amazonaws.com).
       flags:
@@ -142,12 +182,16 @@ commands:
         --csr=!: The certificate signing request (CSR) for the certificate you want to issue.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
         --idempotency-token=: Alphanumeric string that can be used to distinguish between calls to the **IssueCertificate** action.
+        --return-values=: Specifies what the response contains.
         --signing-algorithm=!: The name of the algorithm that will be used to sign the certificate to be issued.
         --template-arn=: Specifies a custom configuration template to use when issuing a certificate.
         --validity-not-before=: Information describing the start of the validity period of the certificate.
         --validity=!: Information describing the end of the validity period of the certificate.
       completion:
         flag:
+            return-values:
+                - ARN
+                - CERTIFICATE
             signing-algorithm:
                 - SHA256WITHECDSA
                 - SHA384WITHECDSA
@@ -179,6 +223,30 @@ commands:
             resource-owner:
                 - SELF
                 - OTHER_ACCOUNTS
+    - name: list-certificate-authority-associations
+      description: Lists the resource associations for a service-affiliated private certificate authority (CA).
+      flags:
+        --certificate-authority-arn=!: The Amazon Resource Name (ARN) of the service-affiliated private CA whose associations you want to list.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: Use this parameter when paginating results to specify the maximum number of associations to return in the response on each page.
+        --next-token=: Use this parameter when paginating results in a subsequent request after you receive a response with truncated results.
+        --page-size=: The size of each page to get in the AWS service call.
+        --starting-token=: A token to specify where to start paginating.
+    - name: list-certificate-authority-replicas
+      description: Lists the replicas of a multi-Region private certificate authority (CA).
+      flags:
+        --certificate-authority-arn=!: The Amazon Resource Name (ARN) of the primary CA whose replicas you want to list.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of replicas to return on each page.
+        --next-token=: Use this parameter when paginating results in a subsequent request after you receive a response with truncated results.
+        --page-size=: The size of each page to get in the AWS service call.
+        --starting-token=: A token to specify where to start paginating.
     - name: list-permissions
       description: List all permissions on a private CA, if any, granted to the Certificate Manager (ACM) service principal (acm.amazonaws.com).
       flags:

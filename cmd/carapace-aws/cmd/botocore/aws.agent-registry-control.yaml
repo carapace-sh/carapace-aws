@@ -3,27 +3,27 @@ name: agent-registry-control
 description: Agent Registry Control
 commands:
     - name: associate-publisher
-      description: Associate a registry record with a publisher and assign the record a public identifier under the publisher's domain.
+      description: Associates a registry record in Amazon Web Services Agent Registry with a publisher and assigns the record a public identifier under the publisher's verified domain.
       flags:
         --categories=:
-            description: Optional categorization/hierarchy applied to the public identifier.
+            description: An optional ordered list of categories to include in the public identifier, after the domain.
             nargs: -1
         --cli-input-json=: Read arguments from the JSON string provided.
         --cli-input-yaml=: Read arguments from the YAML string provided.
-        --client-token=: Optional client-provided idempotency token.
+        --client-token=: A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
-        --publisher-arn=!: The Publisher to associate the Record with.
-        --record-arn=!: The Record being associated.
-        --subdomain=: Optional single DNS label placed in front of the publisher domain (e.g. "agents" -&gt; agents.acme.com).
+        --publisher-arn=!: The Amazon Resource Name (ARN) of the publisher to associate the registry record with.
+        --record-arn=!: The Amazon Resource Name (ARN) of the registry record to associate with the publisher.
+        --subdomain=: An optional Domain Name System (DNS) label to place in front of the publisher's domain in the public identifier.
     - name: create-publisher
-      description: Create a publisher for a domain you control.
+      description: Creates a publisher for a domain that you control.
       flags:
         --cli-input-json=: Read arguments from the JSON string provided.
         --cli-input-yaml=: Read arguments from the YAML string provided.
-        --client-token=: Optional client-provided idempotency token.
+        --client-token=: A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
         --tags=: The tags to attach to the publisher.
-        --value=!: ""
+        --value=!: The domain that the publisher represents.
     - name: create-registry
       description: Creates a new registry, a catalog that organizes registry records and defines their discovery authorization and record approval behavior.
       flags:
@@ -38,6 +38,7 @@ commands:
         --encryption-configuration=: The optional server-side encryption configuration for the registry.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
         --name=!: The name of the registry
+        --record-visibility-configuration=: The registry's record visibility configuration, as a stringified JSON object.
         --tags=: Tags to associate with the registry
     - name: create-registry-record
       description: Creates a registry record within a registry.
@@ -48,7 +49,7 @@ commands:
         --client-token=: Client token for idempotency
         --custom-metadata=: The custom metadata for the record.
         --description=: The description of the registry record
-        --descriptors=!: The typed descriptor content for the registry record
+        --descriptors=: The typed descriptor content for the registry record
         --display-name=: The human-readable display name of the registry record
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
         --name=!: The name of the registry record
@@ -69,12 +70,12 @@ commands:
                 - GATEWAY
                 - WEB_BOT
     - name: delete-publisher
-      description: Delete a publisher.
+      description: Deletes a publisher.
       flags:
         --cli-input-json=: Read arguments from the JSON string provided.
         --cli-input-yaml=: Read arguments from the YAML string provided.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
-        --publisher-arn=!: ""
+        --publisher-arn=!: The Amazon Resource Name (ARN) of the publisher to delete.
     - name: delete-registry
       description: Deletes a registry.
       flags:
@@ -91,19 +92,19 @@ commands:
         --record-id=!: The identifier of the registry record to delete (ARN or ID)
         --registry-id=!: The identifier of the registry containing the record (ARN or ID)
     - name: disassociate-publisher
-      description: Remove a registry record's publisher association and release its public identifier.
+      description: Removes the publisher association from a registry record and releases the record's public identifier.
       flags:
         --cli-input-json=: Read arguments from the JSON string provided.
         --cli-input-yaml=: Read arguments from the YAML string provided.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
-        --record-arn=!: ""
+        --record-arn=!: The Amazon Resource Name (ARN) of the registry record to disassociate from its publisher.
     - name: get-publisher
-      description: Get a publisher, including its verification status and the DNS challenge for its domain.
+      description: Gets a publisher, including its domain verification status and the Domain Name System (DNS) challenge for its domain.
       flags:
         --cli-input-json=: Read arguments from the JSON string provided.
         --cli-input-yaml=: Read arguments from the YAML string provided.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
-        --publisher-arn=!: ""
+        --publisher-arn=!: The Amazon Resource Name (ARN) of the publisher to get.
     - name: get-registry
       description: Gets a registry by identifier (ARN or ID)
       flags:
@@ -120,26 +121,26 @@ commands:
         --record-id=!: The identifier of the registry record to retrieve (ARN or ID)
         --registry-id=!: The identifier of the registry containing the record (ARN or ID)
     - name: list-publisher-associations
-      description: List the registry record associations your account created.
+      description: Lists the registry record associations that your account created.
       flags:
         --cli-input-json=: Read arguments from the JSON string provided.
         --cli-input-yaml=: Read arguments from the YAML string provided.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
         --max-items=: The  total number of items to return in the command's output.
-        --max-results=: ""
-        --next-token=: ""
+        --max-results=: The maximum number of results to return in a single call.
+        --next-token=: The token for the next page of results.
         --page-size=: The size of each page to get in the AWS service call.
-        --publisher-arn=: ""
+        --publisher-arn=: The Amazon Resource Name (ARN) of a publisher.
         --starting-token=: A token to specify where to start paginating.
     - name: list-publishers
-      description: List the publishers your account owns, followed by the ACTIVE publishers shared with your account.
+      description: Lists the publishers that your account owns, followed by the `ACTIVE` publishers that are shared with your account.
       flags:
         --cli-input-json=: Read arguments from the JSON string provided.
         --cli-input-yaml=: Read arguments from the YAML string provided.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
         --max-items=: The  total number of items to return in the command's output.
-        --max-results=: ""
-        --next-token=: ""
+        --max-results=: The maximum number of results to return in a single call.
+        --next-token=: The token for the next page of results.
         --page-size=: The size of each page to get in the AWS service call.
         --starting-token=: A token to specify where to start paginating.
     - name: list-registries
@@ -178,6 +179,15 @@ commands:
         --cli-input-yaml=: Read arguments from the YAML string provided.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
         --resource-arn=!: The Amazon Resource Name (ARN) of the resource to list tags for.
+    - name: quarantine-registered-workload
+      description: Quarantines the workload that a registry record describes.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --reason=!: The reason for quarantining the workload.
+        --record-id=!: The identifier of the registry record.
+        --registry-id=!: The identifier of the registry.
     - name: submit-registry-record-for-approval
       description: Submits a DRAFT registry record for approval, moving it into the registry's approval workflow.
       flags:
@@ -194,6 +204,14 @@ commands:
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
         --resource-arn=!: The Amazon Resource Name (ARN) of the resource to tag.
         --tags=!: The tags to apply to the resource, as a map of tag keys to tag values.
+    - name: unquarantine-registered-workload
+      description: Lifts the quarantine on the workload that a registry record describes.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --record-id=!: The identifier of the registry record.
+        --registry-id=!: The identifier of the registry.
     - name: untag-resource
       description: Removes one or more tags from the specified Amazon Web Services Agent Registry resource.
       flags:
@@ -205,14 +223,14 @@ commands:
             description: The keys of the tags to remove from the resource.
             nargs: -1
     - name: update-publisher-association-approval-status
-      description: Record the curator's decision (APPROVED or REJECTED) on a registry record's publisher association.
+      description: Records a curator's decision, `APPROVED` or `REJECTED`, on the publisher association of a registry record.
       flags:
-        --approval-status-reason=!: The curator's reason for the decision; may be empty.
-        --approval-status=!: ""
+        --approval-status-reason=!: The reason for the decision.
+        --approval-status=!: 'The decision on the association: `APPROVED` or `REJECTED`.'
         --cli-input-json=: Read arguments from the JSON string provided.
         --cli-input-yaml=: Read arguments from the YAML string provided.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
-        --record-arn=!: ""
+        --record-arn=!: The Amazon Resource Name (ARN) of the registry record whose publisher association you're deciding on.
       completion:
         flag:
             approval-status:
@@ -230,6 +248,7 @@ commands:
         --discovery-configuration=: The updated discovery configuration.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
         --name=: The updated name of the registry
+        --record-visibility-configuration=: The change to the registry's record visibility configuration.
         --registry-id=!: The identifier of the registry to update (ARN or ID)
     - name: update-registry-record
       description: Updates a registry record.
@@ -288,12 +307,12 @@ commands:
                 - CREATE_PENDING_AUTH
                 - UPDATE_PENDING_AUTH
     - name: validate-publisher
-      description: Restart domain verification for a publisher in FAILED or SUSPENDED.
+      description: Restarts domain verification for a publisher that is `FAILED` or `SUSPENDED`.
       flags:
         --cli-input-json=: Read arguments from the JSON string provided.
         --cli-input-yaml=: Read arguments from the YAML string provided.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
-        --publisher-arn=!: ""
+        --publisher-arn=!: The Amazon Resource Name (ARN) of the publisher to verify again.
     - name: wait
       description: Wait  until  a particular condition is satisfied.
       commands:

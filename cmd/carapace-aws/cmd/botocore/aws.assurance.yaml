@@ -1,0 +1,1210 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+name: assurance
+description: AWS Assurance
+commands:
+    - name: accept-invitation
+      description: Accepts a pending invitation to connect your account to an environment.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --environment-arn=!: The ARN of the environment that sent the invitation.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+    - name: assign-permission-set
+      description: Assigns a permission set to a principal with optional scopes.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --environment-arn=!: The ARN of this governance environment.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --permission-set-id=!: The identifier of the permission set.
+        --principal-id=!: The unique identifier of the principal the permission set is assigned to.
+        --principal-type=!: The type of principal the permission set is assigned to.
+        --scopes=:
+            description: The scopes the assignment applies to.
+            nargs: -1
+      completion:
+        flag:
+            principal-type:
+                - USER
+                - GROUP
+    - name: batch-get-comment
+      description: Retrieves multiple comments in a single request.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --environment-arn=!: The ARN of this governance environment.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --keys=!:
+            description: The comments to retrieve, 1 to 100 per request.
+            nargs: -1
+        --project=!: The name of the project.
+    - name: batch-get-control
+      description: Retrieves multiple controls in a single request.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --environment-arn=!: The ARN of this governance environment.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --keys=!:
+            description: The controls to retrieve, 1 to 100 per request.
+            nargs: -1
+    - name: batch-get-task
+      description: Retrieves multiple tasks in a single request.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --environment-arn=!: The ARN of this governance environment.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --keys=!:
+            description: The tasks to retrieve, 1 to 100 per request.
+            nargs: -1
+        --project=!: The name of the project.
+    - name: chat
+      description: Starts a streaming chat turn with the AWS Assurance agent.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --environment-arn=!: The ARN of this governance environment.
+        --expected-sequence-number=: The sequence number of the last message you received.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --message=!: The chat message to send to the AWS Assurance agent.
+        --session-id=: The session to continue.
+    - name: create-comment
+      description: Adds a new comment to a specific control.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --content=: The free-text content of the comment.
+        --control-id=!: The control identifier.
+        --environment-arn=!: The ARN of this governance environment.
+        --framework-version=!: The version of the compliance framework.
+        --framework=!: The name of the compliance framework.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --project=!: The name of the project.
+        --task-id=: The identifier of the task to scope the comment to.
+    - name: create-control
+      description: Creates a leaf control, which is a control with no child controls, in a custom framework.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --control-id=!: The control identifier.
+        --control-intents=:
+            description: The technical control intents that classify how an assessment evaluates this leaf control.
+            nargs: -1
+        --description=: A description of the control.
+        --display-order=: The ordering key that determines the display sequence within the framework.
+        --environment-arn=!: The ARN of this governance environment.
+        --framework-version=!: The version of the compliance framework.
+        --framework=!: The name of the compliance framework.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --parent-control-id=!: The identifier of the parent control group.
+        --requirements=:
+            description: The individual checks an assessment scores for this control.
+            nargs: -1
+        --title=!: The display name for the control.
+        --workflow-type=: The optional evaluation workflow type.
+      completion:
+        flag:
+            workflow-type:
+                - automated-scan
+                - document
+                - hybrid
+    - name: create-control-group
+      description: Creates a control group within a custom framework.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --control-id=!: The control group ID (for example, "A.1").
+        --description=: A description of the control group.
+        --display-order=: The ordering key that determines the display sequence within the framework.
+        --environment-arn=!: The ARN of this governance environment.
+        --framework-version=!: The version of the compliance framework.
+        --framework=!: The name of the compliance framework.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --title=!: The display name for the control group.
+    - name: create-environment
+      description: Creates a new governance environment with the specified name and service role.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --description=: A description of the environment.
+        --domain-prefix=: The optional custom domain prefix for the environment portal URL.
+        --environment-name=!: The name of the environment.
+        --environment-scope=: The set of AWS accounts that the new environment evaluates.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --identity-store=: The identity store configuration.
+        --kms-key-arn=: The ARN of an optional AWS KMS key that encrypts evidence.
+        --operator-role=: The AWS Identity and Access Management (IAM) role that AWS Assurance assumes to issue temporary credentials to operators who use your application.
+        --organizational-unit-ids=:
+            description: The organizational units to scope the organization environment's evaluation to.
+            nargs: -1
+        --regions=:
+            description: The AWS Regions to evaluate across.
+            nargs: -1
+        --tags=:
+            description: The tags attached to the resource, as key-value pairs.
+            nargs: -1
+      completion:
+        flag:
+            environment-scope:
+                - ORGANIZATION
+                - SINGLE_ACCOUNT
+    - name: create-environment-connection
+      description: Creates a connection between a governance environment and an evidence source.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --environment-arn=!: The ARN of this governance environment.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --provider-config=!: The evidence source to connect.
+    - name: create-framework
+      description: Creates a custom framework.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --description=: A description of the framework.
+        --environment-arn=!: The ARN of this governance environment.
+        --framework-version=!: The version that you assign to the framework.
+        --framework=!: The name of the framework.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --title=: The human-readable title of the framework.
+    - name: create-invitation
+      description: Creates a pending invitation for a customer account to connect to an environment.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --environment-arn=!: The ARN of this governance environment.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --invitee-account-id=!: The ID of the invited AWS account.
+    - name: create-permission-set
+      description: Creates a new permission set in the environment.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --description=: A description of the permission set.
+        --environment-arn=!: The ARN of this governance environment.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --name=!: The name of the permission set.
+        --permissions=!:
+            description: The permissions granted by the permission set.
+            nargs: -1
+    - name: create-project
+      description: Creates a new project with a list of resources in a governance environment.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --environment-arn=!: The ARN of this governance environment.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --project=!: The name of the project.
+        --resource-filters=:
+            description: The filters that determine which resources are in scope.
+            nargs: -1
+    - name: delete-comment
+      description: Deletes a specific comment by its identifying fields.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --comment-id=!: The unique identifier of the comment.
+        --control-id=!: The control identifier.
+        --environment-arn=!: The ARN of this governance environment.
+        --framework-version=!: The version of the compliance framework.
+        --framework=!: The name of the compliance framework.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --project=!: The name of the project.
+    - name: delete-control
+      description: Deletes a custom control.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --control-id=!: The control identifier.
+        --environment-arn=!: The ARN of this governance environment.
+        --framework-version=!: The version of the compliance framework.
+        --framework=!: The name of the compliance framework.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+    - name: delete-control-group
+      description: Deletes a control group.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --control-id=!: The control identifier.
+        --environment-arn=!: The ARN of this governance environment.
+        --framework-version=!: The version of the compliance framework.
+        --framework=!: The name of the compliance framework.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+    - name: delete-environment
+      description: Deletes a governance environment.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --environment-arn=!: The ARN of this governance environment.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+    - name: delete-environment-connection
+      description: Deletes a connection from a governance environment.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --connection-id=: The ID of the GitHub or SharePoint connection to delete, as returned by `ListEnvironmentConnections`.
+        --environment-arn=!: The ARN of this governance environment.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --provider-config=: The connection to delete, identified by the source that it connects to.
+    - name: delete-evidence
+      description: Removes an evidence item.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --environment-arn=!: The ARN of this governance environment.
+        --evidence-id=!: The unique identifier of the evidence item.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --project=!: The name of the project.
+    - name: delete-framework
+      description: Deletes a custom framework that you no longer need.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --environment-arn=!: The ARN of this governance environment.
+        --framework-version=!: The version of the compliance framework.
+        --framework=!: The name of the compliance framework.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+    - name: delete-invitation
+      description: Deletes an invitation or unlinks a connected account for an environment.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --environment-arn=!: The ARN of this governance environment.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --invitee-account-id=!: The invited or connected account whose invitation or connection to delete.
+    - name: delete-permission-set
+      description: Deletes a permission set.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --environment-arn=!: The ARN of this governance environment.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --permission-set-id=!: The identifier of the permission set.
+    - name: delete-project
+      description: Deletes a project and all its associated resources.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --environment-arn=!: The ARN of this governance environment.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --project=!: The name of the project.
+    - name: deregister-organization-delegated-admin
+      description: Removes the delegated administrator for AWS Assurance from your organization.
+      flags:
+        --account-id=!: The 12-digit AWS account ID of the delegated administrator to deregister.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+    - name: disable-framework
+      description: Disables a previously enabled framework for a specific project.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --environment-arn=!: The ARN of this governance environment.
+        --framework-version=!: The version of the compliance framework.
+        --framework=!: The name of the compliance framework.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --project=!: The name of the project.
+    - name: enable-framework
+      description: Enables a compliance framework for a project in a governance environment.
+      flags:
+        --assessment-mode=: The way that assessments run for the framework.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --environment-arn=!: The ARN of this governance environment.
+        --framework-version=: The version of the compliance framework.
+        --framework=!: The name of the compliance framework.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --project=!: The name of the project.
+      completion:
+        flag:
+            assessment-mode:
+                - SCHEDULED
+                - CONTINUOUS
+    - name: get-annotation
+      description: Retrieves the annotation for a specific piece of evidence.
+      flags:
+        --assessment-id=!: The identifier of the assessment.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --control-id=!: The control identifier.
+        --environment-arn=!: The ARN of this governance environment.
+        --evidence-id=!: The identifier of the evidence the annotation applies to.
+        --evidence-version=!: The version number of the evidence the annotation applies to.
+        --framework-version=!: The version of the compliance framework.
+        --framework=!: The name of the compliance framework.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --project=!: The name of the project.
+    - name: get-assessment
+      description: Retrieves a single assessment.
+      flags:
+        --assessment-id=!: The identifier of the assessment.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --control-id=!: The control identifier.
+        --environment-arn=!: The ARN of this governance environment.
+        --framework-version=!: The version of the compliance framework.
+        --framework=!: The name of the compliance framework.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --project=!: The name of the project.
+    - name: get-assessment-report-content
+      description: Returns an assessment report.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --environment-arn=!: The ARN of the environment.
+        --export-id=!: The identifier of an export that has the status `COMPLETED`.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --project=!: The project the export belongs to.
+    - name: get-assessment-report-export
+      description: Gets the status of an assessment report export.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --environment-arn=!: The ARN of the environment.
+        --export-id=!: The identifier of the export.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --project=!: The project the export belongs to.
+    - name: get-chat-messages
+      description: Gets messages for a chat session in chronological order.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --environment-arn=!: The ARN of this governance environment.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of records to return on one page.
+        --next-token=: The pagination token returned by a previous request.
+        --page-size=: The size of each page to get in the AWS service call.
+        --session-id=!: The identifier of the chat session.
+        --starting-token=: A token to specify where to start paginating.
+    - name: get-comment
+      description: Retrieves a specific comment by its identifying fields.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --comment-id=!: The unique identifier of the comment.
+        --control-id=!: The control identifier.
+        --environment-arn=!: The ARN of this governance environment.
+        --framework-version=!: The version of the compliance framework.
+        --framework=!: The name of the compliance framework.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --project=!: The name of the project.
+    - name: get-control
+      description: Retrieves a single leaf control within a framework version, including its title, description, and requirements.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --control-id=!: The control identifier.
+        --environment-arn=!: The ARN of this governance environment.
+        --framework-version=!: The version of the compliance framework.
+        --framework=!: The name of the compliance framework.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+    - name: get-control-group
+      description: Retrieves a single control group's own attributes (title, description, status) within a framework version.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --control-id=!: The control identifier.
+        --environment-arn=!: The ARN of this governance environment.
+        --framework-version=!: The version of the compliance framework.
+        --framework=!: The name of the compliance framework.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+    - name: get-control-status
+      description: Retrieves the effective compliance status of a control in a project.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --control-id=!: The identifier of the control.
+        --environment-arn=!: The Amazon Resource Name (ARN) of this governance environment.
+        --framework-version=!: The version of the compliance framework.
+        --framework=!: The name of the compliance framework.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --project=!: The name of the project.
+    - name: get-environment
+      description: Retrieves a governance environment by ARN or domain.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --lookup=!: The lookup criteria used to resolve the item.
+    - name: get-evidence
+      description: Retrieves metadata for an evidence item.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --environment-arn=!: The ARN of this governance environment.
+        --evidence-id=!: The unique identifier of the evidence item.
+        --evidence-version=: Specifies the version.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --project=!: The name of the project.
+    - name: get-evidence-content
+      description: Returns the content of an evidence item.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --environment-arn=!: The Amazon Resource Name (ARN) of this governance environment.
+        --evidence-id=!: The unique identifier of the evidence item.
+        --evidence-version=: The version of the evidence to get.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --project=!: The name of the project.
+    - name: get-framework
+      description: Retrieves a framework resource by type and key fields.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --environment-arn=!: The ARN of this governance environment.
+        --framework-version=!: The framework version.
+        --framework=!: The framework name.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+    - name: get-invitation
+      description: Retrieves a single invitation, identified by `environmentArn` and `inviteeAccountId`.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --environment-arn=!: The ARN of the environment the invitation is for.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --invitee-account-id=: The AWS account ID of the invited account.
+    - name: get-permission-set
+      description: Retrieves a permission set by ID.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --environment-arn=!: The ARN of this governance environment.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --permission-set-id=!: The identifier of the permission set.
+    - name: get-project
+      description: Retrieves a project and all its associated resources.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --environment-arn=!: The ARN of this governance environment.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --project=!: The name of the project.
+    - name: get-resource-activities-query-results
+      description: Gets the status of a query that `StartResourceActivitiesQuery` started, and one page of its results.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --environment-arn=!: The ARN of the environment that the query ran in.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of results to return on one page.
+        --next-token=: The pagination token returned by a previous request for the same `queryId`.
+        --page-size=: The size of each page to get in the AWS service call.
+        --project=!: The project that the query ran in.
+        --query-id=!: The ID of the query, as returned by `StartResourceActivitiesQuery`.
+        --starting-token=: A token to specify where to start paginating.
+    - name: get-task
+      description: Retrieves a specific task by its identifying fields.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --control-id=!: The control identifier.
+        --environment-arn=!: The ARN of this governance environment.
+        --framework-version=!: The version of the compliance framework.
+        --framework=!: The name of the compliance framework.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --project=!: The name of the project.
+        --task-id=!: The identifier of the task.
+    - name: list-assessment-annotations
+      description: Lists the annotations on one assessment, paginated.
+      flags:
+        --assessment-id=!: The assessment whose annotations are listed.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --control-id=!: The control identifier.
+        --environment-arn=!: The ARN of this governance environment.
+        --framework-version=!: The version of the compliance framework.
+        --framework=!: The name of the compliance framework.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of records to return on one page.
+        --next-token=: The pagination token returned by a previous request.
+        --page-size=: The size of each page to get in the AWS service call.
+        --project=!: The project the assessment belongs to.
+        --starting-token=: A token to specify where to start paginating.
+    - name: list-assessment-journal-records
+      description: Lists assessment journal records, paginated.
+      flags:
+        --assessment-id=!: The identifier of the assessment.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --control-id=!: The control identifier.
+        --environment-arn=!: The ARN of this governance environment.
+        --framework-version=!: The version of the compliance framework.
+        --framework=!: The name of the compliance framework.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of records to return on one page.
+        --next-token=: The pagination token returned by a previous request.
+        --page-size=: The size of each page to get in the AWS service call.
+        --project=!: The name of the project.
+        --starting-token=: A token to specify where to start paginating.
+    - name: list-assessment-outcomes
+      description: Returns the compliance score of a framework in a project over a time range.
+      flags:
+        --aggregation-level=: The level of the scores in each point.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --control-id=: Narrows the series to one control's score over time.
+        --end-time=: The end of the window, exclusive, in UTC.
+        --environment-arn=!: The ARN of the environment.
+        --framework-version=!: The version of the framework.
+        --framework=!: The name of the framework.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of points to return on one page.
+        --next-token=: The token for the next page of results, from a previous response.
+        --page-size=: The size of each page to get in the AWS service call.
+        --period=: The width of each time bucket.
+        --project=!: The project the request is scoped to.
+        --resource-identifier=: Use this parameter to narrow the series to one resource.
+        --start-time=: The start of the window, inclusive, in UTC.
+        --starting-token=: A token to specify where to start paginating.
+        --statistic=: How AWS Assurance combines the scores of the assessments in a bucket.
+      completion:
+        flag:
+            aggregation-level:
+                - FRAMEWORK
+                - CONTROL
+            period:
+                - ONE_HOUR
+                - ONE_DAY
+            statistic:
+                - LAST
+                - MAX
+                - MIN
+                - AVG
+    - name: list-assessments
+      description: Lists assessments, paginated.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --environment-arn=!: The ARN of this governance environment.
+        --filters=:
+            description: The response filter criteria.
+            nargs: -1
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of records to return on one page.
+        --next-token=: The pagination token returned by a previous request.
+        --page-size=: The size of each page to get in the AWS service call.
+        --project=!: The project to list assessments for.
+        --starting-token=: A token to specify where to start paginating.
+    - name: list-chat-sessions
+      description: Lists chat sessions for you in a governance environment.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --environment-arn=!: The ARN of this governance environment.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of records to return on one page.
+        --next-token=: The pagination token returned by a previous request.
+        --page-size=: The size of each page to get in the AWS service call.
+        --starting-token=: A token to specify where to start paginating.
+    - name: list-comments
+      description: Lists the comments on a specific control, optionally narrowed to a task.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --control-id=!: The control identifier.
+        --environment-arn=!: The ARN of this governance environment.
+        --filters=:
+            description: The response filter criteria.
+            nargs: -1
+        --framework-version=!: The version of the compliance framework.
+        --framework=!: The name of the compliance framework.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of records to return on one page.
+        --next-token=: The pagination token returned by a previous request.
+        --page-size=: The size of each page to get in the AWS service call.
+        --project=!: The name of the project.
+        --starting-token=: A token to specify where to start paginating.
+    - name: list-connection-items
+      description: Lists the items that a connection can access, one level at a time, to help you find a document without knowing its URL.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --connection-id=: The ID of the GitHub or SharePoint connection to browse, as returned by `ListEnvironmentConnections`.
+        --environment-arn=!: The Amazon Resource Name (ARN) of this governance environment.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of items to return on one page.
+        --next-token=: The token for the next page of results, from a previous response.
+        --page-size=: The size of each page to get in the AWS service call.
+        --parent-id=: The ID of the item whose contents you want to list.
+        --provider-config=: The connection to browse, identified by what it connects to.
+        --starting-token=: A token to specify where to start paginating.
+    - name: list-control-groups
+      description: Lists the control groups in a framework version.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --environment-arn=!: The ARN of this governance environment.
+        --framework-version=!: The version of the compliance framework.
+        --framework=!: The name of the compliance framework.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of records to return on one page.
+        --next-token=: The pagination token returned by a previous request.
+        --page-size=: The size of each page to get in the AWS service call.
+        --starting-token=: A token to specify where to start paginating.
+    - name: list-control-resources
+      description: Lists the resources that are in scope for the automated evaluation of a control.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --control-id=!: The identifier of the control.
+        --environment-arn=!: The Amazon Resource Name (ARN) of this governance environment.
+        --framework-version=!: The version of the compliance framework.
+        --framework=!: The name of the compliance framework.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of results to return on one page.
+        --next-token=: The pagination token returned by a previous request.
+        --page-size=: The size of each page to get in the AWS service call.
+        --project=: Optional project scope.
+        --starting-token=: A token to specify where to start paginating.
+    - name: list-controls
+      description: Lists the leaf controls within a single control group in a framework version.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --control-group-id=!: The control group whose controls the operation returns.
+        --environment-arn=!: The ARN of this governance environment.
+        --framework-version=!: The version of the compliance framework.
+        --framework=!: The name of the compliance framework.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of records to return on one page.
+        --next-token=: The pagination token returned by a previous request.
+        --page-size=: The size of each page to get in the AWS service call.
+        --starting-token=: A token to specify where to start paginating.
+    - name: list-discovered-resources
+      description: Lists the resources that are in scope for an environment or project.
+      flags:
+        --account-id=: The AWS account whose resources the operation returns.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --environment-arn=!: The ARN of this governance environment.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of records to return on one page.
+        --next-token=: The pagination token returned by a previous request.
+        --page-size=: The size of each page to get in the AWS service call.
+        --project=: The name of the project.
+        --starting-token=: A token to specify where to start paginating.
+    - name: list-enabled-frameworks
+      description: Lists the frameworks enabled in a governance environment, optionally narrowed by `filters`.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --environment-arn=!: The ARN of this governance environment.
+        --filters=:
+            description: The response filter criteria.
+            nargs: -1
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of records to return on one page.
+        --next-token=: The pagination token returned by a previous request.
+        --page-size=: The size of each page to get in the AWS service call.
+        --project=: The project to list enabled frameworks for.
+        --starting-token=: A token to specify where to start paginating.
+    - name: list-environment-connections
+      description: Lists the connections for a governance environment.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --environment-arn=!: The ARN of this governance environment.
+        --filters=:
+            description: The criteria to filter connections by.
+            nargs: -1
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of records to return on one page.
+        --next-token=: The pagination token returned by a previous request.
+        --page-size=: The size of each page to get in the AWS service call.
+        --starting-token=: A token to specify where to start paginating.
+    - name: list-environments
+      description: Lists your governance environments.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of records to return on one page.
+        --next-token=: The pagination token returned by a previous request.
+        --page-size=: The size of each page to get in the AWS service call.
+        --starting-token=: A token to specify where to start paginating.
+    - name: list-evidence
+      description: Lists evidence items (paginated).
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --environment-arn=!: The ARN of this governance environment.
+        --filters=:
+            description: The response filter criteria.
+            nargs: -1
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of records to return on one page.
+        --next-token=: The pagination token returned by a previous request.
+        --page-size=: The size of each page to get in the AWS service call.
+        --project=!: The project to list evidence for.
+        --starting-token=: A token to specify where to start paginating.
+    - name: list-evidence-annotations
+      description: Lists the annotations on one version of a piece of evidence within a project, paginated.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --environment-arn=!: The ARN of this governance environment.
+        --evidence-id=!: The identifier of the evidence whose annotations are listed.
+        --evidence-version=!: The version number of the evidence whose annotations are listed.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of records to return on one page.
+        --next-token=: The pagination token returned by a previous request.
+        --page-size=: The size of each page to get in the AWS service call.
+        --project=!: The project scope for the annotation list.
+        --starting-token=: A token to specify where to start paginating.
+    - name: list-frameworks
+      description: Lists frameworks by type, with optional pagination.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --environment-arn=!: The ARN of this governance environment.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of records to return on one page.
+        --next-token=: The pagination token returned by a previous request.
+        --page-size=: The size of each page to get in the AWS service call.
+        --starting-token=: A token to specify where to start paginating.
+        --type=: The optional filter.
+      completion:
+        flag:
+            type:
+                - MANAGED
+                - CUSTOM
+    - name: list-inbound-invitations
+      description: Lists the invitations addressed to your account, across all environments.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of records to return on one page.
+        --next-token=: The pagination token returned by a previous request.
+        --page-size=: The size of each page to get in the AWS service call.
+        --starting-token=: A token to specify where to start paginating.
+        --status=: The lifecycle state to filter results by.
+      completion:
+        flag:
+            status:
+                - PENDING
+                - ACTIVE
+                - REJECTED
+                - REVOKED
+                - EXPIRED
+    - name: list-outbound-invitations
+      description: Lists the invitations that you extended from an environment you own.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --environment-arn=!: The ARN of this governance environment.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of records to return on one page.
+        --next-token=: The pagination token returned by a previous request.
+        --page-size=: The size of each page to get in the AWS service call.
+        --starting-token=: A token to specify where to start paginating.
+        --status=: The lifecycle state to filter results by.
+      completion:
+        flag:
+            status:
+                - PENDING
+                - ACTIVE
+                - REJECTED
+                - REVOKED
+                - EXPIRED
+    - name: list-permission-set-assignments
+      description: Lists permission set assignments for an environment.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --environment-arn=!: The ARN of this governance environment.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of records to return on one page.
+        --next-token=: The pagination token returned by a previous request.
+        --page-size=: The size of each page to get in the AWS service call.
+        --starting-token=: A token to specify where to start paginating.
+    - name: list-permission-sets
+      description: Lists permission sets for an environment.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --environment-arn=!: The ARN of this governance environment.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of records to return on one page.
+        --next-token=: The pagination token returned by a previous request.
+        --page-size=: The size of each page to get in the AWS service call.
+        --starting-token=: A token to specify where to start paginating.
+    - name: list-projects
+      description: Lists all projects within a governance environment.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --environment-arn=!: The ARN of this governance environment.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of records to return on one page.
+        --next-token=: The pagination token returned by a previous request.
+        --page-size=: The size of each page to get in the AWS service call.
+        --starting-token=: A token to specify where to start paginating.
+    - name: list-tags-for-resource
+      description: Lists tags for a resource.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --resource-arn=!: The Amazon Resource Name (ARN) of the resource.
+    - name: list-task-history
+      description: Lists task history across assessments for a given task, ordered by most recent first.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --control-id=!: The control identifier.
+        --environment-arn=!: The ARN of this governance environment.
+        --framework-version=!: The version of the compliance framework.
+        --framework=!: The name of the compliance framework.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of records to return on one page.
+        --next-token=: The pagination token returned by a previous request.
+        --page-size=: The size of each page to get in the AWS service call.
+        --project=!: The name of the project.
+        --starting-token=: A token to specify where to start paginating.
+        --task-id=!: The identifier of the task.
+    - name: list-tasks
+      description: Lists all tasks within a governance environment.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --environment-arn=!: The ARN of this governance environment.
+        --filters=:
+            description: The response filter criteria.
+            nargs: -1
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of records to return on one page.
+        --next-token=: The pagination token returned by a previous request.
+        --page-size=: The size of each page to get in the AWS service call.
+        --project=!: The project to list tasks for.
+        --starting-token=: A token to specify where to start paginating.
+    - name: publish-framework
+      description: Publishes a custom framework, transitioning its status from PENDING to ACTIVE.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --environment-arn=!: The ARN of this governance environment.
+        --framework-version=!: The version of the compliance framework.
+        --framework=!: The name of the compliance framework.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+    - name: put-control-status-override
+      description: Marks a control, or one of its requirements, as not applicable to a project, or makes it applicable again.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --control-id=!: The identifier of the control.
+        --environment-arn=!: The Amazon Resource Name (ARN) of this governance environment.
+        --framework-version=!: The version of the compliance framework.
+        --framework=!: The name of the compliance framework.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --justification=: The reason that the control or requirement doesn't apply to the project.
+        --project=!: The name of the project.
+        --requirement-id=: The identifier of a requirement of the control.
+        --type=!: The decision to declare.
+      completion:
+        flag:
+            type:
+                - NOT_APPLICABLE
+                - NONE
+    - name: put-evidence
+      description: Adds evidence to support a compliance assessment.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --connection-id=: The ID of the connection to read `reference` through, as returned by `ListEnvironmentConnections`.
+        --content-mime-type=: The declared Multipurpose Internet Mail Extensions (MIME) type of the file, for example `application/pdf`.
+        --content=: The file content.
+        --control-references=:
+            description: The controls to link the evidence to when you add it.
+            nargs: -1
+        --description=: The optional description of the evidence.
+        --environment-arn=!: The Amazon Resource Name (ARN) of this governance environment.
+        --evidence-id=: The ID of existing evidence.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --link-mode=: Specifies whether AWS Assurance analyzes the evidence and links it to relevant controls.
+        --project=!: Project scope for the evidence.
+        --purpose=: What the evidence is for.
+        --reference=: A link to the document.
+        --title=: The title of the evidence.
+      completion:
+        flag:
+            link-mode:
+                - AUTO
+                - MANUAL
+                - DISABLED
+            purpose:
+                - CONTROL_EVIDENCE
+                - SCAN_EVIDENCE
+                - FRAMEWORK_SOURCE
+    - name: register-organization-delegated-admin
+      description: Registers a member account of your organization as the delegated administrator for AWS Assurance.
+      flags:
+        --account-id=!: The 12-digit AWS account ID of the member account to register as the delegated administrator.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+    - name: reject-invitation
+      description: Rejects (declines) a pending invitation.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --environment-arn=!: The ARN of the environment that sent the invitation.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+    - name: revoke-permission-set
+      description: Revokes a permission set assignment.
+      flags:
+        --assignment-id=!: The unique identifier of the permission set assignment.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --environment-arn=!: The ARN of this governance environment.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+    - name: start-assessment
+      description: Begins a new assessment for a control or framework.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --context=: The optional user-provided context or guidance for the assessment evaluation.
+        --control-id=: The control identifier.
+        --environment-arn=!: The ARN of this governance environment.
+        --framework-version=!: The version of the compliance framework.
+        --framework=!: The name of the compliance framework.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --project=!: The name of the project.
+    - name: start-assessment-report-export
+      description: Starts preparing an assessment report for a framework in a project.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --control-ids=:
+            description: The control to include in the report.
+            nargs: -1
+        --environment-arn=!: The ARN of the environment.
+        --framework-version=!: The version of the framework.
+        --framework=!: The name of the framework to report on.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --project=!: The project the request is scoped to.
+    - name: start-resource-activities-query
+      description: Starts a query of the AWS API calls that an artificial intelligence (AI) agent on Amazon Bedrock AgentCore Runtime made.
+      flags:
+        --actor-arn=!: The ARN of the agent runtime whose activity to query.
+        --aggregation-levels=:
+            description: The ways to group the results.
+            nargs: -1
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --end-time=: The end of the time range to query, exclusive.
+        --environment-arn=!: The ARN of the environment to query in.
+        --filters=:
+            description: The filters to apply to the results.
+            nargs: -1
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --project=!: The project to query in.
+        --start-time=: The start of the time range to query, inclusive.
+    - name: tag-resource
+      description: Adds or overwrites tags on a resource.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --resource-arn=!: The Amazon Resource Name (ARN) of the resource.
+        --tags=!:
+            description: The tags attached to the resource, as key-value pairs.
+            nargs: -1
+    - name: untag-resource
+      description: Removes tags from a resource.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --resource-arn=!: The Amazon Resource Name (ARN) of the resource.
+        --tag-keys=!:
+            description: The keys of the tags to remove from the resource.
+            nargs: -1
+    - name: update-comment
+      description: Modifies the content of an existing comment.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --comment-id=!: The unique identifier of the comment.
+        --content=: The replacement free-text content of the comment.
+        --control-id=!: The control identifier.
+        --environment-arn=!: The ARN of this governance environment.
+        --framework-version=!: The version of the compliance framework.
+        --framework=!: The name of the compliance framework.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --project=!: The name of the project.
+    - name: update-control
+      description: Updates a custom control.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --control-id=!: The control identifier.
+        --control-intents=:
+            description: The technical control intents that classify how an assessment evaluates this leaf control.
+            nargs: -1
+        --description=: The new description for the control.
+        --display-order=: The ordering key that determines the display sequence within the framework.
+        --environment-arn=!: The ARN of this governance environment.
+        --framework-version=!: The version of the compliance framework.
+        --framework=!: The name of the compliance framework.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --parent-control-id=: The identifier of the parent control group.
+        --requirements=:
+            description: The replacement set of requirements.
+            nargs: -1
+        --title=: The new display name for the control.
+        --workflow-type=: The optional evaluation workflow type.
+      completion:
+        flag:
+            workflow-type:
+                - automated-scan
+                - document
+                - hybrid
+    - name: update-control-group
+      description: Updates a control group.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --control-id=!: The control identifier.
+        --description=: The new description for the control group.
+        --display-order=: The ordering key that determines the display sequence within the framework.
+        --environment-arn=!: The ARN of this governance environment.
+        --framework-version=!: The version of the compliance framework.
+        --framework=!: The name of the compliance framework.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --title=: The new display name for the control group.
+    - name: update-environment
+      description: Updates a governance environment.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --description=: A description of the environment.
+        --environment-arn=!: The ARN of this governance environment.
+        --environment-scope=: The set of AWS accounts this environment evaluates.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --identity-store=: The update to the identity store configuration.
+        --kms-key-arn=: The ARN of the AWS KMS key that encrypts evidence.
+        --operator-role=: The IAM role that AWS Assurance assumes to issue temporary credentials to operators who use your application.
+        --organizational-unit-ids=: The replacement organizational unit scope for the environment.
+        --regions=:
+            description: The AWS Regions to evaluate across.
+            nargs: -1
+      completion:
+        flag:
+            environment-scope:
+                - ORGANIZATION
+                - SINGLE_ACCOUNT
+    - name: update-evidence
+      description: Updates evidence metadata and manages control links (add or remove) and re-analysis without creating a new evidence version.
+      flags:
+        --add-control-reference-links=:
+            description: The control links to add.
+            nargs: -1
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --description=: The optional new description.
+        --environment-arn=!: The ARN of this governance environment.
+        --evidence-id=!: The unique identifier of the evidence item.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --link-mode=: Controls whether AWS Assurance analyzes the latest version of the evidence again and suggests new control links.
+        --project=!: The name of the project.
+        --remove-control-reference-links=:
+            description: The control links to remove.
+            nargs: -1
+        --title=: The optional new title.
+      completion:
+        flag:
+            link-mode:
+                - AUTO
+                - MANUAL
+                - DISABLED
+    - name: update-framework
+      description: Updates the title or description of a custom framework.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --description=: A description of the framework.
+        --environment-arn=!: The ARN of this governance environment.
+        --framework-version=!: The version of the compliance framework.
+        --framework=!: The name of the compliance framework.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --title=: The human-readable title of the framework.
+    - name: update-permission-set
+      description: Updates an existing permission set.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --description=: A description of the permission set.
+        --environment-arn=!: The ARN of this governance environment.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --name=: The name of the permission set.
+        --permission-set-id=!: The identifier of the permission set.
+        --permissions=:
+            description: The permissions granted by the permission set.
+            nargs: -1
+    - name: update-project
+      description: Updates an existing project.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --environment-arn=!: The ARN of this governance environment.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --project=!: The name of the project.
+        --resource-filters=:
+            description: The filters that determine which resources are in scope.
+            nargs: -1
+    - name: update-task
+      description: Updates an existing task.
+      flags:
+        --assessment-id=: The identifier of the assessment.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --control-id=!: The control identifier.
+        --due-at=: The new deadline for the task.
+        --environment-arn=!: The ARN of this governance environment.
+        --framework-version=!: The version of the compliance framework.
+        --framework=!: The name of the compliance framework.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --priority=: The relative priority of the item.
+        --project=!: The name of the project.
+        --status=: The lifecycle state to set on the task.
+        --task-id=!: The identifier of the task.
+      completion:
+        flag:
+            priority:
+                - HIGH
+                - MEDIUM
+                - LOW
+            status:
+                - OPEN
+                - PENDING
+                - COMPLETED
+                - CANCELLED

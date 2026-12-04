@@ -87,6 +87,7 @@ commands:
             resource-configurations: The resource configurations for the AgentCore Runtime, such as the minimum amount of memory to allocate to the runtime. You can specify at most one resource configuration.
             role-arn: The IAM role ARN that provides permissions for the AgentCore Runtime.
             tags: A map of tag keys and values to assign to the agent runtime. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.
+            workload-identity-template-arn: The Amazon Resource Name (ARN) of a workload identity template that gives the AgentCore Runtime an identity, so that the agent's AWS calls carry that identity. The template must be in your own account or owned by your organization, and you need the `iam:PassWorkloadIdentityTemplate` permission to pass it. Supported only on a runtime that uses platform version V2 or the Instances compute type. Agent and workload identity is in preview.
     - name: create-agent-runtime-endpoint
       description: Creates an AgentCore Runtime endpoint.
       documentation:
@@ -427,6 +428,7 @@ commands:
             protocol-type: The protocol type for the gateway.
             role-arn: The Amazon Resource Name (ARN) of the IAM role that provides permissions for the gateway to access Amazon Web Services services.
             tags: A map of key-value pairs to associate with the gateway as metadata tags.
+            workload-identity-template-arn: The Amazon Resource Name (ARN) of the IAM workload identity template for the gateway. The template defines the workload identity format of the gateway and grants permission for the gateway to render the workload identity.
     - name: create-gateway-rate-limit
       description: Creates a rate limit for a gateway.
       documentation:
@@ -807,6 +809,30 @@ commands:
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
             name: The customer-assigned immutable name for the policy engine. This name identifies the policy engine and cannot be changed after creation.
+            policy-information-provider-configuration: |-
+                The third-party guardrail providers to register on the policy engine, keyed by provider ID. After you register a provider, the policies in the policy engine can call its checks in a guardrails condition block (`when guardrails` or `unless guardrails`). Valid provider IDs:
+
+                CheckPoint
+
+                Check Point AI Guardrails
+
+                Netskope
+
+                Netskope AI Guardrails
+
+                PromptSecurity
+
+                Prompt Security
+
+                Rubrik
+
+                Rubrik Agent Cloud
+
+                Zscaler
+
+                Zscaler AI Guard
+
+                For more information about each provider, see [Supported providers](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-third-party-guardrails.html#policy-3p-supported-providers). Amazon Bedrock Guardrails (`BedrockGuardrails`) is a built-in provider on every policy engine. You can't include it in this map.
             tags: A map of tag keys and values to assign to an AgentCore Policy. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.
     - name: create-registry
       description: Creates a new registry in your Amazon Web Services account.
@@ -4328,6 +4354,7 @@ commands:
             request-header-configuration: The updated configuration for HTTP request headers that will be passed through to the runtime.
             resource-configurations: The updated resource configurations for the AgentCore Runtime. You can specify at most one resource configuration.
             role-arn: The updated IAM role ARN that provides permissions for the AgentCore Runtime.
+            workload-identity-template-arn: The Amazon Resource Name (ARN) of a workload identity template to replace the runtime's current template. You can change the template only on a runtime that was created with one; a runtime created without a template can't have one added. Omit this field to keep the runtime's current template. The new template must be in your own account or owned by your organization, and you need the `iam:PassWorkloadIdentityTemplate` permission to pass it.
     - name: update-agent-runtime-endpoint
       description: Updates an existing Amazon Bedrock AgentCore Runtime endpoint.
       documentation:
@@ -4568,6 +4595,7 @@ commands:
             protocol-type: The updated protocol type for the gateway.
             role-arn: The updated IAM role ARN that provides permissions for the gateway.
             waf-configuration: The updated Amazon Web Services WAF configuration for the gateway.
+            workload-identity-template-arn: The updated Amazon Resource Name (ARN) of the IAM workload identity template for the gateway. The template defines the workload identity format of the gateway and grants permission for the gateway to render the workload identity.
     - name: update-gateway-rate-limit
       description: Updates the entries of a gateway rate limit.
       documentation:
@@ -4923,6 +4951,13 @@ commands:
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
             policy-engine-id: The unique identifier of the policy engine to be updated.
+            policy-information-provider-configuration: |-
+                Specifies the changes to make to the third-party guardrail providers registered on the policy engine, keyed by provider ID. Only the providers and fields that you include change. For each provider ID, do one of the following:
+
+                - To register the provider or change its configuration, set the `providerConfiguration` field of the entry.
+                - To remove the provider from the policy engine, send an empty object as the entry. You can't remove a provider while a policy in the policy engine depends on it.
+
+                Valid provider IDs are `CheckPoint`, `Netskope`, `PromptSecurity`, `Rubrik`, and `Zscaler`. You can't include the built-in `BedrockGuardrails` provider in this map.
     - name: update-registry
       description: Updates an existing registry.
       documentation:

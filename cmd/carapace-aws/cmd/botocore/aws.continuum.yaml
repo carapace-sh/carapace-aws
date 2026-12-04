@@ -51,14 +51,42 @@ commands:
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
         --name=!: The customer-visible name of the environment.
     - name: create-integration
-      description: Creates a new integration with an external source provider.
+      description: Creates a Continuum Integration.
       flags:
         --cli-input-json=: Read arguments from the JSON string provided.
         --cli-input-yaml=: Read arguments from the YAML string provided.
-        --client-token=: An optional token identifying one create attempt within the caller's account, Region, and operation.
+        --client-token=: Optional idempotency token identifying one create attempt within the caller's account, Region, and operation.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
-        --name=!: The name for the integration.
-        --provider-configuration=!: The provider-specific configuration required to create the integration.
+        --kms-key-id=: Optional customer managed KMS key ID.
+        --name=!: Caller-provided name for the new integration.
+        --provider-configuration=!: Provider-specific configuration.
+        --tags=: Tags to add to the integration when it's created.
+    - name: create-package-decision
+      description: Evaluates one package against the service-managed malicious-package baseline and the calling account's policies, and records an immutable decision.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: Idempotency token.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --purl=!: The package URL (purl) of the package version to evaluate, such as `pkg:npm/lodash@4.17.21`.
+    - name: create-supply-chain-policy
+      description: Creates a Supply Chain policy in the calling account and Region.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: Idempotency token.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --policy=!: 'The policy to create: its name, description, and rules.'
+        --tags=: Tags to add to the policy when it's created.
+    - name: create-supply-chain-policy-exception
+      description: Creates a policy exception that suppresses specific rules of one policy, customer-managed or service-managed, for packages that match a package identity, until the exception expires.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: Idempotency token.
+        --exception=!: 'The exception to create: the policy and rules it suppresses, the package it applies to, a justification, and an expiry time.'
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --tags=: Tags to add to the policy exception when it's created.
     - name: delete-collector
       description: Deletes the Collector for the caller's account.
       flags:
@@ -74,12 +102,26 @@ commands:
         --environment-id=!: The unique identifier of the environment to delete.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
     - name: delete-integration
-      description: Deletes an integration and releases its name and account quota.
+      description: Deletes a Continuum integration owned by the forwarded customer account.
       flags:
         --cli-input-json=: Read arguments from the JSON string provided.
         --cli-input-yaml=: Read arguments from the YAML string provided.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
         --integration-id=!: The unique identifier of the integration to delete.
+    - name: delete-supply-chain-policy
+      description: Deletes a policy and every policy exception that references it.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --id=!: The ID of the policy to delete.
+    - name: delete-supply-chain-policy-exception
+      description: Deletes a policy exception.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --id=!: The ID of the policy exception to delete.
     - name: disassociate-collector
       description: Removes one Collector association from this Environment, preserving its other associations.
       flags:
@@ -145,12 +187,19 @@ commands:
         --environment-id=!: The unique identifier of the environment to retrieve.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
     - name: get-integration
-      description: Retrieves information about an integration.
+      description: Reads a Continuum integration owned by the forwarded customer account.
       flags:
         --cli-input-json=: Read arguments from the JSON string provided.
         --cli-input-yaml=: Read arguments from the YAML string provided.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
         --integration-id=!: The unique identifier of the integration to retrieve.
+    - name: get-package-decision
+      description: Returns one package decision owned by the calling account.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --decision-id=!: The ID of the decision, as returned by CreatePackageDecision.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
     - name: get-resource-policy
       description: Retrieves the resource policy attached to a Continuum resource.
       flags:
@@ -158,6 +207,34 @@ commands:
         --cli-input-json=: Read arguments from the JSON string provided.
         --cli-input-yaml=: Read arguments from the YAML string provided.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+    - name: get-supply-chain-managed-policy
+      description: Returns one read-only policy created and managed by an AWS service, such as the malicious-package baseline.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --id=!: The ID of the service-managed policy.
+    - name: get-supply-chain-policy
+      description: Returns one policy owned by the calling account.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --id=!: The ID of the policy.
+    - name: get-supply-chain-policy-exception
+      description: Returns one policy exception owned by the calling account, with its status computed from expiresAt.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --id=!: The ID of the policy exception.
+    - name: get-vulnerability
+      description: Returns metadata for one vulnerability ID, such as an ID from MandatoryBaselineEvidence.vulnerabilityIds.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --vulnerability-id=!: The vulnerability ID, such as CVE-2024-1234 or an ID from MandatoryBaselineEvidence.vulnerabilityIds.
     - name: list-associated-collectors
       description: Lists the Collectors currently associated with one Environment in ascending collectorId order.
       flags:
@@ -247,6 +324,18 @@ commands:
         --cli-input-json=: Read arguments from the JSON string provided.
         --cli-input-yaml=: Read arguments from the YAML string provided.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+    - name: list-decision-evidence
+      description: 'Returns the immutable evidence recorded for one decision: which baseline, rules, and policy exceptions applied to the package.'
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --decision-id=!: The ID of the decision, as returned by CreatePackageDecision.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of evidence items to return, from 1 to 100.
+        --next-token=: The token returned by a previous call, to get the next page of evidence.
+        --page-size=: The size of each page to get in the AWS service call.
+        --starting-token=: A token to specify where to start paginating.
     - name: list-environments
       description: Lists all environments in your account in descending environmentId order.
       flags:
@@ -259,16 +348,64 @@ commands:
         --page-size=: The size of each page to get in the AWS service call.
         --starting-token=: A token to specify where to start paginating.
     - name: list-integrations
-      description: Lists the integrations in your account in descending integrationId order.
+      description: Lists Continuum integrations owned by the forwarded customer account.
       flags:
         --cli-input-json=: Read arguments from the JSON string provided.
         --cli-input-yaml=: Read arguments from the YAML string provided.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
         --max-items=: The  total number of items to return in the command's output.
-        --max-results=: The maximum number of results to return in a single call.
-        --next-token=: A pagination token returned by a previous call.
+        --max-results=: Maximum number of integrations to return per page.
+        --next-token=: Pagination token returned by a previous call.
         --page-size=: The size of each page to get in the AWS service call.
         --starting-token=: A token to specify where to start paginating.
+    - name: list-package-decisions
+      description: Lists the package decisions made for the calling account, newest first by completedAt.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --completed-after=: Only return decisions completed at or after this time.
+        --completed-before=: Only return decisions completed before this time.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of decisions to return, from 1 to 100.
+        --next-token=: The token returned by a previous call, to get the next page of decisions.
+        --page-size=: The size of each page to get in the AWS service call.
+        --starting-token=: A token to specify where to start paginating.
+    - name: list-supply-chain-policies
+      description: Lists customer-managed and service-managed policies visible to the calling account in the current Region.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of policies to return, from 1 to 100.
+        --next-token=: The token returned by a previous call, to get the next page of policies.
+        --page-size=: The size of each page to get in the AWS service call.
+        --policy-type=: Filters the response by policy ownership.
+        --starting-token=: A token to specify where to start paginating.
+      completion:
+        flag:
+            policy-type:
+                - CUSTOMER_MANAGED
+                - SERVICE_MANAGED
+    - name: list-supply-chain-policy-exceptions
+      description: Lists policy exceptions owned by the calling account in the current Region.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of policy exceptions to return, from 1 to 100.
+        --next-token=: The token returned by a previous call, to get the next page of policy exceptions.
+        --page-size=: The size of each page to get in the AWS service call.
+        --starting-token=: A token to specify where to start paginating.
+    - name: list-tags-for-resource
+      description: Returns the tags on a Continuum resource.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --resource-arn=!: The ARN of the resource whose tags to return.
     - name: put-resource-policy
       description: Creates or replaces the resource policy attached to a Continuum resource.
       flags:
@@ -279,17 +416,35 @@ commands:
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
         --policy=: Omit or supply an empty Statement array to clear resource-policy grants and store the canonical empty-statement policy.
     - name: start-integration-authorization
-      description: Starts an OAuth authorization for a new integration and returns the values the caller sends to the provider's authorization endpoint.
+      description: Starts an OAuth authorization for a new Continuum integration.
       flags:
         --cli-input-json=: Read arguments from the JSON string provided.
         --cli-input-yaml=: Read arguments from the YAML string provided.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
-        --name=: The name the integration will be created with.
-        --provider-type=!: The provider to authorize.
+        --name=: Optional name the resulting integration will be created with.
+        --provider-type=!: Provider to authorize.
       completion:
         flag:
             provider-type:
                 - GITHUB
+    - name: tag-resource
+      description: Adds tags to a Continuum resource, or changes the values of tags that it already has.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --resource-arn=!: The ARN of the resource to tag.
+        --tags=!: The tags to add, as a map of tag keys to tag values.
+    - name: untag-resource
+      description: Removes tags from a Continuum resource.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --resource-arn=!: The ARN of the resource to untag.
+        --tag-keys=!:
+            description: The keys of the tags to remove.
+            nargs: -1
     - name: update-collector
       description: Updates the customer-controlled mutable properties of a Collector.
       flags:
@@ -309,13 +464,29 @@ commands:
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
         --name=: The new customer-visible name.
     - name: update-integration
-      description: Rotates the credentials used by an Amazon S3 integration.
+      description: Updates a Continuum integration.
       flags:
         --cli-input-json=: Read arguments from the JSON string provided.
         --cli-input-yaml=: Read arguments from the YAML string provided.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
         --integration-id=!: The unique identifier of the S3 integration to update.
-        --provider-configuration=!: The provider-specific changes to apply.
+        --provider-configuration=!: Provider-specific changes to apply.
+    - name: update-supply-chain-policy
+      description: Updates an existing policy.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --id=!: The ID of the policy to update.
+        --policy=!: The updated policy.
+    - name: update-supply-chain-policy-exception
+      description: 'Replaces the mutable fields of an active policy exception: the rules it suppresses, the package it applies to, the justification, and the expiry time.'
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --exception=!: The updated policy exception.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --id=!: The ID of the policy exception to update.
     - name: wait
       description: Wait  until  a particular condition is satisfied.
       commands:

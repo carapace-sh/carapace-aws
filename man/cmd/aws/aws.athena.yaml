@@ -272,7 +272,7 @@ commands:
             generate-cli-skeleton: |-
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
-            kms-key-arn: The Amazon Resource Name (ARN) of the AWS Key Management Service (AWS KMS) key to use for encrypting the system table data.
+            kms-key-arn: The Amazon Resource Name (ARN) of the Key Management Service (KMS) key to use for encrypting the system table data.
             table-name: The system table configuration to create. The only accepted value is `ALL`, the reserved keyword that enables all system tables for the account.
             tags: The tags to add to the system table configuration.
     - name: create-work-group
@@ -705,6 +705,13 @@ commands:
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
             query-execution-id: The unique ID of the query execution.
+    - name: get-query-result-stream
+      description: Returns query results as a raw binary stream for a single query execution specified by `QueryExecutionId`.
+      documentation:
+        command: Returns query results as a raw binary stream for a single query execution specified by `QueryExecutionId`. Streams the raw result data in Apache Arrow Inter-Process Communication (IPC) Stream format without transformation. Use [StartQueryExecution]() to run a query.
+        flag:
+            query-execution-id: The unique ID of the query execution.
+            range: 'An optional byte range header. Format: `bytes=N-M`. When specified, returns HTTP 206 with the requested byte slice.'
     - name: get-query-results
       description: Streams the results of a single query execution specified by `QueryExecutionId` from the Athena query results location in Amazon S3.
       documentation:
@@ -1622,6 +1629,7 @@ commands:
                 To specify minimum and maximum DPU values for Capacity Reservations queries, the workgroup containing `EngineConfiguration` should have the following values: The name of the `Classifications` should be `athena-query-engine-properties`, with the only allowed properties as `max-dpu-count` and `min-dpu-count`.
 
                 **Note:** When using StartQueryExecution, only the Classifications field applies. Do not specify the other fields (AdditionalConfigs, CoordinatorDpuSize, DefaultExecutorDpuSize, MaxConcurrentDpus, and SparkProperties), as these are used only with StartSession to configure Apache Spark-based sessions.
+            engine-version: The engine version to run this query on, overriding the engine version of the workgroup for this query only. Possible values are determined by the output of `ListEngineVersions`. `AUTO` is not supported. If not specified, the query runs on the engine version of the workgroup.
             execution-parameters: A list of values for the parameters in a query. The values are applied sequentially to the parameters in the query in the order in which the parameters occur.
             generate-cli-skeleton: |-
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
@@ -1942,7 +1950,7 @@ commands:
             generate-cli-skeleton: |-
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
-            kms-key-arn: The Amazon Resource Name (ARN) of the AWS Key Management Service (AWS KMS) key to use for encrypting the system table data. The encryption key is immutable while the system table exists, so a change takes effect only after the table has been deleted.
+            kms-key-arn: The Amazon Resource Name (ARN) of the Key Management Service (KMS) key to use for encrypting the system table data. The encryption key is immutable while the system table exists, so a change takes effect only after the table has been deleted.
             table-name: The system table configuration to update. The only accepted value is `ALL`.
     - name: update-work-group
       description: Updates the workgroup with the specified name.

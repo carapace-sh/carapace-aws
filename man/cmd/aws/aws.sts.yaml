@@ -456,6 +456,47 @@ commands:
             generate-cli-skeleton: |-
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
+    - name: get-certificate
+      description: Returns an X.509 SPIFFE Verifiable Identity Document (X509-SVID) for the workload identity of the calling session.
+      documentation:
+        command: |-
+            Returns an X.509 SPIFFE Verifiable Identity Document (X509-SVID) for the workload identity of the calling session. Your workload can use the certificate to prove its identity to peers, for example in mutual TLS (mTLS). The X.509 signer of the workload identity provider that issued the workload identity of the session signs the certificate in the Amazon Web Services Region that you send the request to.
+
+            You can call `GetCertificate` only with temporary credentials for a role session that has a workload identity, and the workload identity provider must use the SPIFFE naming scheme. You can't call it with long-term IAM user credentials or with federated user credentials from [GetFederationToken](). Amazon Web Services STS denies the request if the calling session doesn't have a workload identity. Amazon Web Services STS also denies the request if the workload identity template or provider of the session no longer exists.
+
+            Amazon Web Services STS takes the identity in the certificate from the calling session, not from the request. Amazon Web Services STS uses only the public key from the certificate signing request (CSR) that you provide. The certificate chain in the response can include the root certificate authority (CA) certificate, so don't use it as a source of trust anchors. To verify certificates that Amazon Web Services STS issues, get trust anchors only from [GetTrustBundles]().
+
+            To call `GetCertificate`, you must have permission for the `sts:GetCertificate` action. Because Amazon Web Services STS issues the certificate on your behalf, you must also have permission for the `acm-pca:IssueCertificate` and `acm-pca:GetCertificate` actions on the certificate authority (CA) that the signer of the workload identity provider uses.
+
+            Amazon Web Services STS returns some errors from Amazon Web Services Private CA to you. If Amazon Web Services Private CA denies the request, the request fails with an access denied error. Check your permissions on the CA. If the account that owns the CA has exceeded its Amazon Web Services Private CA quota for issuing certificates, the request fails with a throttling error. Check the quotas for Amazon Web Services Private CA in that account.
+
+            The `GetCertificate` API is not available on the STS global endpoint. Send requests to an STS endpoint in an Amazon Web Services Region.
+        flag:
+            certificate-signing-request: |-
+                A PEM-encoded PKCS #10 certificate signing request (CSR) that contains the public key for the certificate. The CSR must be signed with the matching private key.
+
+                Amazon Web Services STS uses only the public key from the CSR. Amazon Web Services STS ignores the subject, subject alternative names (SANs), and requested extensions in the CSR. The signing algorithm of the certificate is set by the signer of the workload identity provider, not by the CSR.
+
+                The CSR can be up to 32,768 characters long. If the CSR is blank, can't be parsed, has a signature that doesn't verify, or uses a key type or key size that the signer doesn't support, the request fails with `MalformedCertificateSigningRequestException`.
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            max-duration-seconds: |-
+                The time, in seconds, that the certificate is valid. The value can range from 3,600 seconds (1 hour) to 43,200 seconds (12 hours). If you don't specify a value, the certificate is valid for 43,200 seconds (12 hours).
+
+                The expiration of the calling session doesn't limit this value. The certificate can remain valid after the session that requested it expires. This differs from `GetWebIdentityToken`, which rejects a token duration that ends after the calling session expires.
     - name: get-delegated-access-token
       description: Exchanges a trade-in token for temporary Amazon Web Services credentials with the permissions associated with the assumed principal.
       documentation:
@@ -612,9 +653,9 @@ commands:
 
                 The plaintext of the scope down policy cannot exceed 2,048 characters. The JSON policy characters can be any ASCII character from the space character to the end of the valid character list (\\u0020 through \\u00FF). It can also include the tab (\\u0009), linefeed (\\u000A), and carriage return (\\u000D) characters.
 
-                An internal conversion compresses the inline scope down policy into a packed binary format that has a separate limit. If the packed policy exceeds this limit, the request fails with `PackedPolicyTooLarge`.
+                If the session token exceeds the maximum allowed size, `GetScopedCredentials` returns a `PackedPolicyTooLarge` error. Reduce the size of the scope down policy and try again.
 
-                If the document is not valid IAM policy JSON, the request fails with `MalformedPolicyDocument`.
+                If the document is not valid IAM policy JSON, `GetScopedCredentials` returns a `MalformedPolicyDocument` error. Correct the policy document and try again.
             scoped-session-description: A caller-supplied description of the scoped session. The value cannot exceed 256 characters. This description is logged to CloudTrail for the request, so you can use it to record the purpose of the scoped session.
     - name: get-session-token
       description: Returns a set of temporary credentials for an Amazon Web Services account or IAM user.
@@ -668,17 +709,20 @@ commands:
                 The value provided by the MFA device, if MFA is required. If any policy requires the IAM user to submit an MFA code, specify this value. If MFA authentication is required, the user must provide a code when requesting a set of temporary security credentials. A user who fails to provide the code receives an "access denied" response when requesting resources that require MFA authentication.
 
                 The format for this parameter, as described by its regex pattern, is a sequence of six numeric digits.
-    - name: get-web-identity-token
-      description: Returns a signed JSON Web Token (JWT) that represents the calling Amazon Web Services identity or, if you set `SubjectMode` to `OriginIdentity`, the human user or workload on whose behalf the calling session acts.
+    - name: get-trust-bundles
+      description: Returns the trust bundles for a workload identity provider.
       documentation:
         command: |-
-            Returns a signed JSON Web Token (JWT) that represents the calling Amazon Web Services identity or, if you set `SubjectMode` to `OriginIdentity`, the human user or workload on whose behalf the calling session acts. The returned JWT can be used to authenticate with external services that support OIDC discovery. The token is signed by Amazon Web Services STS and can be publicly verified using the verification keys published at the issuer's JWKS endpoint.
+            Returns the trust bundles for a workload identity provider. Relying parties use a trust bundle to verify the X509-SVIDs and JWT-SVIDs of the workloads of that provider. For more information, see [GetCertificate]() and [GetWebIdentityToken]().
 
-            The `sub` (subject) claim contains the identity that `SubjectMode` selects. Whichever subject mode you use, the `principal_id` claim under the `https://sts.amazonaws.com/` namespace contains the ARN of the principal that requested the token, when that principal has an ARN. For a role session, this is the ARN of the role.
+            A trust bundle contains the public keys that the provider currently publishes. Amazon Web Services STS publishes the key of a new signer before the signer starts signing. After a signer stops signing, Amazon Web Services STS continues to publish its key for at least as long as any certificate or token that it signed is valid. Get the trust bundle again at the interval in its `spiffe_refresh_hint` value, and trust every key that it contains. If the provider has no signers, the trust bundle contains no keys.
 
-            The `GetWebIdentityToken` API is not available on the STS Global endpoint.
+            You can get the trust bundles for a provider that your account owns. For a provider that an organization owns, you can get its trust bundles from any account in that organization. If you specify a provider that doesn't exist or that is outside that scope, the request fails with `ResourceNotFoundException`.
+
+            You can call `GetTrustBundles` with long-term or temporary credentials. You must have permission for the `sts:GetTrustBundles` action. The action doesn't support resource-level permissions.
+
+            The `GetTrustBundles` API is not available on the STS global endpoint. Send requests to an STS endpoint in an Amazon Web Services Region.
         flag:
-            audience: The intended recipient of the web identity token. This value populates the `aud` claim in the JWT and should identify the service or application that will validate and use the token. The external service should verify this claim to ensure the token was intended for their use.
             cli-input-json: |-
                 Reads arguments from the JSON string provided.
                 The JSON string follows the  format  provided  by --generate-cli-skeleton.
@@ -691,7 +735,54 @@ commands:
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
                 It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
-            duration-seconds: The duration, in seconds, for which the JSON Web Token (JWT) will remain valid. The value can range from 60 seconds (1 minute) to 3600 seconds (1 hour). If not specified, the default duration is 300 seconds (5 minutes). The token is designed to be short-lived and should be used for proof of identity, then exchanged for credentials or short-lived tokens in the external service.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            provider-arn: |-
+                The Amazon Resource Name (ARN) of the workload identity provider. The ARN of a provider that an account owns contains the account ID, and the ARN of a provider that an organization owns contains the organization ID in place of the account ID. For example:
+
+                - `arn:aws:iam::444455556666:workload-identity-provider/provider-id`
+                - `arn:aws:iam::o-a1b2c3d4e5:workload-identity-provider/provider-id`
+
+                If the value isn't a valid workload identity provider ARN, the request fails with a validation error.
+    - name: get-web-identity-token
+      description: Returns a signed JSON Web Token (JWT) that represents the calling Amazon Web Services identity or, if you set `SubjectMode` to `OriginIdentity`, the human user or workload on whose behalf the calling session acts.
+      documentation:
+        command: |-
+            Returns a signed JSON Web Token (JWT) that represents the calling Amazon Web Services identity or, if you set `SubjectMode` to `OriginIdentity`, the human user or workload on whose behalf the calling session acts. The returned JWT can be used to authenticate with external services that support OIDC discovery. The token is signed by Amazon Web Services STS and can be publicly verified using the verification keys published at the issuer's JWKS endpoint.
+
+            For a token of type `AWSIdentity` (the default), the `sub` (subject) claim contains the identity that `SubjectMode` selects. Whichever subject mode you use, the `principal_id` claim under the `https://sts.amazonaws.com/` namespace contains the ARN of the principal that requested the token, when that principal has an ARN. For a role session, this is the ARN of the role.
+
+            If you set `TokenType` to `JWT_SVID`, Amazon Web Services STS instead returns a JWT SPIFFE Verifiable Identity Document (JWT-SVID) for the workload identity of the calling session. You can request a JWT-SVID only with temporary credentials for a role session that has a workload identity, and the workload identity provider must use the SPIFFE naming scheme. Amazon Web Services STS sets the `sub` claim to the SPIFFE ID of the workload and the `iss` claim from the workload identity provider, and signs the token with the JWT signer of the provider.
+
+            A JWT-SVID contains only the `sub`, `aud`, `iss`, `iat`, `exp`, and `jti` claims. You must specify exactly one audience for a JWT-SVID, and you can't specify `Tags`.
+
+            The `iss` claim of a JWT-SVID identifies a public issuer endpoint that publishes OpenID Connect (OIDC) discovery metadata and a JSON Web Key Set (JWKS) for the provider. Services that verify the token (relying parties) can verify a JWT-SVID through standard OIDC discovery from the `iss` value, in the same way as a token of type `AWSIdentity`. They can also verify it with the trust bundle that [GetTrustBundles]() returns.
+
+            `TokenType` is mutually exclusive with `SubjectMode` and `Scope`. If you specify `TokenType`, with either value, you can't also specify `SubjectMode` or `Scope`.
+
+            The `GetWebIdentityToken` API is not available on the STS Global endpoint.
+        flag:
+            audience: |-
+                The intended recipient of the web identity token. This value populates the `aud` claim in the JWT and should identify the service or application that will validate and use the token. The external service should verify this claim to ensure the token was intended for their use.
+
+                If you set `TokenType` to `JWT_SVID`, you must specify exactly one audience.
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            duration-seconds: |-
+                The duration, in seconds, for which the JSON Web Token (JWT) will remain valid. The value can range from 60 seconds (1 minute) to 3600 seconds (1 hour). If not specified, the default duration is 300 seconds (5 minutes). The token is designed to be short-lived and should be used for proof of identity, then exchanged for credentials or short-lived tokens in the external service.
+
+                The token can't remain valid after the calling session expires. If the requested duration ends after the calling session expires, Amazon Web Services STS rejects the request with `SessionDurationEscalationException`. This applies to both token types. A certificate from [GetCertificate](), in contrast, can remain valid after the session that requested it expires.
             generate-cli-skeleton: |-
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
@@ -702,10 +793,79 @@ commands:
 
                 You can't repeat a scope value. Scope values are case sensitive. This means that `read` and `READ` are separate values.
 
+                `Scope` and `TokenType` are mutually exclusive. If you specify both, Amazon Web Services STS rejects the request with a validation error, whichever value of `TokenType` you specify.
+
                 You can specify `Scope` only when `SubjectMode` is `OriginIdentity` and you request exactly one audience. To specify `Scope`, the calling principal must have permission for the `sts:SetWebIdentityTokenScope` action in addition to `sts:GetWebIdentityToken`. You can use the multivalued `sts:IdentityTokenScope` condition key in a policy to control which scope values a principal can request.
-            signing-algorithm: The cryptographic algorithm to use for signing the JSON Web Token (JWT). Valid values are RS256 (RSA with SHA-256) and ES384 (ECDSA using P-384 curve with SHA-384).
-            subject-mode: "Specifies which identity STS puts in the `sub` (subject) claim of the JSON Web Token (JWT). Valid values are `AWSIdentity` and `OriginIdentity`. If you don't specify a value, Amazon Web Services STS uses `AWSIdentity`.\n\n- `AWSIdentity` – The `sub` claim contains the ARN of the calling Amazon Web Services principal.\n- `OriginIdentity` – The `sub` claim contains the value of the `aws:OriginIdentity/Subject` key in the trusted identity propagation context of the calling session. For example, this can identify the human user or workload on whose behalf the calling session acts. Amazon Web Services STS also adds a `subject_mode` claim to the token.\n  \n  To use `OriginIdentity`, the trusted identity propagation context of the calling session must contain the `aws:OriginIdentity/Subject` key and either the `aws:OriginIdentity/Issuer` key or the `aws:OriginIdentity/FederatedProviderArn` key. If it doesn't, or if the subject is blank, Amazon Web Services STS rejects the request with a validation error.\n  \n  Amazon Web Services STS denies the request if the subject begins with the text `arn:`, in any combination of uppercase and lowercase letters. Amazon Web Services STS also denies the request if the subject begins or ends with a space, or contains a control, format, or separator character other than a space.\n\nYou can use the `sts:SubjectMode` condition key in a policy to control which subject modes a principal can request."
-            tags: An optional list of tags to include in the JSON Web Token (JWT). These tags are added as custom claims to the JWT and can be used by the downstream service for authorization decisions.
+            signing-algorithm: The cryptographic algorithm to use for signing the JSON Web Token (JWT). Valid values are RS256 (RSA with SHA-256) and ES384 (ECDSA using P-384 curve with SHA-384). You can use either algorithm with both token types, `AWSIdentity` and `JWT_SVID`.
+            subject-mode: "Specifies which identity STS puts in the `sub` (subject) claim of the JSON Web Token (JWT). Valid values are `AWSIdentity` and `OriginIdentity`. If you don't specify a value, Amazon Web Services STS uses `AWSIdentity`.\n\n`SubjectMode` and `TokenType` are mutually exclusive. If you specify both, Amazon Web Services STS rejects the request with a validation error, whichever value of `TokenType` you specify.\n\n- `AWSIdentity` – The `sub` claim contains the ARN of the calling Amazon Web Services principal.\n- `OriginIdentity` – The `sub` claim contains the value of the `aws:OriginIdentity/Subject` key in the trusted identity propagation context of the calling session. For example, this can identify the human user or workload on whose behalf the calling session acts. Amazon Web Services STS also adds a `subject_mode` claim to the token.\n  \n  To use `OriginIdentity`, the trusted identity propagation context of the calling session must contain the `aws:OriginIdentity/Subject` key and either the `aws:OriginIdentity/Issuer` key or the `aws:OriginIdentity/FederatedProviderArn` key. If it doesn't, or if the subject is blank, Amazon Web Services STS rejects the request with a validation error.\n  \n  Amazon Web Services STS denies the request if the subject begins with the text `arn:`, in any combination of uppercase and lowercase letters. Amazon Web Services STS also denies the request if the subject begins or ends with a space, or contains a control, format, or separator character other than a space.\n\nYou can use the `sts:SubjectMode` condition key in a policy to control which subject modes a principal can request."
+            tags: |-
+                An optional list of tags to include in the JSON Web Token (JWT). These tags are added as custom claims to the JWT and can be used by the downstream service for authorization decisions.
+
+                You can't specify `Tags` if you set `TokenType` to `JWT_SVID`.
+            token-type: |-
+                The type of token to return. Valid values are `AWSIdentity` and `JWT_SVID`. If you don't specify a value, Amazon Web Services STS uses `AWSIdentity`. Each value returns the following type of token:
+
+                AWSIdentity
+
+                A JSON Web Token (JWT) that represents the calling Amazon Web Services identity. You can verify it with the keys at the issuer's JSON Web Key Set (JWKS) endpoint.
+
+                JWT\_SVID
+
+                A JWT SPIFFE Verifiable Identity Document (JWT-SVID) for the workload identity of the calling session. You can request a JWT-SVID only with temporary credentials for a role session that has a workload identity, and the workload identity provider must use the SPIFFE naming scheme. Amazon Web Services STS sets the `sub` claim to the SPIFFE ID of the workload and the `iss` claim from the workload identity provider. You can't set either value in the request. You can verify a JWT-SVID through OIDC discovery from its `iss` claim, or with the trust bundle that `GetTrustBundles` returns.
+
+                With `JWT_SVID`, you must specify exactly one audience, and you can't specify `Tags`.
+
+                `TokenType` is mutually exclusive with `SubjectMode` and `Scope`. If you specify `TokenType`, with either value, and also specify `SubjectMode` or `Scope`, Amazon Web Services STS rejects the request with a validation error.
+
+                You can use the `sts:TokenType` condition key in a policy to control which token types a principal can request.
+    - name: issue-workload-identity-context
+      description: Issues a workload identity context for a workload that an Amazon Web Services service runs for you.
+      documentation:
+        command: |-
+            Issues a workload identity context for a workload that an Amazon Web Services service runs for you. The service passes the context to [AssumeRole]() in `ProvidedContexts` to get temporary security credentials for the workload. The resulting role session has the workload identity. If the workload identity provider uses the SPIFFE naming scheme, your workload can then call [GetCertificate](), or [GetWebIdentityToken]() with a `TokenType` of `JWT_SVID`.
+
+            Amazon Web Services services that run workloads call this operation with their own service credentials. You don't call it yourself. The service describes the workload in an attestation document, and names a workload identity template in `WorkloadIdentityTemplateArn`. Amazon Web Services STS builds the identity of the workload from the template and the attested values.
+
+            The service must also name the account and the resource that it acts for, which Amazon Web Services STS makes available as the `aws:SourceAccount` and `aws:SourceArn` condition keys. For a template that an account owns, the source account must be that account. For one that an organization owns, the source account must be a member of that organization.
+
+            Amazon Web Services STS issues the context only if the template has an attestation policy, and that policy allows the calling service to issue it for the attested values. The attestation policy sees each attested value as a condition key whose name begins with `aws:WorkloadAttestation/aws/`. If the policy doesn't allow the request, or the template doesn't exist, the request fails with `AccessDenied`.
+
+            A context can be redeemed only by the service that requested it, with the same source account and source ARN, only for the role in `TargetRoleArn`, and only until `Expiration`. The role session that `AssumeRole` returns ends no later than `SessionExpiration`. The trust policy of the role must allow the `sts:AssumeRole` action for the calling service.
+
+            The `IssueWorkloadIdentityContext` API is not available on the STS global endpoint or in every partition. Send requests to an STS endpoint in an Amazon Web Services Region where the API is available.
+        flag:
+            attestation-document: |-
+                The facts that the calling service attests about the workload, as a JSON object. The keys and value types that the document can contain are set for each calling service. The document must be a single JSON object of up to 2,048 characters, with at least one key. Each value is a non-empty string of printable characters.
+
+                Amazon Web Services STS records the attestation document in the CloudTrail event for the request, so don't put secrets in it. If the document isn't valid, the request fails with `InvalidAttestationDocumentException`.
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            duration-seconds: The time, in seconds, during which the calling service can pass the context to `AssumeRole`. The value can range from 60 seconds (1 minute) to 300 seconds (5 minutes). If you don't specify a value, the value is 60 seconds.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            session-duration-seconds: |-
+                The longest time, in seconds, that a role session from this context can last, counted from when Amazon Web Services STS issues the context. The value can range from 900 seconds (15 minutes) to 43,200 seconds (12 hours). The role session that `AssumeRole` returns ends at the earlier of this time and the session duration that the `AssumeRole` request sets.
+
+                If you don't specify a value, the context doesn't limit the session duration.
+            target-role-arn: |-
+                The Amazon Resource Name (ARN) of the role that the calling service assumes with the context. The role must be in the account that owns the template. For a template that an organization owns, the role must be in the source account. If the role doesn't exist or is in another account, the request fails with `AccessDenied`.
+
+                If you don't specify a role, the response contains only the `Subject` and the `ProviderArn`, with no context assertion to pass to `AssumeRole`.
+            workload-identity-template-arn: |-
+                The Amazon Resource Name (ARN) of the workload identity template that Amazon Web Services STS uses to build the identity of the workload from the attested values. The ARN of a template that an organization owns contains the organization ID in place of the account ID.
+
+                If you don't specify a template, the request fails with a validation error.
 documentation:
     command: |-
         Security Token Service

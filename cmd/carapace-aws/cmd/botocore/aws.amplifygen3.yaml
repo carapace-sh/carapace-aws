@@ -1,0 +1,928 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+name: amplifygen3
+description: AWS Amplify Gen 3
+commands:
+    - name: accept-fork-pull-request-deployment
+      description: Accepts a deployment for a specific commit from a forked-repository pull request.
+      flags:
+        --app-name=!: The name of the app.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --commit-sha=!: The full commit SHA in the forked-repository pull request to accept.
+        --environment-name=!: The name of the environment.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --pull-request-number=: The number of the forked-repository pull request.
+    - name: cancel-gradual-rollout
+      description: Cancels an in-progress gradual rollout for an alias of an environment and returns traffic to the previous deployment.
+      flags:
+        --alias-name=!: The name of the alias.
+        --app-name=!: The name of the app.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --environment-name=!: The name of the environment.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+    - name: create-app
+      description: Creates a new Amplify Gen 3 app.
+      flags:
+        --app-name=!: The name of the app.
+        --backend=: The backend settings for the app.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --default-environments-configuration=!:
+            description: The settings for the Production and Preview environments that Amplify creates for the app.
+            nargs: -1
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --source-config=: The source repository configuration for the app.
+        --tags=: The tags to apply to the resource.
+        --web=: The web hosting settings for the app.
+    - name: create-deployment
+      description: Creates a deployment for an environment of a Gen 3 app.
+      flags:
+        --app-name=!: The name of the app.
+        --branch-arn=: The Amazon Resource Name (ARN) of the branch to deploy to.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --description=: The description of the deployment.
+        --environment-name=!: The name of the environment.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --publishable-key-action=: Specifies what the deployment does with the branch's publishable key, for an app with a backend.
+        --source-config=: The source to deploy.
+        --tags=: The tags to apply to the resource.
+      completion:
+        flag:
+            publishable-key-action:
+                - REUSE
+                - CREATE_NEW
+    - name: create-domain-association
+      description: Creates a domain association that connects a custom domain to a Gen 3 app.
+      flags:
+        --app-name=!: The name of the app.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --dns-management-type=!: How DNS records for the domain are managed.
+        --domain-name=!: The fully qualified domain name.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --routing=!: The routing configuration for the domain.
+        --tags=: The tags to apply to the resource.
+      completion:
+        flag:
+            dns-management-type:
+                - ROUTE_53
+                - MANUAL
+                - NS_DELEGATION
+    - name: create-environment
+      description: Creates an environment for a Gen 3 app.
+      flags:
+        --app-name=!: The name of the app.
+        --backend=: The backend settings for the environment.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --environment-name=!: The name of the environment.
+        --environment-role-arn=!: The Amazon Resource Name (ARN) of the IAM role for the environment.
+        --environment-role-permission-mode=: The permission mode for the environment's IAM role.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --gradual-rollout-config=: The gradual rollout settings for the environment.
+        --network-config=: The VPC network configuration for the environment.
+        --source-config=: The source configuration for the environment.
+        --tags=: The tags to apply to the resource.
+        --web=: The web hosting settings for the environment.
+      completion:
+        flag:
+            environment-role-permission-mode:
+                - SCOPED
+                - FULL
+    - name: create-integration-configuration
+      description: Creates an integration configuration that makes an external resource available to app environments.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --environment-variables=:
+            description: The environment variables.
+            nargs: -1
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --integration-name=!: The name of the integration.
+        --integration-type-id=!: The ID of the integration type.
+        --resource-configuration=: The resource configuration for the integration.
+        --tags=: The tags to apply to the resource.
+    - name: create-integration-connection
+      description: Creates a connection between an integration configuration and an environment.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --environment-arn=!: The Amazon Resource Name (ARN) of the environment to connect the integration to.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --integration-arn=!: The Amazon Resource Name (ARN) of the integration configuration to connect.
+    - name: create-network-connector
+      description: Creates a network connector that provides a Gen 3 app with access to a virtual private cloud (VPC).
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --network-connector-name=!: The name of the network connector.
+        --network-connector-role-arn=!: The Amazon Resource Name (ARN) of the IAM role for the network connector.
+        --security-group-ids=!:
+            description: The IDs of the security groups for the network connector.
+            nargs: -1
+        --subnet-ids=!:
+            description: The IDs of the subnets for the network connector.
+            nargs: -1
+        --tags=: The tags to apply to the resource.
+    - name: create-source-upload
+      description: Creates a source upload and returns a presigned URL for uploading application source artifacts from .zip files.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --zip-upload=!: The .zip file to upload as the source.
+    - name: delete-alias
+      description: Deletes an alias for an environment of a Gen 3 app.
+      flags:
+        --alias-name=!: The name of the alias.
+        --app-name=!: The name of the app.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --environment-name=!: The name of the environment.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+    - name: delete-app
+      description: Deletes a Gen 3 app.
+      flags:
+        --app-name=!: The name of the app.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+    - name: delete-backend-from-app
+      description: Removes the backend from an app.
+      flags:
+        --app-name=!: The name of the app.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+    - name: delete-branch
+      description: Deletes a branch of an environment and its data.
+      flags:
+        --app-name=!: The name of the app.
+        --branch-name=!: The name of the branch to delete.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --environment-name=!: The name of the environment.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+    - name: delete-deployment
+      description: Deletes a deployment for an environment of a Gen 3 app.
+      flags:
+        --app-name=!: The name of the app.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --deployment-id=!: The ID of the deployment.
+        --environment-name=!: The name of the environment.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+    - name: delete-domain-association
+      description: Deletes a domain association for a Gen 3 app.
+      flags:
+        --app-name=!: The name of the app.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --domain-name=!: The fully qualified domain name.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+    - name: delete-environment
+      description: Deletes an environment for a Gen 3 app.
+      flags:
+        --app-name=!: The name of the app.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --environment-name=!: The name of the environment.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+    - name: delete-environment-variables
+      description: Deletes environment variables for an environment of a Gen 3 app.
+      flags:
+        --app-name=!: The name of the app.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --environment-name=!: The name of the environment.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --keys=!:
+            description: The keys of the environment variables to delete.
+            nargs: -1
+    - name: delete-git-connection
+      description: Deletes a Git connection, so that the service can no longer access repositories through it.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --owner=!: The account that the Git connection is for.
+        --provider=!: The Git provider.
+      completion:
+        flag:
+            provider:
+                - GITHUB
+                - GITLAB
+    - name: delete-identity-provider-config
+      description: Deletes the identity provider configuration for a Gen 3 app.
+      flags:
+        --app-name=!: The name of the app.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+    - name: delete-integration-configuration
+      description: Deletes an integration configuration.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --integration-name=!: The name of the integration.
+    - name: delete-integration-connection
+      description: Deletes an integration connection.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --connection-id=!: The ID of the integration connection.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+    - name: delete-network-connector
+      description: Deletes a network connector.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --network-connector-name=!: The name of the network connector.
+    - name: delete-source-upload
+      description: Deletes a source upload.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --source-upload-id=!: The ID of the source upload.
+    - name: disable-access-control
+      description: Disables access control for an environment of a Gen 3 app.
+      flags:
+        --app-name=!: The name of the app.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --environment-name=!: The name of the environment.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+    - name: enable-access-control
+      description: Enables access control for an environment of a Gen 3 app so that only authorized users can access it.
+      flags:
+        --app-name=!: The name of the app.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+        --environment-name=!: The name of the environment.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --rule=: The rule that determines which users are granted access.
+        --scope=: The scope that the access control configuration applies to.
+      completion:
+        flag:
+            scope:
+                - ALL_DEPLOYMENTS
+                - NON_ACTIVE_DEPLOYMENTS
+    - name: get-access-control
+      description: Retrieves the access control configuration for an environment of a Gen 3 app.
+      flags:
+        --app-name=!: The name of the app.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --environment-name=!: The name of the environment.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+    - name: get-alias
+      description: Retrieves an alias for an environment of a Gen 3 app.
+      flags:
+        --alias-name=!: The name of the alias.
+        --app-name=!: The name of the app.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --environment-name=!: The name of the environment.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+    - name: get-api-key
+      description: Returns an API key for a branch, including the key value.
+      flags:
+        --api-key-id=!: The ID of the API key to return.
+        --branch-arn=!: The Amazon Resource Name (ARN) of the branch that the API key belongs to.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+    - name: get-app
+      description: Retrieves a Gen 3 app.
+      flags:
+        --app-name=!: The name of the app.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+    - name: get-branch
+      description: Returns information about a branch of an environment.
+      flags:
+        --app-name=!: The name of the app.
+        --branch-name=!: The name of the branch.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --environment-name=!: The name of the environment.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+    - name: get-deployment
+      description: Retrieves a deployment for an environment of a Gen 3 app.
+      flags:
+        --app-name=!: The name of the app.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --deployment-id=!: The ID of the deployment.
+        --environment-name=!: The name of the environment.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+    - name: get-domain-association
+      description: Retrieves a domain association for a Gen 3 app.
+      flags:
+        --app-name=!: The name of the app.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --domain-name=!: The fully qualified domain name.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+    - name: get-domain-connect-url
+      description: Retrieves a signed URL you can use to configure DNS for a custom domain through a supported registrar.
+      flags:
+        --app-name=!: The name of the app.
+        --callback-url=: The URL to return to after the registrar setup completes.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --domain-name=!: The domain name.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+    - name: get-environment
+      description: Retrieves an environment for a Gen 3 app.
+      flags:
+        --app-name=!: The name of the app.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --environment-name=!: The name of the environment.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+    - name: get-environments-for-network-connector
+      description: Returns a list of the environments that have a network connector.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of results to return in a single response.
+        --network-connector-name=!: The name of the network connector.
+        --next-token=: The pagination token returned in a previous response, used to retrieve the next page of results.
+        --page-size=: The size of each page to get in the AWS service call.
+        --starting-token=: A token to specify where to start paginating.
+    - name: get-file
+      description: Gets the contents of a file from a repository branch.
+      flags:
+        --branch=!: The name of the branch to read from.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --file-path=!: The path of the file, relative to the root of the repository, for example package.json.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --owner=!: The account that the Git connection is for.
+        --provider=!: The Git provider.
+        --repository-name=: The name of the repository, which is the last segment of RepositoryPath.
+        --repository-path=!: The full path of the repository in the Git provider, for example my-org/my-app.
+      completion:
+        flag:
+            provider:
+                - GITHUB
+                - GITLAB
+    - name: get-folder
+      description: Lists the files and subfolders directly inside a folder of a repository branch.
+      flags:
+        --branch=!: The name of the branch to read from.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --folder-path=!: The path of the folder, relative to the root of the repository, for example src/app.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --owner=!: The account that the Git connection is for.
+        --provider=!: The Git provider.
+        --repository-name=: The name of the repository, which is the last segment of RepositoryPath.
+        --repository-path=!: The full path of the repository in the Git provider, for example my-org/my-app.
+      completion:
+        flag:
+            provider:
+                - GITHUB
+                - GITLAB
+    - name: get-identity-provider-config
+      description: Retrieves the identity provider configuration for a Gen 3 app.
+      flags:
+        --app-name=!: The name of the app.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+    - name: get-integration-configuration
+      description: Retrieves an integration configuration.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --integration-name=!: The name of the integration.
+    - name: get-integration-connection
+      description: Retrieves an integration connection.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --connection-id=!: The ID of the integration connection.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+    - name: get-network-connector
+      description: Retrieves a network connector.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --network-connector-name=!: The name of the network connector.
+    - name: get-restore-window
+      description: Returns the point-in-time restore window for the production branch.
+      flags:
+        --branch-arn=!: The Amazon Resource Name (ARN) of the production branch of the Production environment.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+    - name: get-source-upload
+      description: Retrieves a source upload.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --source-upload-id=!: The ID of the source upload.
+    - name: list-access-controls
+      description: Returns a list of the access control configurations for a Gen 3 app.
+      flags:
+        --app-name=!: The name of the app.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of results to return in a single response.
+        --next-token=: The pagination token returned in a previous response, used to retrieve the next page of results.
+        --page-size=: The size of each page to get in the AWS service call.
+        --starting-token=: A token to specify where to start paginating.
+    - name: list-aliases
+      description: Returns a list of the aliases for an environment of a Gen 3 app.
+      flags:
+        --app-name=!: The name of the app.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --environment-name=!: The name of the environment.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of results to return in a single response.
+        --next-token=: The pagination token returned in a previous response, used to retrieve the next page of results.
+        --page-size=: The size of each page to get in the AWS service call.
+        --starting-token=: A token to specify where to start paginating.
+    - name: list-api-keys
+      description: Returns a list of the API keys for a branch.
+      flags:
+        --branch-arn=!: The Amazon Resource Name (ARN) of the branch to list the API keys for.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of results to return in a single response.
+        --next-token=: The pagination token returned in a previous response, used to retrieve the next page of results.
+        --page-size=: The size of each page to get in the AWS service call.
+        --starting-token=: A token to specify where to start paginating.
+        --status=: The status to filter by.
+      completion:
+        flag:
+            status:
+                - ACTIVE
+                - INACTIVE
+    - name: list-apps
+      description: Returns a list of the existing Gen 3 apps.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of results to return in a single response.
+        --next-token=: The pagination token returned in a previous response, used to retrieve the next page of results.
+        --page-size=: The size of each page to get in the AWS service call.
+        --starting-token=: A token to specify where to start paginating.
+    - name: list-branches
+      description: Returns a list of the branches for an environment.
+      flags:
+        --app-name=!: The name of the app.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --environment-name=!: The name of the environment.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of results to return in a single response.
+        --next-token=: The pagination token returned in a previous response, used to retrieve the next page of results.
+        --page-size=: The size of each page to get in the AWS service call.
+        --starting-token=: A token to specify where to start paginating.
+    - name: list-deployments-for-app
+      description: Returns a list of the deployments for a Gen 3 app.
+      flags:
+        --app-name=!: The name of the app.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of results to return in a single response.
+        --next-token=: The pagination token returned in a previous response, used to retrieve the next page of results.
+        --page-size=: The size of each page to get in the AWS service call.
+        --starting-token=: A token to specify where to start paginating.
+    - name: list-deployments-for-environment
+      description: Returns a list of the deployments for an environment of a Gen 3 app.
+      flags:
+        --app-name=!: The name of the app.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --environment-name=!: The name of the environment.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of results to return in a single response.
+        --next-token=: The pagination token returned in a previous response, used to retrieve the next page of results.
+        --page-size=: The size of each page to get in the AWS service call.
+        --starting-token=: A token to specify where to start paginating.
+    - name: list-domain-associations-for-account
+      description: Returns a list of the domain associations for all Gen 3 apps in the account.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of results to return in a single response.
+        --next-token=: The pagination token returned in a previous response, used to retrieve the next page of results.
+        --page-size=: The size of each page to get in the AWS service call.
+        --starting-token=: A token to specify where to start paginating.
+    - name: list-domain-associations-for-app
+      description: Returns a list of the domain associations for a Gen 3 app.
+      flags:
+        --app-name=!: The name of the app.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of results to return in a single response.
+        --next-token=: The pagination token returned in a previous response, used to retrieve the next page of results.
+        --page-size=: The size of each page to get in the AWS service call.
+        --starting-token=: A token to specify where to start paginating.
+    - name: list-environment-variables
+      description: Returns a list of the environment variables for an environment of a Gen 3 app.
+      flags:
+        --app-name=!: The name of the app.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --environment-name=!: The name of the environment.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of results to return in a single response.
+        --next-token=: The pagination token returned in a previous response, used to retrieve the next page of results.
+        --page-size=: The size of each page to get in the AWS service call.
+        --starting-token=: A token to specify where to start paginating.
+    - name: list-environments
+      description: Returns a list of the environments for a Gen 3 app.
+      flags:
+        --app-name=!: The name of the app.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of results to return in a single response.
+        --next-token=: The pagination token returned in a previous response, used to retrieve the next page of results.
+        --page-size=: The size of each page to get in the AWS service call.
+        --starting-token=: A token to specify where to start paginating.
+    - name: list-git-branches
+      description: Lists the branches of a repository.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of results to return in a single response.
+        --next-token=: The pagination token returned in a previous response, used to retrieve the next page of results.
+        --owner=!: The account that the Git connection is for.
+        --page-size=: The size of each page to get in the AWS service call.
+        --provider=!: The Git provider.
+        --repository-name=: The name of the repository, which is the last segment of RepositoryPath.
+        --repository-path=!: The full path of the repository in the Git provider, for example my-org/my-app.
+        --starting-token=: A token to specify where to start paginating.
+      completion:
+        flag:
+            provider:
+                - GITHUB
+                - GITLAB
+    - name: list-git-connections
+      description: Lists the GitHub and GitLab accounts that are connected to your AWS account in this Region.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of results to return in a single response.
+        --next-token=: The pagination token returned in a previous response, used to retrieve the next page of results.
+        --page-size=: The size of each page to get in the AWS service call.
+        --starting-token=: A token to specify where to start paginating.
+    - name: list-integration-configurations
+      description: Returns a list of the integration configurations in the account.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of results to return in a single response.
+        --next-token=: The pagination token returned in a previous response, used to retrieve the next page of results.
+        --page-size=: The size of each page to get in the AWS service call.
+        --starting-token=: A token to specify where to start paginating.
+    - name: list-integration-connections
+      description: Returns a list of the integration connections.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --environment-arn=: The Amazon Resource Name (ARN) of the environment.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --integration-arn=: The Amazon Resource Name (ARN) of the integration.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of results to return in a single response.
+        --next-token=: The pagination token returned in a previous response, used to retrieve the next page of results.
+        --page-size=: The size of each page to get in the AWS service call.
+        --starting-token=: A token to specify where to start paginating.
+    - name: list-integration-types
+      description: Returns a list of the available integrations.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of integration types to return in one page.
+        --next-token=: A pagination token returned from a previous request.
+        --page-size=: The size of each page to get in the AWS service call.
+        --starting-token=: A token to specify where to start paginating.
+    - name: list-network-connectors
+      description: Returns a list of the network connectors.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of results to return in a single response.
+        --next-token=: The pagination token returned in a previous response, used to retrieve the next page of results.
+        --page-size=: The size of each page to get in the AWS service call.
+        --starting-token=: A token to specify where to start paginating.
+        --status-filter=: Filters the results to network connectors with the specified status.
+      completion:
+        flag:
+            status-filter:
+                - CREATING
+                - ACTIVE
+                - CREATE_FAILED
+                - UPDATING
+                - UPDATE_FAILED
+                - DELETING
+                - DELETE_FAILED
+    - name: list-plan-violations
+      description: List the violations preventing an account to change flat rate plans.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of violations to return in one page.
+        --next-token=: A pagination token returned from a previous request.
+        --page-size=: The size of each page to get in the AWS service call.
+        --starting-token=: A token to specify where to start paginating.
+        --target-plan=!: The plan to check the account's resources against.
+      completion:
+        flag:
+            target-plan:
+                - BASIC
+                - PRO
+    - name: list-repositories
+      description: Lists the repositories that a Git connection can access.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of results to return in a single response.
+        --next-token=: The pagination token returned in a previous response, used to retrieve the next page of results.
+        --owner=!: The account that the Git connection is for.
+        --page-size=: The size of each page to get in the AWS service call.
+        --provider=!: The Git provider.
+        --starting-token=: A token to specify where to start paginating.
+      completion:
+        flag:
+            provider:
+                - GITHUB
+                - GITLAB
+    - name: list-source-uploads
+      description: Returns a list of the source uploads in the account.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of results to return in a single response.
+        --next-token=: The pagination token returned in a previous response, used to retrieve the next page of results.
+        --page-size=: The size of each page to get in the AWS service call.
+        --starting-token=: A token to specify where to start paginating.
+    - name: list-tags-for-resource
+      description: Returns the tags for an Amplify resource.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --resource-arn=!: The Amazon Resource Name (ARN) of the resource to list the tags for.
+    - name: put-environment-variables
+      description: Updates environment variables for an environment of a Gen 3 app.
+      flags:
+        --app-name=!: The name of the app.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --environment-name=!: The name of the environment.
+        --environment-variables=!:
+            description: The environment variables.
+            nargs: -1
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+    - name: put-identity-provider-config
+      description: Updates the identity provider configuration for a Gen 3 app.
+      flags:
+        --app-name=!: The name of the app.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --identity-provider-config=!: The identity provider configuration.
+        --identity-provider-name=!: The name of the identity provider.
+    - name: reset-cache
+      description: Removes cached content for a deployment of an environment by cache tag.
+      flags:
+        --app-name=!: The name of the app.
+        --cache-tags=!:
+            description: The cache tags that identify the content to remove.
+            nargs: -1
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --deployment-id=!: The ID of the deployment.
+        --environment-name=!: The name of the environment.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+    - name: restore-branch
+      description: Restores the data of the production branch to a point in time in a new branch of the Production environment.
+      flags:
+        --branch-arn=!: The Amazon Resource Name (ARN) of the production branch of the Production environment.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --restore-to-time=!: The point in time to restore the production branch to.
+    - name: resume-backend
+      description: Resumes the paused backend of an app by restoring its database from a snapshot.
+      flags:
+        --app-name=!: The name of the app.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+    - name: revoke-api-key
+      description: Revokes an API key for a branch.
+      flags:
+        --api-key-id=!: The ID of the API key to revoke.
+        --branch-arn=!: The Amazon Resource Name (ARN) of the branch that the API key belongs to.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+    - name: rotate-identity-provider-secret
+      description: Rotates the client secret for the identity provider configuration of a Gen 3 app.
+      flags:
+        --app-name=!: The name of the app.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-secret=!: The new client secret for the identity provider.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+    - name: start-authorization-flow
+      description: Starts connecting a GitHub or GitLab account to your AWS account.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --provider=!: The Git provider.
+        --redirect-url=!: The AWS Management Console page to return to after authorization completes.
+      completion:
+        flag:
+            provider:
+                - GITHUB
+                - GITLAB
+    - name: start-cache-revalidation
+      description: Revalidates cached content for a deployment of an environment by cache tag.
+      flags:
+        --app-name=!: The name of the app.
+        --cache-tags=!:
+            description: The cache tags that identify the content to revalidate.
+            nargs: -1
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --deployment-id=!: The ID of the deployment.
+        --environment-name=!: The name of the environment.
+        --expiration-period-seconds=: The period, in seconds, after which the revalidated content expires.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+    - name: tag-resource
+      description: Adds tags to an Amplify resource.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --resource-arn=!: The Amazon Resource Name (ARN) of the resource to tag.
+        --tags=!: The tags to add to the resource.
+    - name: untag-resource
+      description: Removes tags from an Amplify resource.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --resource-arn=!: The Amazon Resource Name (ARN) of the resource to remove tags from.
+        --tag-keys=!:
+            description: The keys of the tags to remove from the resource.
+            nargs: -1
+    - name: update-access-control
+      description: Updates the access control configuration for an environment of a Gen 3 app.
+      flags:
+        --app-name=!: The name of the app.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+        --environment-name=!: The name of the environment.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --rule=: The rule that determines which users are granted access.
+        --scope=: The scope that the access control configuration applies to.
+      completion:
+        flag:
+            scope:
+                - ALL_DEPLOYMENTS
+                - NON_ACTIVE_DEPLOYMENTS
+    - name: update-alias-routing
+      description: Updates the traffic routing for an alias of an environment.
+      flags:
+        --alias-name=!: The name of the alias.
+        --app-name=!: The name of the app.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --environment-name=!: The name of the environment.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --gradual-rollout-config=: The gradual rollout settings to apply to the alias.
+        --routing-config=!:
+            description: The traffic routing configuration to apply to the alias.
+            nargs: -1
+    - name: update-app
+      description: Updates a Gen 3 app.
+      flags:
+        --app-name=!: The name of the app.
+        --backend=: The backend settings for the app.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --source-config=: The source configuration for the app.
+        --web=: The web hosting settings for the app.
+    - name: update-domain-association
+      description: Updates a domain association for a Gen 3 app.
+      flags:
+        --app-name=!: The name of the app.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --domain-name=!: The fully qualified domain name.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --routing=: The routing configuration for the domain.
+    - name: update-environment
+      description: Updates an environment for a Gen 3 app.
+      flags:
+        --app-name=!: The name of the app.
+        --backend=: The backend settings for the environment.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --environment-name=!: The name of the environment.
+        --environment-role-arn=: The Amazon Resource Name (ARN) of the IAM role for the environment.
+        --environment-role-permission-mode=: The permission mode for the environment's IAM role.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --gradual-rollout-config=: The gradual rollout settings.
+        --network-config=: The VPC network configuration for the environment.
+        --source-config=: The source configuration for the environment.
+        --waf-log-configs=:
+            description: A list of the environment's AWS WAF log configurations.
+            nargs: -1
+        --web=: The web hosting settings for the environment.
+      completion:
+        flag:
+            environment-role-permission-mode:
+                - SCOPED
+                - FULL
+    - name: update-integration-configuration
+      description: Updates an integration configuration.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --environment-variables=:
+            description: The environment variables.
+            nargs: -1
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --integration-name=!: The name of the integration.
+        --integration-type-id=: The ID of the integration type.
+        --remove-environment-variable-keys=:
+            description: The keys of the environment variables to remove.
+            nargs: -1
+        --resource-configuration=: The resource configuration for the integration.
+    - name: update-network-connector
+      description: Updates a network connector.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --network-connector-name=!: The name of the network connector.
+        --network-connector-role-arn=: The Amazon Resource Name (ARN) of the IAM role for the network connector.
+        --security-group-ids=:
+            description: The IDs of the security groups.
+            nargs: -1
+        --subnet-ids=:
+            description: The IDs of the subnets.
+            nargs: -1
