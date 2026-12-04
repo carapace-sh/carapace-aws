@@ -28,10 +28,13 @@ commands:
             - Cross-account copy event policy
             - Default policy for EBS snapshots
             - Default policy for EBS-backed AMIs
+            - MultiAvailabilityZone policy for EBS snapshots
 
             For more information, see [Default policies vs custom policies](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/policy-differences.html).
 
             If you create a default policy, you can specify the request parameters either in the request body, or in the PolicyDetails request structure, but not both.
+
+            If you create a MultiAvailabilityZone policy, specify the request parameters in the request body. You can't use the PolicyDetails request structure.
         flag:
             cli-input-json: |-
                 Reads arguments from the JSON string provided.
@@ -46,21 +49,25 @@ commands:
                 It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
             copy-tags: |-
-                **\[Default policies only]** Indicates whether the policy should copy tags from the source resource to the snapshot or AMI. If you do not specify a value, the default is `false`.
+                **\[Default and MultiAvailabilityZone policies only]** Indicates whether the policy should copy tags from the source resource to the snapshot or AMI. If you do not specify a value, the default is `false`.
 
                 Default: false
             create-interval: |-
                 **\[Default policies only]** Specifies how often the policy should run and create snapshots or AMIs. The creation frequency can range from 1 to 7 days. If you do not specify a value, the default is 1.
 
                 Default: 1
-            cross-region-copy-targets: '**\[Default policies only]** Specifies destination Regions for snapshot or AMI copies. You can specify up to 3 destination Regions. If you do not want to create cross-Region copies, omit this parameter.'
+            cross-region-copy-configuration: '**\[MultiAvailabilityZone policies only]** Specifies cross-Region copy settings for the policy. You can copy each snapshot to up to 3 destination Regions, at a minimum copy interval of 1 hour. If you do not want to create cross-Region copies, omit this parameter.'
+            cross-region-copy-targets: |-
+                **\[Default policies only]** Specifies destination Regions for snapshot or AMI copies. You can specify up to 3 destination Regions. If you do not want to create cross-Region copies, omit this parameter.
+
+                **\[MultiAvailabilityZone policies only]** Use `CrossRegionCopyConfiguration` instead.
             default-policy: |-
                 **\[Default policies only]** Specify the type of default policy to create.
 
                 - To create a default policy for EBS snapshots, that creates snapshots of all volumes in the Region that do not have recent backups, specify `VOLUME`.
                 - To create a default policy for EBS-backed AMIs, that creates EBS-backed AMIs from all instances in the Region that do not have recent backups, specify `INSTANCE`.
             description: A description of the lifecycle policy. The characters ^\[0-9A-Za-z \_-]+$ are supported.
-            exclusions: '**\[Default policies only]** Specifies exclusion parameters for volumes or instances for which you do not want to create snapshots or AMIs. The policy will not create snapshots or AMIs for target resources that match any of the specified exclusion parameters.'
+            exclusions: '**\[Default and MultiAvailabilityZone policies only]** Specifies exclusion parameters for volumes or instances for which you do not want to create snapshots or AMIs. The policy will not create snapshots or AMIs for target resources that match any of the specified exclusion parameters.'
             execution-role-arn: The Amazon Resource Name (ARN) of the IAM role used to run the operations specified by the lifecycle policy.
             extend-deletion: |-
                 **\[Default policies only]** Defines the snapshot or AMI retention behavior for the policy if the source volume or instance is deleted, or if the policy enters the error, disabled, or deleted state.
@@ -78,10 +85,16 @@ commands:
             generate-cli-skeleton: |-
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
+            policy-class: |-
+                Specifies the class of the lifecycle policy. A policy's class defines its overall behavior, including target selection, cadence, and retention. Currently, the only supported class is:
+
+                - `MULTI_AVAILABILITY_ZONE_POLICY` - Creates a MultiAvailabilityZone policy that takes a snapshot of each Multi-AZ volume every 15 minutes and retains only the most recent completed snapshot. If a snapshot takes longer than 15 minutes, the policy creates the next snapshot as soon as the previous one completes. MultiAvailabilityZone policies create EBS snapshots only. They do not create EBS-backed AMIs. You can create one MultiAvailabilityZone policy per Region.
             policy-details: |-
                 The configuration details of the lifecycle policy.
 
                 If you create a default policy, you can specify the request parameters either in the request body, or in the PolicyDetails request structure, but not both.
+
+                If you create a MultiAvailabilityZone policy, specify the request parameters in the request body. You can't use the PolicyDetails request structure.
             retain-interval: |-
                 **\[Default policies only]** Specifies how long the policy should retain snapshots or AMIs before deleting them. The retention period can range from 2 to 14 days, but it must be greater than the creation frequency to ensure that the policy retains at least 1 snapshot or AMI at any given time. If you do not specify a value, the default is 7.
 
@@ -141,6 +154,10 @@ commands:
             generate-cli-skeleton: |-
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
+            policy-class: |-
+                Specifies the class of policies to get. A policy's class defines its overall behavior, including target selection, cadence, and retention. Currently, the only supported value is:
+
+                - `MULTI_AVAILABILITY_ZONE_POLICY` - To get only the MultiAvailabilityZone policy.
             policy-ids: The identifiers of the data lifecycle policies.
             resource-types: The resource type.
             state: The activation state.
@@ -260,11 +277,15 @@ commands:
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
                 It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
-            copy-tags: '**\[Default policies only]** Indicates whether the policy should copy tags from the source resource to the snapshot or AMI.'
+            copy-tags: '**\[Default and MultiAvailabilityZone policies only]** Indicates whether the policy should copy tags from the source resource to the snapshot or AMI.'
             create-interval: '**\[Default policies only]** Specifies how often the policy should run and create snapshots or AMIs. The creation frequency can range from 1 to 7 days.'
-            cross-region-copy-targets: '**\[Default policies only]** Specifies destination Regions for snapshot or AMI copies. You can specify up to 3 destination Regions. If you do not want to create cross-Region copies, omit this parameter.'
+            cross-region-copy-configuration: '**\[MultiAvailabilityZone policies only]** Specifies a new `CrossRegionCopyConfiguration` for the policy. The value you specify replaces the existing `CrossRegionCopyConfiguration` on the policy. To stop creating cross-Region copies, specify an empty configuration (`{}`). To leave the existing configuration unchanged, omit this parameter.'
+            cross-region-copy-targets: |-
+                **\[Default policies only]** Specifies destination Regions for snapshot or AMI copies. You can specify up to 3 destination Regions. If you do not want to create cross-Region copies, omit this parameter.
+
+                **\[MultiAvailabilityZone policies only]** Use `CrossRegionCopyConfiguration` instead.
             description: A description of the lifecycle policy.
-            exclusions: '**\[Default policies only]** Specifies exclusion parameters for volumes or instances for which you do not want to create snapshots or AMIs. The policy will not create snapshots or AMIs for target resources that match any of the specified exclusion parameters.'
+            exclusions: '**\[Default and MultiAvailabilityZone policies only]** Specifies exclusion parameters for volumes or instances for which you do not want to create snapshots or AMIs. The policy will not create snapshots or AMIs for target resources that match any of the specified exclusion parameters.'
             execution-role-arn: The Amazon Resource Name (ARN) of the IAM role used to run the operations specified by the lifecycle policy.
             extend-deletion: |-
                 **\[Default policies only]** Defines the snapshot or AMI retention behavior for the policy if the source volume or instance is deleted, or if the policy enters the error, disabled, or deleted state.

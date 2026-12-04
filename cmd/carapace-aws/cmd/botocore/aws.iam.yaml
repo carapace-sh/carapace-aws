@@ -136,7 +136,7 @@ commands:
         --cli-input-json=: Read arguments from the JSON string provided.
         --cli-input-yaml=: Read arguments from the YAML string provided.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
-        --max-signin-session-duration=: The maximum duration (in seconds) of an Amazon Web Services Sign-In session for this IAM user.
+        --max-signin-session-duration=: The maximum duration (in seconds) of an Amazon Web Services Sign-In session that uses this login profile, which is the IAM user's user name and password.
         --no-password-reset-required: Specifies whether the user is required to set a new password on next sign-in.
         --password-reset-required: Specifies whether the user is required to set a new password on next sign-in.
         --password=: The new password for the user.
@@ -191,7 +191,7 @@ commands:
         --description=: A description of the role.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
         --max-session-duration=: The maximum session duration (in seconds) that you want to set for the specified role.
-        --max-signin-session-duration=: The maximum duration (in seconds) of an Amazon Web Services Sign-In session for users who sign in with this role.
+        --max-signin-session-duration=: The maximum Amazon Web Services Sign-In duration (in seconds) for users who authenticate with the specified role through OAuth-based flows (`signin:CreateOAuth2Token`), such as the AWS CLI (`aws login`), Amazon Web Services SDKs, and MCP clients.
         --path=: The path to the role.
         --permissions-boundary=: The ARN of the managed policy that is used to set the permissions boundary for the role.
         --role-name=!: The name of the role to create.
@@ -264,6 +264,59 @@ commands:
                 - Base32StringSeed
         positional:
             - - $files
+    - name: create-workload-identity-provider
+      description: Creates a workload identity provider in your account or in your organization, according to `ResourceScope`.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --description=: A description of the provider.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --provider-name=!: The friendly name of the provider to create.
+        --resource-scope=: The scope the provider is created at, which is fixed at creation.
+        --scheme=!: The naming scheme of the identifiers minted under the provider.
+        --tags=:
+            description: A list of tags that you want to attach to the new provider.
+            nargs: -1
+        --workload-identity-domain=: The domain that roots the identifiers minted under the provider.
+      completion:
+        flag:
+            resource-scope:
+                - ACCOUNT
+                - ORGANIZATION
+            scheme:
+                - NONE
+                - SPIFFE
+    - name: create-workload-identity-provider-outbound-signer
+      description: Attaches an Amazon Web Services Private CA certificate authority to a workload identity provider as an X.509 outbound signer, in a slot that is empty.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --outbound-signer=!: The certificate authority to attach.
+        --signing-delay-in-hours=: The number of hours before the new signer starts signing.
+        --workload-identity-provider-arn=!: The Amazon Resource Name (ARN) of the workload identity provider.
+    - name: create-workload-identity-template
+      description: Creates a workload identity template under a workload identity provider.
+      flags:
+        --attestation-policy=: The attestation policy that decides which workloads can be attested through the template.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --description=: A description of the template.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --name=: The name of the template.
+        --path-pattern=: The pattern that workload identifiers are rendered from.
+        --path-prefix=: The namespace between the provider's naming root and the rendered pattern.
+        --resource-scope=: The scope the template is created at.
+        --tags=:
+            description: A list of tags that you want to attach to the new template.
+            nargs: -1
+        --template-definition=: The service-owned definition to render the template from, carrying only the values that definition leaves open.
+        --workload-identity-provider-arn=: The Amazon Resource Name (ARN) of the workload identity provider to create the template under.
+      completion:
+        flag:
+            resource-scope:
+                - ACCOUNT
+                - ORGANIZATION
     - name: deactivate-mfa-device
       description: Deactivates the specified MFA device and removes it from association with the user name for which it was originally enabled.
       flags:
@@ -440,6 +493,42 @@ commands:
         --cli-input-yaml=: Read arguments from the YAML string provided.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
         --serial-number=!: The serial number that uniquely identifies the MFA device.
+    - name: delete-workload-identity-provider
+      description: Deletes a workload identity provider.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --workload-identity-provider-arn=!: The Amazon Resource Name (ARN) of the provider to delete.
+    - name: delete-workload-identity-provider-outbound-signer
+      description: Permanently removes one X.509 outbound signer entry from a workload identity provider.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --outbound-signer=!: The certificate authority of the signer to delete.
+        --workload-identity-provider-arn=!: The Amazon Resource Name (ARN) of the workload identity provider.
+    - name: delete-workload-identity-provider-resource-policy
+      description: Removes the resource policy from a workload identity provider and leaves the provider in place.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --workload-identity-provider-arn=!: The Amazon Resource Name (ARN) of the provider whose resource policy you want to remove.
+    - name: delete-workload-identity-template
+      description: Deletes a workload identity template, addressed by its own ARN.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --workload-identity-template-arn=!: The Amazon Resource Name (ARN) of the template to delete.
+    - name: delete-workload-identity-template-attestation-policy
+      description: Removes a workload identity template's attestation policy and leaves the template itself in place.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --workload-identity-template-arn=!: The Amazon Resource Name (ARN) of the template whose policy is removed.
     - name: detach-group-policy
       description: Removes the specified managed policy from the specified IAM group.
       flags:
@@ -464,6 +553,12 @@ commands:
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
         --policy-arn=!: The Amazon Resource Name (ARN) of the IAM policy you want to detach.
         --user-name=!: The name (friendly name, not ARN) of the IAM user to detach the policy from.
+    - name: disable-organization-level-resources
+      description: Disables your organization's ability to create organization-level resources.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
     - name: disable-organizations-root-credentials-management
       description: Disables the management of privileged root user credentials across member accounts in your organization.
       flags:
@@ -482,6 +577,19 @@ commands:
         --cli-input-json=: Read arguments from the JSON string provided.
         --cli-input-yaml=: Read arguments from the YAML string provided.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+    - name: disable-workload-identity-provider-outbound-signer
+      description: Immediately stops a workload identity provider from issuing X.509 credentials.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --signer-type=!: The credential format to disable.
+        --workload-identity-provider-arn=!: The Amazon Resource Name (ARN) of the workload identity provider.
+      completion:
+        flag:
+            signer-type:
+                - X509
+                - JWT
     - name: enable-mfa-device
       description: Enables the specified MFA device and associates it with the specified IAM user.
       flags:
@@ -492,6 +600,12 @@ commands:
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
         --serial-number=!: The serial number that uniquely identifies the MFA device.
         --user-name=!: The name of the IAM user for whom you want to enable the MFA device.
+    - name: enable-organization-level-resources
+      description: Enables your organization to create organization-level resources.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
     - name: enable-organizations-root-credentials-management
       description: Enables the management of privileged root user credentials across member accounts in your organization.
       flags:
@@ -510,6 +624,20 @@ commands:
         --cli-input-json=: Read arguments from the JSON string provided.
         --cli-input-yaml=: Read arguments from the YAML string provided.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+    - name: enable-workload-identity-provider-outbound-signer
+      description: Resumes X.509 signing that was stopped with [DisableWorkloadIdentityProviderOutboundSigner](https://docs.aws.amazon.com/IAM/latest/APIReference/API_DisableWorkloadIdentityProviderOutboundSigner.html).
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --signer-type=!: The credential format to resume.
+        --signing-delay-in-hours=: The number of hours before each resumed signer starts signing.
+        --workload-identity-provider-arn=!: The Amazon Resource Name (ARN) of the workload identity provider.
+      completion:
+        flag:
+            signer-type:
+                - X509
+                - JWT
     - name: generate-credential-report
       description: Generates a credential report for the Amazon Web Services account.
       flags:
@@ -795,6 +923,41 @@ commands:
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
         --policy-name=!: The name of the policy document to get.
         --user-name=!: The name of the user who the policy is associated with.
+    - name: get-workload-identity-provider
+      description: Retrieves a workload identity provider by ARN, including its tags and its outbound signers.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --workload-identity-provider-arn=!: The Amazon Resource Name (ARN) of the provider to read.
+    - name: get-workload-identity-provider-deletion-status
+      description: Reads the status of the deletion whose identifier [DeleteWorkloadIdentityProvider](https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteWorkloadIdentityProvider.html) returned.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --deletion-task-id=!: The identifier of the deletion to read, which is the value returned by [DeleteWorkloadIdentityProvider](https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteWorkloadIdentityProvider.html).
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+    - name: get-workload-identity-provider-resource-policy
+      description: Reads the resource policy on a workload identity provider.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --workload-identity-provider-arn=!: The Amazon Resource Name (ARN) of the provider whose resource policy you want to read.
+    - name: get-workload-identity-template
+      description: Retrieves a workload identity template, including its tags, addressed by its own ARN rather than by any name.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --workload-identity-template-arn=!: The Amazon Resource Name (ARN) of the template to retrieve.
+    - name: get-workload-identity-template-attestation-policy
+      description: Retrieves a workload identity template's attestation policy.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --workload-identity-template-arn=!: The Amazon Resource Name (ARN) of the template whose policy is retrieved.
     - name: list-access-keys
       description: Returns information about the access key IDs associated with the specified IAM user.
       flags:
@@ -1210,6 +1373,73 @@ commands:
                 - Assigned
                 - Unassigned
                 - Any
+    - name: list-workload-identity-provider-outbound-signers
+      description: 'Lists every outbound signer of a workload identity provider: X.509 and JWT, in every status, including retired (`INACTIVE`) entries.'
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --marker=: Use this parameter only when paginating results and only after you receive a response indicating that the results are truncated.
+        --max-items=: Use this only when paginating results to indicate the maximum number of items you want in the response.
+        --page-size=: The size of each page to get in the AWS service call.
+        --starting-token=: A token to specify where to start paginating.
+        --workload-identity-provider-arn=!: The Amazon Resource Name (ARN) of the workload identity provider.
+    - name: list-workload-identity-provider-tags
+      description: Lists the tags that are attached to the specified workload identity provider.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --marker=: Use this parameter only when paginating results and only after you receive a response indicating that the results are truncated.
+        --max-items=: Use this only when paginating results to indicate the maximum number of tags you want in the response.
+        --page-size=: The size of each page to get in the AWS service call.
+        --starting-token=: A token to specify where to start paginating.
+        --workload-identity-provider-arn=!: The Amazon Resource Name (ARN) of the workload identity provider for which you want to see the list of tags.
+    - name: list-workload-identity-providers
+      description: Lists the workload identity providers in one collection.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --marker=: Use this parameter only when paginating results and only after you receive a response indicating that the results are truncated.
+        --max-items=: Use this only when paginating results to indicate the maximum number of items you want in the response.
+        --page-size=: The size of each page to get in the AWS service call.
+        --resource-scope=: The collection to list.
+        --starting-token=: A token to specify where to start paginating.
+      completion:
+        flag:
+            resource-scope:
+                - ACCOUNT
+                - ORGANIZATION
+    - name: list-workload-identity-template-tags
+      description: Lists the tags that are attached to the specified workload identity template.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --marker=: Use this parameter only when paginating results and only after you receive a response indicating that the results are truncated.
+        --max-items=: Use this only when paginating results to indicate the maximum number of tags you want in the response.
+        --page-size=: The size of each page to get in the AWS service call.
+        --starting-token=: A token to specify where to start paginating.
+        --workload-identity-template-arn=!: The Amazon Resource Name (ARN) of the workload identity template for which you want to see the list of tags.
+    - name: list-workload-identity-templates
+      description: Lists the workload identity templates under a workload identity provider.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --filter=: A filter expression that narrows the page to templates whose attestation policy admits a given service principal.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --marker=: Use this parameter only when paginating results and only after you receive a response indicating that the results are truncated.
+        --max-items=: Use this only when paginating results to indicate the maximum number of items you want in the response.
+        --page-size=: The size of each page to get in the AWS service call.
+        --resource-scope=: The scope to list templates at.
+        --starting-token=: A token to specify where to start paginating.
+        --workload-identity-provider-arn=!: The Amazon Resource Name (ARN) of the workload identity provider whose templates are listed.
+      completion:
+        flag:
+            resource-scope:
+                - ACCOUNT
+                - ORGANIZATION
     - name: put-account-properties
       description: Sets account-level properties for the caller's Amazon Web Services account.
       flags:
@@ -1260,6 +1490,22 @@ commands:
         --policy-document=!: The policy document.
         --policy-name=!: The name of the policy document.
         --user-name=!: The name of the user to associate the policy with.
+    - name: put-workload-identity-provider-resource-policy
+      description: Attaches a resource policy to a workload identity provider, or replaces the one attached.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --policy-document=!: The resource policy to attach, written whole.
+        --workload-identity-provider-arn=!: The Amazon Resource Name (ARN) of the provider to attach the policy to.
+    - name: put-workload-identity-template-attestation-policy
+      description: Sets a workload identity template's attestation policy.
+      flags:
+        --attestation-policy=!: The attestation policy to set on the template.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --workload-identity-template-arn=!: The Amazon Resource Name (ARN) of the template whose policy is set.
     - name: reject-delegation-request
       description: Rejects a delegation request, denying the requested temporary access.
       flags:
@@ -1482,6 +1728,26 @@ commands:
             description: The list of tags that you want to attach to the IAM user.
             nargs: -1
         --user-name=!: The name of the IAM user to which you want to add tags.
+    - name: tag-workload-identity-provider
+      description: Adds tags to the specified workload identity provider.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --tags=!:
+            description: The tags to add to the workload identity provider.
+            nargs: -1
+        --workload-identity-provider-arn=!: The Amazon Resource Name (ARN) of the workload identity provider to which you want to add tags.
+    - name: tag-workload-identity-template
+      description: Adds tags to the specified workload identity template.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --tags=!:
+            description: The tags to add to the workload identity template.
+            nargs: -1
+        --workload-identity-template-arn=!: The Amazon Resource Name (ARN) of the workload identity template to which you want to add tags.
     - name: untag-instance-profile
       description: Removes the specified tags from the IAM instance profile.
       flags:
@@ -1562,6 +1828,26 @@ commands:
             description: A list of key names as a simple array of strings.
             nargs: -1
         --user-name=!: The name of the IAM user from which you want to remove tags.
+    - name: untag-workload-identity-provider
+      description: Removes the specified tag keys from the workload identity provider.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --tag-keys=!:
+            description: A list of key names as a simple array of strings.
+            nargs: -1
+        --workload-identity-provider-arn=!: The Amazon Resource Name (ARN) of the workload identity provider from which you want to remove tags.
+    - name: untag-workload-identity-template
+      description: Removes the specified tag keys from the workload identity template.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --tag-keys=!:
+            description: A list of key names as a simple array of strings.
+            nargs: -1
+        --workload-identity-template-arn=!: The Amazon Resource Name (ARN) of the workload identity template from which you want to remove tags.
     - name: update-access-key
       description: Changes the status of the specified access key from Active to Inactive, or vice versa.
       flags:
@@ -1629,12 +1915,12 @@ commands:
         --cli-input-json=: Read arguments from the JSON string provided.
         --cli-input-yaml=: Read arguments from the YAML string provided.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
-        --max-signin-session-duration=: The maximum duration (in seconds) of an Amazon Web Services Sign-In session for the specified IAM user.
+        --max-signin-session-duration=: The maximum duration (in seconds) of an Amazon Web Services Sign-In session that uses the specified IAM user's login profile (user name and password).
         --no-password-reset-required: Allows this new password to be used only once by requiring the specified IAM user to set a new password on next sign-in.
-        --no-reset-max-signin-session-duration: Specifies whether to clear the maximum sign-in session duration for the specified IAM user.
+        --no-reset-max-signin-session-duration: Specifies whether to clear the maximum sign-in session duration on the specified IAM user's login profile.
         --password-reset-required: Allows this new password to be used only once by requiring the specified IAM user to set a new password on next sign-in.
         --password=: The new password for the specified IAM user.
-        --reset-max-signin-session-duration: Specifies whether to clear the maximum sign-in session duration for the specified IAM user.
+        --reset-max-signin-session-duration: Specifies whether to clear the maximum sign-in session duration on the specified IAM user's login profile.
         --user-name=!: The name of the user whose password you want to update.
     - name: update-open-id-connect-provider
       description: Updates the configuration of an existing IAM OpenID Connect (OIDC) identity provider resource object.
@@ -1667,7 +1953,7 @@ commands:
         --description=: The new description that you want to apply to the specified role.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
         --max-session-duration=: The maximum session duration (in seconds) that you want to set for the specified role.
-        --max-signin-session-duration=: The maximum duration (in seconds) of an Amazon Web Services Sign-In session for users who sign in with the specified role.
+        --max-signin-session-duration=: The maximum Amazon Web Services Sign-In duration (in seconds) for users who authenticate with the specified role through OAuth-based flows (`signin:CreateOAuth2Token`), such as the AWS CLI (`aws login`), Amazon Web Services SDKs, and MCP clients.
         --no-reset-max-signin-session-duration: Specifies whether to clear the role's maximum sign-in session duration.
         --reset-max-signin-session-duration: Specifies whether to clear the role's maximum sign-in session duration.
         --role-name=!: The name of the role that you want to modify.
@@ -1764,6 +2050,15 @@ commands:
         --new-path=: New path for the IAM user.
         --new-user-name=: New name for the user.
         --user-name=!: Name of the user to update.
+    - name: update-workload-identity-provider-outbound-signer
+      description: Rotates the X.509 outbound signer in a slot to a different Amazon Web Services Private CA certificate authority with the same key algorithm.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --outbound-signer=!: The certificate authority to rotate to.
+        --signing-delay-in-hours=: The number of hours before the incoming authority starts signing.
+        --workload-identity-provider-arn=!: The Amazon Resource Name (ARN) of the workload identity provider.
     - name: upload-server-certificate
       description: Uploads a server certificate entity for the Amazon Web Services account.
       flags:

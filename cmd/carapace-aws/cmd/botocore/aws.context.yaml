@@ -1,0 +1,650 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+name: context
+description: AWS Context
+commands:
+    - name: accept-curation-proposal
+      description: Accepts a curation proposal and applies its change to the agent context.
+      flags:
+        --agent-context-id=!: The agent context that the proposal belongs to, by its ID or ARN.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: A unique, case-sensitive identifier that you provide to make the request idempotent.
+        --curation-proposal-id=!: The ID of the proposal to accept.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --revision-id=!: The revisionId the curator observed.
+    - name: agentic-retrieve
+      description: Retrieves ranked context from an agent context for a natural-language question, in a single response.
+      flags:
+        --agent-context-id=!: The agent context to retrieve from, by its ID or ARN.
+        --analysis-configuration=: 'Optional controls for post-call analysis of the retrieval: whether its trace is stored for analysis.'
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --messages=!:
+            description: The conversation, as an ordered list of turns.
+            nargs: -1
+        --retrieval-configuration=: Optional bounds and configuration for the agent loop.
+        --session-id=: Optional.
+    - name: agentic-retrieve-stream
+      description: Answers a natural-language question against an agent context and streams the work as it happens.
+      flags:
+        --agent-context-id=!: The agent context to retrieve from, by its ID or ARN.
+        --analysis-configuration=: 'Optional controls for post-call analysis of the retrieval: whether its trace is stored for analysis.'
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --messages=!:
+            description: The conversation, as an ordered list of turns.
+            nargs: -1
+        --retrieval-configuration=: Optional bounds and configuration for the agent loop.
+        --session-id=: Optional.
+    - name: associate-curation-policy
+      description: Associates a curation policy with an agent context.
+      flags:
+        --agent-context-id=!: The agent context, by its ID or ARN.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --curation-policy-id=!: The ID of the curation policy to associate with the agent context.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+    - name: cancel-ontology-induction
+      description: Cancels an ontology induction that is still `INDUCING`.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --ontology-induction-id=!: The ID or Amazon Resource Name (ARN) of the ontology induction to cancel.
+    - name: cancel-task
+      description: Cancels a task that is `PENDING` or `IN_PROGRESS`.
+      flags:
+        --agent-context-id=!: The agent context, as an ID or ARN.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --task-id=!: The ID of the task to cancel.
+    - name: create-agent-context
+      description: Creates an agent context over one or more connections.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: Client idempotency token.
+        --connection-mappings=!:
+            description: 'The connection mappings for this agent context, up to 20. CreateAgentContext requires at least one: an empty list returns `ValidationException`.'
+            nargs: -1
+        --curation-policy-ids=:
+            description: Curation policies to associate with the new agent context, as IDs or ARNs, instead of the default curation policies.
+            nargs: -1
+        --description=: Optional human-readable description of the agent context.
+        --entity-resolution-config=: Optional entity resolution settings.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --name=: Optional.
+        --tags=: 'Tags to add to the agent context when you create it: up to 200 in the request, of which at most 50 can be user tags.'
+        --trace-analysis-config=: The agent context's trace analysis settings.
+        --trusted-identity-sources=:
+            description: Optional identity sources to trust in addition to your account.
+            nargs: -1
+        --workforce-sign-in-config=: Optional workforce sign-in settings.
+    - name: create-change-set
+      description: Proposes a change to an agent context, as ChangeSetOperation items (the same items that ListChangeSetOperations returns), each setting one of `put`, `update`, or `delete`.
+      flags:
+        --access-control-config=: Who can read the nodes that this change set writes.
+        --agent-context-id=!: The agent context to change, by its ID or ARN.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: A unique, case-sensitive identifier that you provide to make the request idempotent.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --operations=!:
+            description: The operations to write, each a `ChangeSetOperation`, from 1 to 1,000.
+            nargs: -1
+    - name: create-connection
+      description: Creates a connection to a data source, such as an AWS Glue Data Catalog, an Amazon Bedrock knowledge base, or a third-party data catalog through an AWS Glue connection.
+      flags:
+        --access-config=: The access configuration for the data source, which names the AWS Identity and Access Management (IAM) role for data access.
+        --acknowledgements=:
+            description: The conditions that you acknowledge AWS Context can't honor.
+            nargs: -1
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: A client idempotency token.
+        --data-source=!: 'The external data source that this connection binds to: its `type` and `location.arn`.'
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --glue-connection-mappings=:
+            description: The AWS Glue connection to use for each `redshiftNamespace`, each `rdsInstance` and `rdsDatabase` pair, or each `snowflakeDatabase` in `scope`, keyed by `path`.
+            nargs: -1
+        --ingestion-config=!: 'The ingestion configuration: the IAM role that a data producer (AWS Glue Data Catalog or Amazon Bedrock knowledge base) assumes to push data into this connection''s agent contexts.'
+        --name=!: The name of the connection.
+        --no-publish: Specifies whether to configure catalog synchronization and wait for it to be provisioned during this call.
+        --publish: Specifies whether to configure catalog synchronization and wait for it to be provisioned during this call.
+        --scope=: Optional hierarchical subset of the data source to ingest.
+        --sync-schedule=: How often AWS Context re-syncs a `DATABRICKS` or `SNOWFLAKE` source.
+        --tags=: 'Tags to add to the connection when you create it: up to 200 in the request, of which at most 50 can be user tags.'
+    - name: create-curation-policy
+      description: Creates a curation policy, which decides which changes to an agent context are held for review as curation proposals instead of applied automatically.
+      flags:
+        --auto-reject-after-seconds=: The number of seconds that a curation proposal held for review under this policy can wait for a decision before it is rejected automatically.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: A unique, case-sensitive identifier that you provide to make the request idempotent.
+        --description=: A description of the curation policy.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --name=!: The name of the curation policy.
+        --policy-document=!: The policy's rules, as a Cedar policy document.
+        --tags=: 'Tags to add to the curation policy when you create it: up to 200 in the request, of which at most 50 can be user tags.'
+    - name: create-curation-policy-version
+      description: Publishes a curation policy's working copy as a new, immutable version.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: A token that makes a retry safe.
+        --curation-policy-id=!: The ID of the curation policy to publish a new version of.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --revision-id=!: The `revisionId` of the working copy to publish, as last read.
+    - name: create-ontology
+      description: Creates an ontology from an OWL ontology document.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: Client idempotency token.
+        --description=: Optional description of the ontology.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --name=!: Friendly display name for the ontology (for example, "Sales Org").
+        --source-format=!: The format of `source`.
+        --source=!: An OWL ontology to derive the template from, in `sourceFormat`.
+        --tags=: 'Tags to add to the ontology when you create it: up to 200 in the request, of which at most 50 can be user tags.'
+      completion:
+        flag:
+            source-format:
+                - TURTLE
+    - name: delete-agent-context
+      description: Deletes an agent context.
+      flags:
+        --agent-context-id=!: The agent context to delete, by its ID or ARN.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+    - name: delete-connection
+      description: Deletes a connection.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --connection-id=!: The connection to delete, by its ID (which starts with `conn-`) or its ARN.
+        --deletion-mode=: 'Specifies what happens to the connectivity resources behind the connection: the AWS Glue connection, whether AWS Context created it or you specified an existing one.'
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+      completion:
+        flag:
+            deletion-mode:
+                - RETAIN
+                - DELETE
+    - name: delete-curation-policy
+      description: Deletes a curation policy.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --curation-policy-id=!: The ID of the curation policy to delete.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+    - name: delete-ontology
+      description: Deletes an ontology that you own and all of its versions.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --ontology-id=!: The ontology to delete, by its ID or ARN.
+    - name: delete-ontology-induction
+      description: Deletes an ontology induction.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --ontology-induction-id=!: The ID or Amazon Resource Name (ARN) of the ontology induction to delete.
+    - name: delete-resource-policy
+      description: Removes the resource-based policy from an agent context.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --expected-revision-id=: The revision that you last read.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --resource-arn=!: ARN of the agent context.
+    - name: disassociate-curation-policy
+      description: Disassociates a curation policy from an agent context, so the agent context stops enforcing it.
+      flags:
+        --agent-context-id=!: The agent context to unlink the policy from, by its ID or ARN.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --curation-policy-id=!: The ID of the curation policy to disassociate from the agent context.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+    - name: execute-sql
+      description: Runs one read-only SQL query over the tables of a connection in an agent context, and returns the result as typed columns and rows.
+      flags:
+        --agent-context-id=!: The agent context that owns the connection, by ID or full ARN.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --connection-id=!: The connection to run against.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --query=!: 'The query to run: a SQL statement and the AWS Glue tables that it reads.'
+    - name: get-agent-context
+      description: Returns an agent context's configuration and status.
+      flags:
+        --agent-context-id=!: The agent context to return, by its ID or ARN.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+    - name: get-change-set
+      description: 'Returns one change set''s metadata: its `status` and the other fields of the change set, without its operations.'
+      flags:
+        --agent-context-id=!: The agent context that owns the change set, by its ID or ARN.
+        --change-set-id=!: The change set to fetch, by its opaque instance ID.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+    - name: get-connection
+      description: Returns a connection's configuration and status.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --connection-id=!: The connection to return, by its ID (which starts with `conn-`) or its ARN.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+    - name: get-curation-policy
+      description: Returns a curation policy's configuration, status, and policy document.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --curation-policy-id=!: The ID of the curation policy to return.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --version=: 'The version to return: `DRAFT` for the working copy, or a published version number.'
+    - name: get-curation-proposal
+      description: Returns a curation proposal and a summary of the change that it holds for review.
+      flags:
+        --agent-context-id=!: The agent context that the proposal belongs to, by its ID or ARN.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --curation-proposal-id=!: The proposal to fetch, by its opaque instance ID.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+    - name: get-ontology
+      description: Returns an ontology's status and one of its versions.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --ontology-id=!: The ontology to return, by its ID or ARN (see `OntologyIdentifier`).
+        --source-format=: Return the version's source document in `source`, in this format, in place of the template.
+        --version=: The version to return, in MAJOR.MINOR.PATCH form, for example `1.0.0`.
+      completion:
+        flag:
+            source-format:
+                - TURTLE
+    - name: get-ontology-induction
+      description: Returns an ontology induction's status, and, once it is a draft, the ontology it created.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --ontology-induction-id=!: The ID or Amazon Resource Name (ARN) of the ontology induction to return.
+    - name: get-resource-policy
+      description: Returns the resource-based policy attached to an agent context, with its revision ID.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --resource-arn=!: ARN of the agent context.
+    - name: get-task
+      description: Returns a task's configuration, status, and results.
+      flags:
+        --agent-context-id=!: The agent context, as an ID or ARN.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --task-id=!: The ID of the task to return.
+    - name: list-agent-contexts
+      description: Lists the agent contexts in your account.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: Maximum number of results per page (upper bound, not a target).
+        --next-token=: Opaque pagination cursor from a prior response.
+        --page-size=: The size of each page to get in the AWS service call.
+        --starting-token=: A token to specify where to start paginating.
+    - name: list-change-set-operations
+      description: 'Returns what one change set wrote: every operation it holds (the nodes and relationships it adds, updates, or deletes), one page at a time, in order.'
+      flags:
+        --agent-context-id=!: The agent context that owns the change set, as an ID or ARN.
+        --change-set-id=!: The change set whose operations to page through, by its opaque instance ID.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: Maximum number of operations per page (upper bound, not a target).
+        --next-token=: The pagination token from a previous response.
+        --page-size=: The size of each page to get in the AWS service call.
+        --starting-token=: A token to specify where to start paginating.
+    - name: list-change-sets
+      description: Lists an agent context's change sets that have the specified `status`, newest first.
+      flags:
+        --access-control=: The `accessControl` value to list change sets for.
+        --agent-context-id=!: The agent context whose change sets you want to list, by its ID or ARN.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --generated-by=: The activity that generated the change sets to list, for example `ENTITY_RESOLUTION`.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: Maximum number of results per page (upper bound, not a target).
+        --next-token=: Opaque pagination cursor from a prior response.
+        --page-size=: The size of each page to get in the AWS service call.
+        --starting-token=: A token to specify where to start paginating.
+        --status=!: The status of the change sets to list, for example `PUBLISHED`.
+      completion:
+        flag:
+            access-control:
+                - ACL_RESTRICTED
+                - NO_ACL
+            generated-by:
+                - DATA_SOURCE_EXTRACTION
+                - DATA_SOURCE_INGESTION
+                - ENTITY_RESOLUTION
+                - ONTOLOGY_GROUNDING
+                - TRACE_ANALYSIS
+                - IMPORT_DATA_DICTIONARY_TASK
+                - IMPORT_VERIFIED_QUERIES_TASK
+                - IMPORT_ONTOLOGY_TASK
+                - DIRECT_MODIFICATION
+            status:
+                - DRAFT
+                - PENDING
+                - AUTHORIZED
+                - SUPPRESSED
+                - PUBLISHED
+                - FAILED
+    - name: list-connections
+      description: Lists the connections in your account, most recently updated first.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: Maximum number of results per page (upper bound, not a target).
+        --next-token=: Opaque pagination cursor from a prior response.
+        --page-size=: The size of each page to get in the AWS service call.
+        --starting-token=: A token to specify where to start paginating.
+    - name: list-curation-policies
+      description: Lists the curation policies in your account, or the ones associated with an agent context.
+      flags:
+        --agent-context-id=: The agent context whose associated policies you want to list, by its ID or ARN.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: Maximum number of results per page (upper bound, not a target).
+        --next-token=: Opaque pagination cursor from a prior response.
+        --page-size=: The size of each page to get in the AWS service call.
+        --starting-token=: A token to specify where to start paginating.
+        --status=: Return only policies with this status.
+      completion:
+        flag:
+            status:
+                - DRAFT
+                - ACTIVE
+    - name: list-curation-proposals
+      description: Lists an agent context's curation proposals, newest first.
+      flags:
+        --access-control=: The `accessControl` value to list proposals for.
+        --agent-context-id=!: The agent context whose proposals you want to list, by its ID or ARN.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: Maximum number of results per page (upper bound, not a target).
+        --next-token=: Opaque pagination cursor from a prior response.
+        --page-size=: The size of each page to get in the AWS service call.
+        --starting-token=: A token to specify where to start paginating.
+        --status=!: The status to scope the queue to, for example, PENDING\_REVIEW for the review queue.
+      completion:
+        flag:
+            access-control:
+                - ACL_RESTRICTED
+                - NO_ACL
+            status:
+                - PENDING_REVIEW
+                - APPROVED
+                - REJECTED
+                - SUPERSEDED
+                - FAILED
+                - PUBLISHING
+                - ARCHIVED
+    - name: list-ontologies
+      description: Lists the ontologies in your account, with the status of each.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of ontology summaries to return in one page, 1–100.
+        --next-token=: Opaque continuation token from a prior response's nextToken.
+        --page-size=: The size of each page to get in the AWS service call.
+        --starting-token=: A token to specify where to start paginating.
+    - name: list-ontology-inductions
+      description: Lists the ontology inductions in your account.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of inductions to return in one page, from 1 to 100. Defaults to 50.
+        --next-token=: Opaque continuation token from a prior response's nextToken.
+        --page-size=: The size of each page to get in the AWS service call.
+        --starting-token=: A token to specify where to start paginating.
+    - name: list-tags-for-resource
+      description: Returns the tags on an agent context, connection, curation policy, customer-owned ontology, or ontology induction.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --resource-arn=!: The ARN of the resource whose tags you want to list.
+    - name: list-tasks
+      description: Lists an agent context's tasks, newest first.
+      flags:
+        --agent-context-id=!: The agent context, as an ID or ARN.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of tasks to return in one page, from 1–100.
+        --next-token=: The pagination token from a previous ListTasks response.
+        --page-size=: The size of each page to get in the AWS service call.
+        --starting-token=: A token to specify where to start paginating.
+        --status=: Specify a status to list only the tasks with that status.
+        --type=: Specify a type to list only the tasks of that type.
+      completion:
+        flag:
+            status:
+                - PENDING
+                - IN_PROGRESS
+                - COMPLETED
+                - FAILED
+                - CANCELLING
+                - CANCELLED
+            type:
+                - IMPORT_DATA_DICTIONARY
+                - IMPORT_VERIFIED_QUERIES
+                - IMPORT_ONTOLOGY
+    - name: put-resource-policy
+      description: Attaches a resource-based policy to an agent context, or replaces the one it has.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --expected-revision-id=: The revision that you last read.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --policy=!: The resource-based policy document.
+        --resource-arn=!: ARN of the agent context to attach the policy to.
+    - name: put-trace
+      description: Submits an agent's execution traces so that AWS Context can extract reusable knowledge and skills from them.
+      flags:
+        --access-control-config=: The principals who can see the insights that AWS Context generates from the traces.
+        --agent-context-arns=!:
+            description: 'The ARNs of the agent contexts that the traces are about: 1–10 `agent-context/` ARNs that name at most 5 distinct agent contexts, in this Region and partition, all in your account.'
+            nargs: -1
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: Makes the call idempotent.
+        --format=!: The format of the documents in `traceDocuments`.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --session-id=: 'The agent session this trace belongs to and the grouping key: multiple PutTrace calls with the same `sessionId` are one session.'
+        --trace-documents=!:
+            description: The raw trace documents, in the trace schema that `format` selects.
+            nargs: -1
+        --trace-metadata=: Client-supplied key-value pairs, stored with the traces as-is.
+      completion:
+        flag:
+            format:
+                - OTEL
+                - ANTHROPIC
+                - BEDROCK_CONVERSE
+                - KIRO
+    - name: reject-curation-proposal
+      description: Rejects a curation proposal.
+      flags:
+        --agent-context-id=!: The agent context that the proposal belongs to, by its ID or ARN.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: A unique, case-sensitive identifier that you provide to make the request idempotent.
+        --curation-proposal-id=!: The ID of the proposal to reject.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --revision-id=!: The revisionId the curator observed.
+    - name: search-agent-context
+      description: Searches an agent context for entities matching a query.
+      flags:
+        --agent-context-id=!: The agent context to search, by ID or full Amazon Resource Name (ARN).
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --filter=: 'Optional filter on node attributes: a single comparison, or `andAll` of comparisons that must all match.'
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: Maximum number of results to return per page.
+        --next-token=: Opaque continuation token from a prior response.
+        --page-size=: The size of each page to get in the AWS service call.
+        --query=!: The natural-language query or keywords to search for in the agent context.
+        --search-type=!: The search strategy to use.
+        --starting-token=: A token to specify where to start paginating.
+      completion:
+        flag:
+            search-type:
+                - KEYWORD
+                - SEMANTIC
+                - AUTO
+    - name: start-ontology-induction
+      description: Starts an ontology induction, which induces a draft ontology from the documents that you provide.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: A unique, case-sensitive identifier that you provide to make the request idempotent.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --input-config=!: The input to induce the ontology from.
+        --ontology-description=: Optional.
+        --ontology-name=!: The new ontology's display name.
+        --ontology-tags=: Tags to add to the ontology the induction creates at DRAFT, with the same limits and rules as `tags`.
+        --prompt=: Optional.
+        --seed-ontology-id=: Optional.
+        --tags=: 'Tags to add to the induction when you create it: up to 200 in the request, of which at most 50 can be user tags.'
+    - name: start-task
+      description: Starts a task that imports a data dictionary, verified queries, or ontologies into an agent context.
+      flags:
+        --access-control-config=: Who can see the content that the task adds to the agent context.
+        --agent-context-id=!: The agent context, as an ID or ARN.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: A unique, case-sensitive identifier that you provide to ensure that the request completes no more than one time.
+        --description=: A description of the task.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --input-configuration=!: What the task imports.
+    - name: tag-resource
+      description: Adds tags to an agent context, connection, curation policy, customer-owned ontology, or ontology induction.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --resource-arn=!: The ARN of the resource to tag.
+        --tags=!: The tags to add, 1–200 per request.
+    - name: traverse-agent-context
+      description: Returns the neighbors of a seed node in an agent context, each with its properties, hop distance, and the edges that connect it to the seed.
+      flags:
+        --agent-context-id=!: The agent context to traverse, by ID or full Amazon Resource Name (ARN).
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: Maximum total neighbors to return per page.
+        --next-token=: Opaque continuation token from a prior response.
+        --node-id=!: The ID of the seed node to start traversal from.
+        --page-size=: The size of each page to get in the AWS service call.
+        --starting-token=: A token to specify where to start paginating.
+        --traversal-strategy=!: 'Traversal directives: which edge types to follow, direction, and max depth.'
+    - name: untag-resource
+      description: Removes tags from an agent context, connection, curation policy, customer-owned ontology, or ontology induction.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --resource-arn=!: The ARN of the resource to untag.
+        --tag-keys=!:
+            description: The keys of the tags to remove, 1–200 per request.
+            nargs: -1
+    - name: update-agent-context
+      description: Updates an agent context's configuration.
+      flags:
+        --agent-context-id=!: The agent context to update, by its ID or ARN.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --connection-mappings=:
+            description: The connection mappings for this agent context, 0–20 entries.
+            nargs: -1
+        --description=: The new description.
+        --entity-resolution-config=: 'Merged into the agent context''s entity resolution settings: an absent member leaves its stored value unchanged.'
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --name=: The new name.
+        --trace-analysis-config=: 'Merged into the agent context''s trace analysis settings: an absent member leaves its stored value unchanged.'
+        --trusted-identity-sources=:
+            description: Identity sources to trust in addition to your account.
+            nargs: -1
+        --workforce-sign-in-config=: 'Merged into the agent context''s workforce sign-in settings: an absent member leaves its stored value unchanged.'
+    - name: update-change-set
+      description: Drops operations from a change set that is held for curator review.
+      flags:
+        --agent-context-id=!: The agent context that the change set belongs to, by its ID or ARN.
+        --change-set-id=!: 'The change set to edit: the `changeSetId` that GetCurationProposal returns.'
+        --change-set-version=!: The change set version that you read with GetChangeSet.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: A unique, case-sensitive identifier that you provide to make the request idempotent.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --operations-to-remove=!:
+            description: Operations to remove, copied unchanged from `ListChangeSetOperations`.
+            nargs: -1
+    - name: update-connection
+      description: Updates a connection's configuration.
+      flags:
+        --access-config=: The updated access configuration for the data source.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --connection-id=!: The connection to update, by its ID (which starts with `conn-`) or its ARN.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --glue-connection-mappings=:
+            description: The AWS Glue connection for each `redshiftNamespace`, and for each `rdsInstance` and `rdsDatabase` pair, in `scope`.
+            nargs: -1
+        --ingestion-config=!: 'The ingestion configuration: the IAM role that a data producer assumes to push data into this connection.'
+        --name=: The new name.
+        --no-publish: 'Specifies whether to publish a third-party connection created with `publish: false`.'
+        --publish: 'Specifies whether to publish a third-party connection created with `publish: false`.'
+        --scope=: The new ingestion scope for the connection.
+        --sync-schedule=: The new sync schedule for a `DATABRICKS` or `SNOWFLAKE` source.
+    - name: update-curation-policy
+      description: Updates a curation policy's working copy.
+      flags:
+        --auto-reject-after-seconds=: The new auto-reject window, in seconds, from 86,400 (1 day) to 15,552,000 (180 days).
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: 'Makes a retry safe: the same token with the same parameters returns the current policy instead of a ConflictException.'
+        --curation-policy-id=!: The ID of the curation policy to update.
+        --description=: The new description.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --name=: The new name.
+        --policy-document=: The new Cedar policy document.
+        --revision-id=!: The `revisionId` of the working copy that you edited, as you last read it.
