@@ -46,6 +46,14 @@ commands:
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
         --global-network-id=!: The ID of the global network.
         --link-id=!: The ID of the link.
+    - name: associate-network-scope-principal
+      description: Associates an AWS account with a network scope as a principal.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --network-scope-id=!: The ID of the network scope to associate the principal with.
+        --principal=!: The 12-digit ID of the AWS account to associate with the network scope.
     - name: associate-transit-gateway-connect-peer
       description: Associates a transit gateway Connect peer with a device, and optionally, with a link.
       flags:
@@ -218,6 +226,26 @@ commands:
             description: The tags to apply to the resource during creation.
             nargs: -1
         --type=: The type of the link.
+    - name: create-network-scope
+      description: Creates a network scope for AWS Ops Agent for networking.
+      flags:
+        --access-mode=!: How the network scope admits principals.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --name=!: The name of the network scope.
+        --network-scope-regions=!:
+            description: The AWS Regions that the network scope covers.
+            nargs: -1
+        --tags=:
+            description: The tags to apply to the resource during creation.
+            nargs: -1
+      completion:
+        flag:
+            access-mode:
+                - ACCOUNTS
+                - ORGANIZATIONS
     - name: create-site
       description: Creates a new site in a global network.
       flags:
@@ -429,6 +457,13 @@ commands:
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
         --global-network-id=!: The ID of the global network.
         --link-id=!: The ID of the link.
+    - name: delete-network-scope
+      description: Deletes a network scope.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --network-scope-id=!: The ID of the network scope to delete.
     - name: delete-peering
       description: Deletes an existing peering connection.
       flags:
@@ -524,6 +559,14 @@ commands:
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
         --global-network-id=!: The ID of the global network.
         --link-id=!: The ID of the link.
+    - name: disassociate-network-scope-principal
+      description: Disassociates a principal from a network scope.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --network-scope-id=!: The ID of the network scope to disassociate the principal from.
+        --principal=!: The principal to disassociate.
     - name: disassociate-transit-gateway-connect-peer
       description: Disassociates a transit gateway Connect peer from a device and link.
       flags:
@@ -808,6 +851,13 @@ commands:
         --types=:
             description: The route types.
             nargs: -1
+    - name: get-network-scope
+      description: Returns information about a network scope.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --network-scope-id=!: The ID of the network scope to describe.
     - name: get-network-telemetry
       description: Gets the network telemetry of the specified global network.
       flags:
@@ -1074,6 +1124,49 @@ commands:
         --next-token=: The token for the next page of results.
         --page-size=: The size of each page to get in the AWS service call.
         --starting-token=: A token to specify where to start paginating.
+    - name: list-core-network-dry-run-routes
+      description: Returns the routes that a core network policy version produces in a segment or network function group at an edge location.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --core-network-id=!: The ID of the core network.
+        --destination-filters=: Filters the routes by destination.
+        --dry-run-change-states=:
+            description: The change states that the routes must have.
+            nargs: -1
+        --edge-location=!: The edge location to return routes for.
+        --exact-cidr-matches=:
+            description: The Classless Inter-Domain Routing (CIDR) blocks that the routes must exactly match.
+            nargs: -1
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --is-overlapping-route: Specifies whether to return only overlapping routes.
+        --longest-prefix-matches=:
+            description: The CIDR blocks for which to return the most specific route (longest prefix match).
+            nargs: -1
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of results to return.
+        --network-function-group-name=: The name of the network function group to return routes for.
+        --next-token=: The token for the next page of results.
+        --no-is-overlapping-route: Specifies whether to return only overlapping routes.
+        --page-size=: The size of each page to get in the AWS service call.
+        --policy-version-id=!: The ID of the policy version that the dry run was started for.
+        --prefix-list-ids=:
+            description: The IDs of the prefix lists that the routes must belong to.
+            nargs: -1
+        --segment-name=: The name of the segment to return routes for.
+        --starting-token=: A token to specify where to start paginating.
+        --states=:
+            description: The states of the routes to return.
+            nargs: -1
+        --subnet-of-matches=:
+            description: The CIDR blocks that the CIDR blocks of the routes must be subnets of.
+            nargs: -1
+        --supernet-of-matches=:
+            description: The CIDR blocks that the CIDR blocks of the routes must encompass.
+            nargs: -1
+        --types=:
+            description: The types of the routes to return.
+            nargs: -1
     - name: list-core-network-policy-versions
       description: Returns a list of core network policy versions.
       flags:
@@ -1140,6 +1233,32 @@ commands:
             nargs: -1
     - name: list-core-networks
       description: Returns a list of owned and shared core networks.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of results to return.
+        --next-token=: The token for the next page of results.
+        --page-size=: The size of each page to get in the AWS service call.
+        --starting-token=: A token to specify where to start paginating.
+    - name: list-network-scope-principals
+      description: Lists the principals associated with a network scope.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of results to return.
+        --network-scope-id=!: The ID of the network scope.
+        --next-token=: The token for the next page of results.
+        --page-size=: The size of each page to get in the AWS service call.
+        --principals=:
+            description: The principals to return.
+            nargs: -1
+        --starting-token=: A token to specify where to start paginating.
+    - name: list-network-scopes
+      description: Lists the network scopes owned by your AWS account in the current Region.
       flags:
         --cli-input-json=: Read arguments from the JSON string provided.
         --cli-input-yaml=: Read arguments from the YAML string provided.
@@ -1283,6 +1402,15 @@ commands:
         --core-network-id=!: The ID of a core network.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
         --policy-version-id=!: The ID of the policy version to restore.
+    - name: start-core-network-policy-dry-run
+      description: Starts a dry run of a core network policy version.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+        --core-network-id=!: The ID of the core network.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --policy-version-id=!: The ID of the policy version for which to start the dry run.
     - name: start-organization-service-access-update
       description: Enables the Network Manager service for an Amazon Web Services Organization.
       flags:
@@ -1424,6 +1552,17 @@ commands:
         --global-network-id=!: The ID of the global network.
         --metadata=!: The resource metadata.
         --resource-arn=!: The ARN of the resource.
+    - name: update-network-scope
+      description: Updates the name or the Regions of a network scope.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --name=: The new name of the network scope.
+        --network-scope-id=!: The ID of the network scope to update.
+        --network-scope-regions=:
+            description: The complete set of AWS Regions for the network scope.
+            nargs: -1
     - name: update-site
       description: Updates the information for an existing site.
       flags:

@@ -315,6 +315,7 @@ func init() {
 		"osis":                                "Amazon OpenSearch Ingestion",
 		"outposts":                            "AWS Outposts",
 		"partnercentral-account":              "Partner Central Account API",
+		"partnercentral-analytics":            "Partner Central Analytics API",
 		"partnercentral-benefits":             "Partner Central Benefits API",
 		"partnercentral-channel":              "Partner Central Channel API",
 		"partnercentral-marketing":            "Partner Central Marketing API",

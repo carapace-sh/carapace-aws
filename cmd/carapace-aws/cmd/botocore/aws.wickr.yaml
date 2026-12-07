@@ -102,11 +102,13 @@ commands:
         --access-level=!: The access level for the network.
         --cli-input-json=: Read arguments from the JSON string provided.
         --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: A unique token used to make CreateNetwork idempotent.
         --enable-premium-free-trial: Specifies whether to enable a premium free trial for the network.
         --encryption-key-arn=: The ARN of the Amazon Web Services KMS customer managed key to use for encrypting sensitive data in the network.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
         --network-name=!: The name for the new network.
         --no-enable-premium-free-trial: Specifies whether to enable a premium free trial for the network.
+        --tags=: The tag key-value pairs to apply to the network when it is created.
       completion:
         flag:
             access-level:
@@ -197,20 +199,20 @@ commands:
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
         --network-id=!: The ID of the Wickr network whose settings will be retrieved.
     - name: get-oidc-info
-      description: Retrieves the OpenID Connect (OIDC) configuration for a Wickr network, including SSO settings and optional token information if access token parameters are provided.
+      description: Retrieves the OpenID Connect (OIDC) configuration for a Wickr network, including SSO settings.
       flags:
-        --certificate=: The CA certificate for secure communication with the OIDC provider (optional).
+        --certificate=: Deprecated.
         --cli-input-json=: Read arguments from the JSON string provided.
         --cli-input-yaml=: Read arguments from the YAML string provided.
-        --client-id=: The OAuth client ID for retrieving access tokens (optional).
-        --client-secret=: The OAuth client secret for retrieving access tokens (optional).
-        --code-verifier=: The PKCE code verifier for enhanced security in the OAuth flow (optional).
-        --code=: The authorization code for retrieving access tokens (optional).
+        --client-id=: Deprecated.
+        --client-secret=: Deprecated.
+        --code-verifier=: Deprecated.
+        --code=: Deprecated.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
-        --grant-type=: The OAuth grant type for retrieving access tokens (optional).
+        --grant-type=: Deprecated.
         --network-id=!: The ID of the Wickr network whose OIDC configuration will be retrieved.
-        --redirect-uri=: The redirect URI for the OAuth flow (optional).
-        --url=: The URL for the OIDC provider (optional).
+        --redirect-uri=: Deprecated.
+        --url=: Deprecated.
     - name: get-opentdf-config
       description: Retrieves the OpenTDF integration configuration for a Wickr network.
       flags:
@@ -226,6 +228,13 @@ commands:
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
         --group-id=!: The unique identifier of the security group to retrieve.
         --network-id=!: The ID of the Wickr network containing the security group.
+    - name: get-serverless-data-retention-resources
+      description: Retrieves the serverless data retention resources configured for a Wickr network, including the Amazon S3 bucket and Amazon Web Services KMS keys.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --network-id=!: The ID of the Wickr network for which to retrieve serverless data retention resources.
     - name: get-user
       description: Retrieves detailed information about a specific user in a Wickr network, including their profile, status, and activity history.
       flags:
@@ -385,6 +394,13 @@ commands:
             sort-direction:
                 - ASC
                 - DESC
+    - name: list-tags-for-resource
+      description: Lists the tags associated with a specified Wickr network.
+      flags:
+        --arn=!: The Amazon Resource Name (ARN) of the network whose tags you want to list.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
     - name: list-users
       description: Retrieves a paginated list of users in a specified Wickr network.
       flags:
@@ -409,6 +425,16 @@ commands:
             sort-direction:
                 - ASC
                 - DESC
+    - name: put-serverless-data-retention-resources
+      description: Configures the serverless data retention resources for a Wickr network, including the Amazon S3 bucket and Amazon Web Services KMS key used to store retained data.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --kms-key-arn=!: The ARN of the Amazon Web Services KMS key used to encrypt retained data.
+        --network-id=!: The ID of the Wickr network for which to configure serverless data retention resources.
+        --password-recovery-kms-key-arn=: The optional ARN of the Amazon Web Services KMS key used for password recovery of serverless data retention resources.
+        --s3-bucket-name=!: The name of the Amazon S3 bucket where retained data is stored.
     - name: register-oidc-config
       description: Registers and saves an OpenID Connect (OIDC) configuration for a Wickr network, enabling Single Sign-On (SSO) authentication through an identity provider.
       flags:
@@ -448,6 +474,46 @@ commands:
         --network-id=!: The ID of the Wickr network for which OpenTDF integration will be configured.
         --no-dry-run: Perform dry-run test connection of OpenTDF configuration (optional).
         --provider=!: The provider of the OpenTDF platform.
+    - name: register-serverless-data-retention-portfolio
+      description: Registers a Wickr network for serverless data retention by associating the network with a Service Catalog portfolio, and returns the portfolio identifier.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --network-id=!: The ID of the Wickr network to register for serverless data retention.
+    - name: start-serverless-data-retention-bot-device
+      description: Starts the serverless data retention bot device for a Wickr network.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --network-id=!: The ID of the Wickr network for which to start the serverless data retention bot device.
+    - name: stop-data-retention-bot-device
+      description: Stops the data retention bot device for a Wickr network.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --data-retention-type=!: The type of data retention bot device to stop.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --network-id=!: The ID of the Wickr network for which to stop the data retention bot device.
+    - name: tag-resource
+      description: Adds or updates tags for a specified Wickr network.
+      flags:
+        --arn=!: The Amazon Resource Name (ARN) of the network to tag.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --tags=!: The tag key-value pairs to add or update.
+    - name: untag-resource
+      description: Removes the specified tag keys from a Wickr network.
+      flags:
+        --arn=!: The Amazon Resource Name (ARN) of the network from which to remove tags.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --tag-keys=!:
+            description: The tag keys to remove from the network.
+            nargs: -1
     - name: update-bot
       description: Updates the properties of an existing bot in a Wickr network.
       flags:
