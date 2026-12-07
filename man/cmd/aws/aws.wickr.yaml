@@ -230,12 +230,14 @@ commands:
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
                 It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
+            client-token: A unique token used to make CreateNetwork idempotent. Requests using the same token and identical parameters return the original result for eight hours; reusing the token with different parameters returns a validation error.
             enable-premium-free-trial: Specifies whether to enable a premium free trial for the network. It is optional and has a default value as false. When set to true, the network starts with premium features for a limited trial period.
             encryption-key-arn: The ARN of the Amazon Web Services KMS customer managed key to use for encrypting sensitive data in the network.
             generate-cli-skeleton: |-
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
             network-name: The name for the new network. Must be between 1 and 20 characters.
+            tags: The tag key-value pairs to apply to the network when it is created. If you don't specify tags, the network is created without any.
     - name: create-security-group
       description: Creates a new security group in a Wickr network.
       documentation:
@@ -475,11 +477,11 @@ commands:
                 This may  not  be  specified  along with --cli-input-yaml.
             network-id: The ID of the Wickr network whose settings will be retrieved.
     - name: get-oidc-info
-      description: Retrieves the OpenID Connect (OIDC) configuration for a Wickr network, including SSO settings and optional token information if access token parameters are provided.
+      description: Retrieves the OpenID Connect (OIDC) configuration for a Wickr network, including SSO settings.
       documentation:
-        command: Retrieves the OpenID Connect (OIDC) configuration for a Wickr network, including SSO settings and optional token information if access token parameters are provided.
+        command: Retrieves the OpenID Connect (OIDC) configuration for a Wickr network, including SSO settings.
         flag:
-            certificate: The CA certificate for secure communication with the OIDC provider (optional).
+            certificate: Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through `GetOidcInfo` query parameters. The CA certificate for secure communication with the OIDC provider (optional).
             cli-input-json: |-
                 Reads arguments from the JSON string provided.
                 The JSON string follows the  format  provided  by --generate-cli-skeleton.
@@ -492,17 +494,17 @@ commands:
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
                 It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
-            client-id: The OAuth client ID for retrieving access tokens (optional).
-            client-secret: The OAuth client secret for retrieving access tokens (optional).
-            code: The authorization code for retrieving access tokens (optional).
-            code-verifier: The PKCE code verifier for enhanced security in the OAuth flow (optional).
+            client-id: Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through `GetOidcInfo` query parameters. The OAuth client ID for retrieving access tokens (optional).
+            client-secret: Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through `GetOidcInfo` query parameters. The OAuth client secret for retrieving access tokens (optional).
+            code: Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through `GetOidcInfo` query parameters. The authorization code for retrieving access tokens (optional).
+            code-verifier: Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through `GetOidcInfo` query parameters. The PKCE code verifier for enhanced security in the OAuth flow (optional).
             generate-cli-skeleton: |-
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
-            grant-type: The OAuth grant type for retrieving access tokens (optional).
+            grant-type: Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through `GetOidcInfo` query parameters. The OAuth grant type for retrieving access tokens (optional).
             network-id: The ID of the Wickr network whose OIDC configuration will be retrieved.
-            redirect-uri: The redirect URI for the OAuth flow (optional).
-            url: The URL for the OIDC provider (optional).
+            redirect-uri: Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through `GetOidcInfo` query parameters. The redirect URI for the OAuth flow (optional).
+            url: Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through `GetOidcInfo` query parameters. The URL for the OIDC provider (optional).
     - name: get-opentdf-config
       description: Retrieves the OpenTDF integration configuration for a Wickr network.
       documentation:
@@ -546,6 +548,27 @@ commands:
                 This may  not  be  specified  along with --cli-input-yaml.
             group-id: The unique identifier of the security group to retrieve.
             network-id: The ID of the Wickr network containing the security group.
+    - name: get-serverless-data-retention-resources
+      description: Retrieves the serverless data retention resources configured for a Wickr network, including the Amazon S3 bucket and Amazon Web Services KMS keys.
+      documentation:
+        command: Retrieves the serverless data retention resources configured for a Wickr network, including the Amazon S3 bucket and Amazon Web Services KMS keys.
+        flag:
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            network-id: The ID of the Wickr network for which to retrieve serverless data retention resources.
     - name: get-user
       description: Retrieves detailed information about a specific user in a Wickr network, including their profile, status, and activity history.
       documentation:
@@ -908,6 +931,27 @@ commands:
                 This is the NextToken from a previously truncated response.
 
                 For usage examples, see Pagination in the AWS Command Line Interface User Guide.
+    - name: list-tags-for-resource
+      description: Lists the tags associated with a specified Wickr network.
+      documentation:
+        command: Lists the tags associated with a specified Wickr network.
+        flag:
+            arn: The Amazon Resource Name (ARN) of the network whose tags you want to list. For example, `arn:aws:wickr:us-east-1:123456789012:network/12345678`.
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
     - name: list-users
       description: Retrieves a paginated list of users in a specified Wickr network.
       documentation:
@@ -957,6 +1001,30 @@ commands:
                 For usage examples, see Pagination in the AWS Command Line Interface User Guide.
             status: Filter results to only include users with this status (1 for pending, 2 for active).
             username: Filter results to only include users with usernames matching this value.
+    - name: put-serverless-data-retention-resources
+      description: Configures the serverless data retention resources for a Wickr network, including the Amazon S3 bucket and Amazon Web Services KMS key used to store retained data.
+      documentation:
+        command: Configures the serverless data retention resources for a Wickr network, including the Amazon S3 bucket and Amazon Web Services KMS key used to store retained data.
+        flag:
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            kms-key-arn: The ARN of the Amazon Web Services KMS key used to encrypt retained data.
+            network-id: The ID of the Wickr network for which to configure serverless data retention resources.
+            password-recovery-kms-key-arn: The optional ARN of the Amazon Web Services KMS key used for password recovery of serverless data retention resources.
+            s3-bucket-name: The name of the Amazon S3 bucket where retained data is stored.
     - name: register-oidc-config
       description: Registers and saves an OpenID Connect (OIDC) configuration for a Wickr network, enabling Single Sign-On (SSO) authentication through an identity provider.
       documentation:
@@ -1043,6 +1111,114 @@ commands:
                 The provider of the OpenTDF platform.
 
                 Currently only Virtru is supported as the OpenTDF provider.
+    - name: register-serverless-data-retention-portfolio
+      description: Registers a Wickr network for serverless data retention by associating the network with a Service Catalog portfolio, and returns the portfolio identifier.
+      documentation:
+        command: Registers a Wickr network for serverless data retention by associating the network with a Service Catalog portfolio, and returns the portfolio identifier.
+        flag:
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            network-id: The ID of the Wickr network to register for serverless data retention.
+    - name: start-serverless-data-retention-bot-device
+      description: Starts the serverless data retention bot device for a Wickr network.
+      documentation:
+        command: Starts the serverless data retention bot device for a Wickr network.
+        flag:
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            network-id: The ID of the Wickr network for which to start the serverless data retention bot device.
+    - name: stop-data-retention-bot-device
+      description: Stops the data retention bot device for a Wickr network.
+      documentation:
+        command: Stops the data retention bot device for a Wickr network.
+        flag:
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            data-retention-type: The type of data retention bot device to stop. Valid values are serverless or dockerimage.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            network-id: The ID of the Wickr network for which to stop the data retention bot device.
+    - name: tag-resource
+      description: Adds or updates tags for a specified Wickr network.
+      documentation:
+        command: Adds or updates tags for a specified Wickr network. If a tag key is already associated with the network, this operation replaces its value.
+        flag:
+            arn: The Amazon Resource Name (ARN) of the network to tag. For example, `arn:aws:wickr:us-east-1:123456789012:network/12345678`.
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            tags: The tag key-value pairs to add or update.
+    - name: untag-resource
+      description: Removes the specified tag keys from a Wickr network.
+      documentation:
+        command: Removes the specified tag keys from a Wickr network.
+        flag:
+            arn: The Amazon Resource Name (ARN) of the network from which to remove tags. For example, `arn:aws:wickr:us-east-1:123456789012:network/12345678`.
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            tag-keys: The tag keys to remove from the network.
     - name: update-bot
       description: Updates the properties of an existing bot in a Wickr network.
       documentation:
