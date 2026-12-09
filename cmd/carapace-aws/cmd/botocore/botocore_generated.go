@@ -17,7 +17,7 @@ func init() {
 		"amp":                                 "Amazon Prometheus Service",
 		"amplify":                             "AWS Amplify",
 		"amplifybackend":                      "AmplifyBackend",
-		"amplifygen3":                         "AWS Amplify Gen 3",
+		"amplifygen3-api":                     "AWS Amplify Gen 3",
 		"amplifyuibuilder":                    "AWS Amplify UI Builder",
 		"apigateway":                          "Amazon API Gateway",
 		"apigatewaymanagementapi":             "AmazonApiGatewayManagementApi",
