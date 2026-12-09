@@ -98,6 +98,7 @@ func init() {
 	}
 
 	for _, extension := range []string{
+		"amplifygen3",
 		"cli-dev",
 		"configure",
 		"ddb",
