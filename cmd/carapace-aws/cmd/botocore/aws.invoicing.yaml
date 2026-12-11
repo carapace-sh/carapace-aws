@@ -35,7 +35,7 @@ commands:
         --cli-input-json=: Read arguments from the JSON string provided.
         --cli-input-yaml=: Read arguments from the YAML string provided.
         --client-token=: A unique, case-sensitive identifier that you provide to ensure idempotency of the request.
-        --contacts=!:
+        --contacts=:
             description: List of contact information for portal administrators and technical contacts responsible for the e-invoice integration.
             nargs: -1
         --einvoice-delivery-email=: The production email address that receives customer invoices for Zip.
@@ -66,6 +66,7 @@ commands:
                 - SAP_BUSINESS_NETWORK
                 - COUPA
                 - ZIP
+                - CUSTOM
             supplier-domain:
                 - NetworkID
     - name: delete-invoice-unit
@@ -84,6 +85,19 @@ commands:
         --client-token=: A unique, case-sensitive identifier that you provide to ensure idempotency of the request.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
         --procurement-portal-preference-arn=!: The Amazon Resource Name (ARN) of the procurement portal preference to delete.
+    - name: get-einvoice-document
+      description: '***This feature API is subject to changing at any time.'
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --document-format=!: The standard format to return the e-invoice document in.
+        --einvoice-id=!: The ID of the e-invoice to get the document for.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+      completion:
+        flag:
+            document-format:
+                - UBL_2_1
+                - CXML_1_2
     - name: get-invoice-pdf
       description: Returns a URL to download the invoice document and supplemental documents associated with an invoice.
       flags:
@@ -179,7 +193,7 @@ commands:
         --cli-input-json=: Read arguments from the JSON string provided.
         --cli-input-yaml=: Read arguments from the YAML string provided.
         --client-token=: A unique, case-sensitive identifier that you provide to ensure idempotency of the request.
-        --contacts=!:
+        --contacts=:
             description: Updated list of contact information for portal administrators and technical contacts.
             nargs: -1
         --einvoice-delivery-enabled!: Updated flag indicating whether e-invoice delivery is enabled for this procurement portal preference.

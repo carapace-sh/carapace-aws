@@ -422,6 +422,7 @@ func init() {
 		"sso-admin":                           "AWS Single Sign-On Admin",
 		"sso-oidc":                            "AWS SSO OIDC",
 		"sso":                                 "AWS Single Sign-On",
+		"startups":                            "Startups",
 		"stepfunctions":                       "AWS Step Functions",
 		"storagegateway":                      "AWS Storage Gateway",
 		"sts":                                 "AWS Security Token Service",
