@@ -57,9 +57,11 @@ commands:
             ***This feature API is subject to changing at any time. For more information, see the [Amazon Web Services Service Terms](https://aws.amazon.com/service-terms/) (Betas and Previews).***
 
             Creates a procurement portal preference configuration for e-invoice delivery and purchase order retrieval. This preference defines how invoices are delivered to a procurement portal and how purchase orders are retrieved.
+
+            A `CUSTOM` preference doesn't connect to a procurement portal. When Amazon Web Services issues an e-invoice that matches the preference, Amazon Web Services sends an `Einvoice Issued` event to the default Amazon EventBridge event bus in your account in the US East (N. Virginia) Region. A `CUSTOM` preference supports e-invoice delivery only. Some required members don't apply to `CUSTOM` and take placeholder values, as described for each member. A `CUSTOM` preference doesn't support Marketplace PunchOut. If you set `MarketplacePunchOutEnabled` to `true` or specify `MarketplacePunchOutPreference`, the request fails with a `ValidationException`.
         flag:
-            buyer-domain: The domain identifier for the buyer in the procurement portal.
-            buyer-identifier: The unique identifier for the buyer in the procurement portal.
+            buyer-domain: The domain identifier for the buyer in the procurement portal. For a `CUSTOM` preference, this is a placeholder. Set it to `NetworkID`.
+            buyer-identifier: The unique identifier for the buyer in the procurement portal. For a `CUSTOM` preference, specify a label of your choice, without spaces.
             cli-input-json: |-
                 Reads arguments from the JSON string provided.
                 The JSON string follows the  format  provided  by --generate-cli-skeleton.
@@ -73,28 +75,34 @@ commands:
                 It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
             client-token: A unique, case-sensitive identifier that you provide to ensure idempotency of the request.
-            contacts: List of contact information for portal administrators and technical contacts responsible for the e-invoice integration.
+            contacts: List of contact information for portal administrators and technical contacts responsible for the e-invoice integration. Specify exactly one contact when `EinvoiceDeliveryEnabled` or `PurchaseOrderRetrievalEnabled` is `true`, for every procurement portal except `CUSTOM`. For a `CUSTOM` preference, omit this member.
             einvoice-delivery-email: The production email address that receives customer invoices for Zip.
-            einvoice-delivery-enabled: Indicates whether e-invoice delivery is enabled for this procurement portal preference. Set to true to enable e-invoice delivery, false to disable.
+            einvoice-delivery-enabled: Indicates whether e-invoice delivery is enabled for this procurement portal preference. Set to true to enable e-invoice delivery, false to disable. A `CUSTOM` preference sends events only when this is `true`.
             einvoice-delivery-preference: Specifies the e-invoice delivery configuration including document types, attachment types, and customization settings for the portal.
             generate-cli-skeleton: |-
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
             marketplace-punch-out-enabled: Specifies whether Amazon Web Services Marketplace PunchOut is enabled for this procurement portal connection. The default value is false.
             marketplace-punch-out-preference: The configuration for Amazon Web Services Marketplace PunchOut. This member is required for Coupa when `MarketplacePunchOutEnabled` is `true`.
-            procurement-portal-instance-endpoint: The endpoint URL where e-invoices will be delivered to the procurement portal. Must be a valid HTTPS URL.
-            procurement-portal-name: The name of the procurement portal.
-            procurement-portal-shared-secret: The shared secret or authentication credential used to establish secure communication with the procurement portal. This value must be encrypted at rest.
-            purchase-order-retrieval-enabled: Indicates whether purchase order retrieval is enabled for this procurement portal preference. Set to true to enable PO retrieval, false to disable.
+            procurement-portal-instance-endpoint: The endpoint URL where e-invoices will be delivered to the procurement portal. Must be a valid HTTPS URL. Not supported for a `CUSTOM` preference.
+            procurement-portal-name: |-
+                The name of the procurement portal. Valid values:
+
+                - `SAP_BUSINESS_NETWORK`: Deliver e-invoices to SAP Business Network.
+                - `COUPA`: Deliver e-invoices to Coupa.
+                - `CUSTOM`: Receive an Amazon EventBridge event for each matching e-invoice instead of delivering e-invoices to a procurement portal. After you create the preference, Amazon Web Services sends one test event with the e-invoice ID `TEST-EINVOICE`.
+            procurement-portal-shared-secret: The shared secret or authentication credential used to establish secure communication with the procurement portal. This value must be encrypted at rest. Not supported for a `CUSTOM` preference.
+            purchase-order-retrieval-enabled: Indicates whether purchase order retrieval is enabled for this procurement portal preference. Set to true to enable PO retrieval, false to disable. Must be `false` for a `CUSTOM` preference.
             resource-tags: The tags to apply to this procurement portal preference resource. Each tag consists of a key and an optional value.
             selector: ""
-            supplier-domain: The domain identifier for the supplier in the procurement portal.
+            supplier-domain: The domain identifier for the supplier in the procurement portal. For a `CUSTOM` preference, this is a placeholder. Set it to `NetworkID`.
             supplier-identifier: |-
                 Specifies the supplier identifier in the procurement portal. The value depends on the portal:
 
                 - For Coupa, specify a free-form value.
+                - For `CUSTOM`, this is a placeholder. Set it to `AWS`.
                 - For all other portals, call `ListProcurementPortals` to get the portal identifier, and then call `ListProcurementPortalSuppliers`. Use the exact `SupplierIdentifier` that the operation returns for the appropriate environment.
-            test-env-preference: Configuration settings for the test environment of the procurement portal. Includes test credentials and endpoints that are used for validation before production deployment.
+            test-env-preference: Configuration settings for the test environment of the procurement portal. Includes test credentials and endpoints that are used for validation before production deployment. Not supported for a `CUSTOM` preference.
     - name: delete-invoice-unit
       description: This deletes an invoice unit with the provided invoice unit ARN.
       documentation:
@@ -142,6 +150,33 @@ commands:
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
             procurement-portal-preference-arn: The Amazon Resource Name (ARN) of the procurement portal preference to delete.
+    - name: get-einvoice-document
+      description: '***This feature API is subject to changing at any time.'
+      documentation:
+        command: |-
+            ***This feature API is subject to changing at any time. For more information, see the [Amazon Web Services Service Terms](https://aws.amazon.com/service-terms/) (Betas and Previews).***
+
+            Returns one of your e-invoices as a document in a standard e-invoicing format. You can import the document into procurement or accounts payable systems that accept Universal Business Language (UBL) 2.1 or Commerce eXtensible Markup Language (cXML) 1.2. These systems can then process your Amazon Web Services invoices without manual data entry.
+
+            You can get only the e-invoices that belong to the Amazon Web Services account that makes the request. If the e-invoice doesn't exist or belongs to another account, you receive a `ResourceNotFoundException`. E-invoices for billing periods that start before January 1, 2024 (UTC) aren't supported, and you receive a `ValidationException`.
+        flag:
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            document-format: The standard format to return the e-invoice document in.
+            einvoice-id: The ID of the e-invoice to get the document for.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
     - name: get-invoice-pdf
       description: Returns a URL to download the invoice document and supplemental documents associated with an invoice.
       documentation:
@@ -464,7 +499,7 @@ commands:
                 It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
             client-token: A unique, case-sensitive identifier that you provide to ensure idempotency of the request.
-            contacts: Updated list of contact information for portal administrators and technical contacts.
+            contacts: Updated list of contact information for portal administrators and technical contacts. Specify exactly one contact when `EinvoiceDeliveryEnabled` or `PurchaseOrderRetrievalEnabled` is `true`, for every procurement portal except `CUSTOM`. For a `CUSTOM` preference, omit this member.
             einvoice-delivery-enabled: Updated flag indicating whether e-invoice delivery is enabled for this procurement portal preference.
             einvoice-delivery-preference: Updated e-invoice delivery configuration including document types, attachment types, and customization settings for the portal.
             generate-cli-skeleton: |-
@@ -472,12 +507,12 @@ commands:
                 This may  not  be  specified  along with --cli-input-yaml.
             marketplace-punch-out-enabled: Specifies whether Amazon Web Services Marketplace PunchOut is enabled for this connection. The default value is false.
             marketplace-punch-out-preference: The configuration for Amazon Web Services Marketplace PunchOut. This member is required for Coupa when `MarketplacePunchOutEnabled` is `true`.
-            procurement-portal-instance-endpoint: The updated endpoint URL where e-invoices will be delivered to the procurement portal. Must be a valid HTTPS URL.
+            procurement-portal-instance-endpoint: The updated endpoint URL where e-invoices will be delivered to the procurement portal. Must be a valid HTTPS URL. Not supported for a `CUSTOM` preference.
             procurement-portal-preference-arn: The Amazon Resource Name (ARN) of the procurement portal preference to update.
-            procurement-portal-shared-secret: The updated shared secret or authentication credential for the procurement portal. This value must be encrypted at rest.
-            purchase-order-retrieval-enabled: Updated flag indicating whether purchase order retrieval is enabled for this procurement portal preference.
+            procurement-portal-shared-secret: The updated shared secret or authentication credential for the procurement portal. This value must be encrypted at rest. Not supported for a `CUSTOM` preference.
+            purchase-order-retrieval-enabled: Updated flag indicating whether purchase order retrieval is enabled for this procurement portal preference. Must be `false` for a `CUSTOM` preference.
             selector: ""
-            test-env-preference: Updated configuration settings for the test environment of the procurement portal.
+            test-env-preference: Updated configuration settings for the test environment of the procurement portal. Not supported for a `CUSTOM` preference.
     - name: send-procurement-portal-validation
       description: '***This feature API is subject to changing at any time.'
       documentation:
@@ -640,6 +675,8 @@ documentation:
         You can use Amazon Web Services Procurement Portal Preferences APIs to programmatically create, update, delete, get, and list procurement portal connections and e-invoice delivery settings. You can also programmatically fetch and modify the status of procurement portal configurations. For example, SAP Business Network or Coupa connections, configure e-invoice delivery and purchase order retrieval features.
 
         You can use Amazon Web Services Procurement Portal Preferences to connect e-invoice delivery to your procurement portals based on your organizational needs. By using Amazon Web Services Procurement Portal Preferences, you can configure connections to SAP Business Network and Coupa procurement portals that retrieve purchase orders and deliver Amazon Web Services invoices on the same day they are generated. You can also set up testing environments to validate invoice delivery without affecting live transactions, and manage contact information for portal setup and support.
+
+        If you don't use a supported procurement portal, you can create a `CUSTOM` procurement portal preference. Amazon Web Services then sends an Amazon EventBridge event to your account each time it issues a matching e-invoice, so you can build your own e-invoice integration.
 
         Administrative users should understand that billing read-only policies will show all procurement portal connection details. Review your IAM policies to ensure appropriate access controls are in place for procurement portal preferences.
 
