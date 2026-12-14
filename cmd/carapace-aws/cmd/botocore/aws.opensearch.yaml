@@ -110,6 +110,14 @@ commands:
         --dry-run: When set to `True`, returns the list of change IDs and properties that will be cancelled without actually cancelling the change.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
         --no-dry-run: When set to `True`, returns the list of change IDs and properties that will be cancelled without actually cancelling the change.
+    - name: cancel-ingestion-job
+      description: Cancels an in-progress ingestion job.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --domain-name=!: The name of the domain that the ingestion job belongs to.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --ingestion-job-id=!: The unique identifier of the ingestion job to cancel.
     - name: cancel-service-software-update
       description: Cancels a scheduled service software update for an Amazon OpenSearch Service domain.
       flags:
@@ -202,6 +210,35 @@ commands:
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
         --index-name=!: The name of the index to create.
         --index-schema=!: The JSON schema defining index mappings, settings, and semantic enrichment configuration.
+    - name: create-ingestion-job
+      description: Creates an ingestion job that performs a one-time bulk ingestion of data from an Amazon S3 bucket into an index in an OpenSearch Service domain.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --domain-name=!: The name of the domain to ingest data into.
+        --failure-index-name=: The name of the index where documents that fail to be ingested are recorded.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --index-name=!: The name of the index to ingest documents into.
+        --ingestion-job-name=!: The name of the ingestion job.
+        --source=!: The Amazon S3 source to ingest data from.
+        --tag-list=:
+            description: A list of tags to add to the ingestion job upon creation.
+            nargs: -1
+    - name: create-ingestion-stream
+      description: Creates an ingestion stream that continuously ingests data from Amazon S3 buckets into an index in an OpenSearch Service domain.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --domain-name=!: The name of the domain to ingest data into.
+        --failure-index-name=: The name of the index where documents that fail to be ingested are recorded.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --index-name=!: The name of the index to ingest documents into.
+        --ingestion-stream-name=!: The name of the ingestion stream.
+        --role-arn=!: The Amazon Resource Name (ARN) of the IAM role that OpenSearch Service assumes to read data from the source.
+        --source=!: The Amazon S3 source to ingest data from, including the Amazon SQS queue that receives Amazon S3 event notifications.
+        --tag-list=:
+            description: A list of tags to add to the ingestion stream upon creation.
+            nargs: -1
     - name: create-outbound-connection
       description: Creates a new cross-cluster search connection from a source Amazon OpenSearch Service domain to a destination domain.
       flags:
@@ -292,6 +329,14 @@ commands:
         --domain-name=!: ""
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
         --index-name=!: The name of the index to delete.
+    - name: delete-ingestion-stream
+      description: Deletes an ingestion stream.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --domain-name=!: The name of the domain that the ingestion stream belongs to.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --ingestion-stream-id=!: The unique identifier of the ingestion stream to delete.
     - name: delete-outbound-connection
       description: Allows the source Amazon OpenSearch Service domain owner to delete an existing outbound cross-cluster search connection.
       flags:
@@ -680,6 +725,22 @@ commands:
         --domain-name=!: ""
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
         --index-name=!: The name of the index to retrieve information about.
+    - name: get-ingestion-job
+      description: Returns information about an ingestion job, including its configuration, status, and processing state.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --domain-name=!: The name of the domain that the ingestion job belongs to.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --ingestion-job-id=!: The unique identifier of the ingestion job to retrieve.
+    - name: get-ingestion-stream
+      description: Returns information about an ingestion stream, including its configuration, status, and processing state.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --domain-name=!: The name of the domain that the ingestion stream belongs to.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --ingestion-stream-id=!: The unique identifier of the ingestion stream to retrieve.
     - name: get-migration
       description: Retrieves the current status and progress of a migration job, including the number of exported and imported objects and error details if the migration failed.
       flags:
@@ -808,6 +869,30 @@ commands:
         --max-results=: An optional parameter that specifies the maximum number of results to return.
         --next-token=: If your initial `ListDomainsForPackage` operation returns a `nextToken`, you can include the returned `nextToken` in subsequent `ListDomainsForPackage` operations, which returns results in the next page.
         --package-id=!: The unique identifier of the package for which to list associated domains.
+    - name: list-ingestion-jobs
+      description: Returns a list of ingestion jobs in a domain.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --domain-name=!: The name of the domain to list ingestion jobs for.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of results to return.
+        --next-token=: If your initial `ListIngestionJobs` operation returns a `nextToken`, you can include the returned `nextToken` in subsequent `ListIngestionJobs` operations, which returns results in the next page.
+        --page-size=: The size of each page to get in the AWS service call.
+        --starting-token=: A token to specify where to start paginating.
+    - name: list-ingestion-streams
+      description: Returns a list of ingestion streams in a domain.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --domain-name=!: The name of the domain to list ingestion streams for.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of results to return.
+        --next-token=: If your initial `ListIngestionStreams` operation returns a `nextToken`, you can include the returned `nextToken` in subsequent `ListIngestionStreams` operations, which returns results in the next page.
+        --page-size=: The size of each page to get in the AWS service call.
+        --starting-token=: A token to specify where to start paginating.
     - name: list-insights
       description: Lists insights for an Amazon OpenSearch Service domain or Amazon Web Services account.
       flags:

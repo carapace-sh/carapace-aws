@@ -33,7 +33,10 @@ commands:
     - name: cancel-membership
       description: Cancels an existing membership.
       documentation:
-        command: Cancels an existing membership.
+        command: |-
+            Cancels an existing membership.
+
+            When you cancel a membership, it will be closed immediately. You will lose access to all membership features and services right away.
         flag:
             cli-input-json: |-
                 Reads arguments from the JSON string provided.
@@ -50,7 +53,7 @@ commands:
             generate-cli-skeleton: |-
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
-            membership-id: Required element used in combination with CancelMembershipRequest to identify the membership ID to cancel.
+            membership-id: The unique identifier of the membership to cancel.
     - name: close-case
       description: Closes an existing case.
       documentation:
@@ -163,7 +166,7 @@ commands:
                 This may  not  be  specified  along with --cli-input-yaml.
             incident-response-team: Required element used in combination with CreateMembership to add customer incident response team members and trusted partners to the membership.
             membership-name: Required element used in combination with CreateMembership to create a name for the membership.
-            opt-in-features: Optional element to enable the monitoring and investigation opt-in features for the service.
+            opt-in-features: A list of optional features to enable for the membership. These features provide additional capabilities beyond the standard membership functionality.
             tags: Optional element for customer configured tags.
     - name: get-case
       description: Returns the attributes of a case.
@@ -233,9 +236,9 @@ commands:
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
     - name: get-finding-metrics
-      description: Returns finding-lifecycle metrics for a membership over a date range.
+      description: Returns finding-lifecycle metrics for a membership over a specified date range.
       documentation:
-        command: Returns finding-lifecycle metrics for a membership over a date range.
+        command: Returns finding-lifecycle metrics for a membership over a specified date range. This read-only operation provides aggregate counts that describe how security findings progressed through the finding lifecycle, from ingestion through triage, investigation, and escalation, including false-positive, true-positive, and in-progress counts. The metrics are scoped to a single membership and to a day-aligned UTC date range.
         flag:
             cli-input-json: |-
                 Reads arguments from the JSON string provided.
@@ -249,12 +252,12 @@ commands:
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
                 It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
-            end-date: The end of the day-aligned UTC window, inclusive.
+            end-date: The end of the date range to retrieve metrics for. This value is the end of a day-aligned UTC window and is inclusive.
             generate-cli-skeleton: |-
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
-            membership-id: The membership ID to retrieve metrics for.
-            start-date: The start of the day-aligned UTC window, inclusive.
+            membership-id: The unique identifier of the membership to retrieve finding-lifecycle metrics for.
+            start-date: The start of the date range to retrieve metrics for. This value is the beginning of a day-aligned UTC window and is inclusive.
     - name: get-membership
       description: Returns the attributes of a membership.
       documentation:
@@ -402,11 +405,11 @@ commands:
 
                 For usage examples, see Pagination in the AWS Command Line Interface User Guide.
     - name: list-investigations
-      description: Investigation performed by an agent for a security incident...
+      description: Lists all investigations associated with cases that the requester has access to.
       documentation:
-        command: Investigation performed by an agent for a security incident...
+        command: Lists all investigations associated with cases that the requester has access to. Investigations are performed by agents to analyze and respond to security incidents.
         flag:
-            case-id: Investigation performed by an agent for a security incident per caseID
+            case-id: Required element that specifies the unique identifier of the case for which to list investigations.
             cli-input-json: |-
                 Reads arguments from the JSON string provided.
                 The JSON string follows the  format  provided  by --generate-cli-skeleton.
@@ -429,8 +432,8 @@ commands:
                 Do not use the NextToken response element directly outside of the AWS CLI.
 
                 For usage examples, see Pagination in the AWS Command Line Interface User Guide.
-            max-results: Investigation performed by an agent for a security incident request, returning max results
-            next-token: Investigation performed by an agent for a security incident request
+            max-results: Optional element for ListInvestigations to limit the number of responses.
+            next-token: An optional string that, if supplied, must be copied from the output of a previous call to ListInvestigations. When provided in this manner, the API fetches the next page of results.
             page-size: |-
                 The size of each page to get in the AWS service call.
                 This does not affect the number of items returned in the command's output.
@@ -506,11 +509,11 @@ commands:
                 This may  not  be  specified  along with --cli-input-yaml.
             resource-arn: Required element for ListTagsForResource to provide the ARN to identify a specific resource.
     - name: send-feedback
-      description: Send feedback based on response investigation action
+      description: Submits feedback about an investigation action or result.
       documentation:
-        command: Send feedback based on response investigation action
+        command: Submits feedback about an investigation action or result. This operation allows users to provide usefulness ratings and comments to help improve the quality of investigation recommendations and actions.
         flag:
-            case-id: Send feedback based on request caseID
+            case-id: Required element that specifies the unique identifier of the case for which to submit feedback.
             cli-input-json: |-
                 Reads arguments from the JSON string provided.
                 The JSON string follows the  format  provided  by --generate-cli-skeleton.
@@ -523,12 +526,12 @@ commands:
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
                 It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
-            comment: Send feedback based on request comments
+            comment: Optional text feedback providing additional context or details about the usefulness rating. This can include specific suggestions for improvement or explanations of the rating.
             generate-cli-skeleton: |-
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
-            result-id: Send feedback based on request result ID
-            usefulness: Required enum value indicating user assessment of result q.....
+            result-id: The unique identifier of the investigation result or action for which feedback is being provided.
+            usefulness: A rating indicating how useful the investigation result or action was. This helps improve future recommendations and investigation quality.
     - name: tag-resource
       description: Adds a tag(s) to a designated resource.
       documentation:
@@ -580,7 +583,7 @@ commands:
         flag:
             actual-incident-start-date: Optional element for UpdateCase to provide content for the incident start date field.
             case-id: Required element for UpdateCase to identify the case ID for updates.
-            case-metadata: Update the case request with case metadata
+            case-metadata: Metadata entries to update for the case. This allows you to modify custom key-value pairs associated with the case for organizational and tracking purposes.
             cli-input-json: |-
                 Reads arguments from the JSON string provided.
                 The JSON string follows the  format  provided  by --generate-cli-skeleton.
@@ -648,6 +651,8 @@ commands:
             **Self-managed**: the following states are available for self-managed cases.
 
             - Submitted → Detection and Analysis
+            - Submitted → Post-incident Activities
+            - Submitted → Containment, Eradication, and Recovery
             - Detection and Analysis → Containment, Eradication, and Recovery
             - Detection and Analysis → Post-incident Activities
             - Containment, Eradication, and Recovery → Detection and Analysis
@@ -703,20 +708,14 @@ commands:
             membership-id: Required element for UpdateMembership to identify the membership to update.
             membership-name: Optional element for UpdateMembership to update the membership name.
             opt-in-features: Optional element for UpdateMembership to enable or disable opt-in features for the service.
-            undo-membership-cancellation: |-
-                The `undoMembershipCancellation` parameter is a boolean flag that indicates whether to reverse a previously requested membership cancellation. When set to true, this will revoke the cancellation request and maintain the membership status.
-
-                This parameter is optional and can be used in scenarios where you need to restore a membership that was marked for cancellation but hasn't been fully terminated yet.
-
-                - If set to `true`, the cancellation request will be revoked
-                - If set to `false` the service will throw a ValidationException.
+            undo-membership-cancellation: When set to true, reverses a previous membership cancellation and restores the membership to active status.
     - name: update-resolver-type
       description: Updates the resolver type for a case.
       documentation:
         command: |-
             Updates the resolver type for a case.
 
-            This is a one-way action and cannot be reversed.
+            This operation only supports changing a case from Self-managed to AWS-supported resolution. Once a case is changed to AWS-supported, it cannot be changed back to Self-managed.
         flag:
             case-id: Required element for UpdateResolverType to identify the case to update.
             cli-input-json: |-
@@ -734,6 +733,9 @@ commands:
             generate-cli-skeleton: |-
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
-            resolver-type: Required element for UpdateResolverType to identify the new resolver.
+            resolver-type: |-
+                Required element for UpdateResolverType to identify the new resolver.
+
+                Valid values are `AWS` (for AWS-supported) or `Self` (for Self-managed). Note that you can only transition from Self-managed to AWS-supported. Attempting to change an AWS-supported case to Self-managed will result in an error.
 documentation:
     command: This guide documents the action and response elements for use of the service.

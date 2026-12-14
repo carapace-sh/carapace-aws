@@ -26,7 +26,7 @@ commands:
             generate-cli-skeleton: |-
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
-            layer-name: The name or Amazon Resource Name (ARN) of the layer.
+            layer-name: The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.
             organization-id: With the principal set to `*`, grant permission to all accounts in the specified organization.
             principal: An account ID, or `*` to grant layer usage permission to all accounts in an organization, or all Amazon Web Services accounts (if `organizationId` is not specified). For the last case, make sure that you really do want all Amazon Web Services accounts to have usage permission to this layer.
             revision-id: Only update the policy if the revision ID matches the ID specified. Use this option to avoid modifying a policy that has changed since you last read it.
@@ -451,6 +451,32 @@ commands:
                 - `BUFFERED` – This is the default option. Lambda invokes your function using the `Invoke` API operation. Invocation results are available when the payload is complete. The maximum payload size is 6 MB.
                 - `RESPONSE_STREAM` – Your function streams payload results as they become available. Lambda invokes your function using the `InvokeWithResponseStream` API operation. The maximum response payload size is 200 MB.
             qualifier: The alias name.
+    - name: create-layer
+      description: Creates an [Lambda layer](https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html) resource.
+      documentation:
+        command: |-
+            Creates an [Lambda layer](https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html) resource. You can add a description and tags to the layer. You can use tags with attribute-based access control (ABAC) to control access to the layer and its versions. For more information, see [Define permissions based on attributes with ABAC authorization](https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction_attribute-based-access-control.html). To add a version to the layer, use [PublishLayerVersion]().
+
+            The layer's `State` is `Pending` until the layer is ready. Use [GetLayer]() to check when the `State` is `Active`.
+        flag:
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            description: A description of the layer.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            layer-name: The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.
+            tags: A list of tags to apply to the layer.
     - name: delete-alias
       description: Deletes a Lambda Event Function [alias](https://docs.aws.amazon.com/lambda/latest/dg/configuration-aliases.html).
       documentation:
@@ -733,6 +759,30 @@ commands:
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
             qualifier: The alias name.
+    - name: delete-layer
+      description: Deletes an [Lambda layer](https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html) resource and all of its versions.
+      documentation:
+        command: |-
+            Deletes an [Lambda layer](https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html) resource and all of its versions. Lambda also deletes the permissions of each version and the tags of the layer.
+
+            The layer enters the `Deleting` state and might not be deleted immediately. You can't recover a deleted layer. If the layer name has versions but no layer resource, `DeleteLayer` returns `ResourceNotFoundException`.
+        flag:
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            layer-name: The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.
     - name: delete-layer-version
       description: Deletes a version of an [Lambda layer](https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html).
       documentation:
@@ -753,7 +803,7 @@ commands:
             generate-cli-skeleton: |-
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
-            layer-name: The name or Amazon Resource Name (ARN) of the layer.
+            layer-name: The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.
             version-number: The version number.
     - name: delete-provisioned-concurrency-config
       description: Deletes the provisioned concurrency configuration for a function.
@@ -1256,6 +1306,30 @@ commands:
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
             qualifier: The alias name.
+    - name: get-layer
+      description: Gets information about an [Lambda layer](https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html) resource, including its state and description.
+      documentation:
+        command: |-
+            Gets information about an [Lambda layer](https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html) resource, including its state and description. To get information about a version of the layer, use [GetLayerVersion]().
+
+            If the layer name has versions but no layer resource, GetLayer returns `ResourceNotFoundException`. To get information about those versions, use [ListLayerVersions]() and [GetLayerVersion]().
+        flag:
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            layer-name: The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.
     - name: get-layer-version
       description: Returns information about a version of an [Lambda layer](https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html), with a link to download the layer archive that's valid for 10 minutes.
       documentation:
@@ -1276,7 +1350,7 @@ commands:
             generate-cli-skeleton: |-
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
-            layer-name: The name or Amazon Resource Name (ARN) of the layer.
+            layer-name: The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.
             version-number: The version number.
     - name: get-layer-version-by-arn
       description: Returns information about a version of an [Lambda layer](https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html), with a link to download the layer archive that's valid for 10 minutes.
@@ -1319,7 +1393,7 @@ commands:
             generate-cli-skeleton: |-
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
-            layer-name: The name or Amazon Resource Name (ARN) of the layer.
+            layer-name: The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.
             version-number: The version number.
     - name: get-policy
       description: Returns the [resource-based IAM policy](https://docs.aws.amazon.com/lambda/latest/dg/access-control-resource-based.html) for a function, version, or alias.
@@ -1972,7 +2046,7 @@ commands:
             generate-cli-skeleton: |-
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
-            layer-name: The name or Amazon Resource Name (ARN) of the layer.
+            layer-name: The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.
             marker: A pagination token returned by a previous call.
             max-items: The maximum number of versions to return.
             page-size: |-
@@ -2028,6 +2102,7 @@ commands:
                 This is the NextToken from a previously truncated response.
 
                 For usage examples, see Pagination in the AWS Command Line Interface User Guide.
+            states: Filters the list by layer state. Use `None` to list only layers that have versions but no layer resource. If you don't specify a state, the list includes every layer, including layers that have versions but no layer resource.
     - name: list-provisioned-concurrency-configs
       description: Retrieves a list of provisioned concurrency configurations for a function.
       documentation:
@@ -2073,9 +2148,9 @@ commands:
 
                 For usage examples, see Pagination in the AWS Command Line Interface User Guide.
     - name: list-tags
-      description: Returns a function, event source mapping, or code signing configuration's [tags](https://docs.aws.amazon.com/lambda/latest/dg/tagging.html). You can also view function tags with [GetFunction]().
+      description: Returns the [tags](https://docs.aws.amazon.com/lambda/latest/dg/tagging.html) of a function, event source mapping, code signing configuration, capacity provider, network connector, customer-managed runtime, or layer.
       documentation:
-        command: Returns a function, event source mapping, or code signing configuration's [tags](https://docs.aws.amazon.com/lambda/latest/dg/tagging.html). You can also view function tags with [GetFunction]().
+        command: Returns the [tags](https://docs.aws.amazon.com/lambda/latest/dg/tagging.html) of a function, event source mapping, code signing configuration, capacity provider, network connector, customer-managed runtime, or layer. You can also view function tags with [GetFunction]().
         flag:
             cli-input-json: |-
                 Reads arguments from the JSON string provided.
@@ -2092,7 +2167,7 @@ commands:
             generate-cli-skeleton: |-
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
-            resource: 'The resource''s Amazon Resource Name (ARN). Note: Lambda does not support adding tags to function aliases or versions.'
+            resource: 'The resource''s Amazon Resource Name (ARN). Note: Lambda does not support tags on versions or aliases, for example function versions or function aliases.'
     - name: list-versions-by-function
       description: Returns a list of [versions](https://docs.aws.amazon.com/lambda/latest/dg/versioning-aliases.html) of a Lambda Event Function, with the version-specific configuration of each.
       documentation:
@@ -2194,7 +2269,7 @@ commands:
             generate-cli-skeleton: |-
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
-            layer-name: The name or Amazon Resource Name (ARN) of the layer.
+            layer-name: The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.
             license-info: |-
                 The layer's software license. It can be any of the following:
 
@@ -2547,7 +2622,7 @@ commands:
             generate-cli-skeleton: |-
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
-            layer-name: The name or Amazon Resource Name (ARN) of the layer.
+            layer-name: The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.
             revision-id: Only update the policy if the revision ID matches the ID specified. Use this option to avoid modifying a policy that has changed since you last read it.
             statement-id: The identifier that was specified when the statement was added.
             version-number: The version number.
@@ -2698,9 +2773,9 @@ commands:
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
     - name: tag-resource
-      description: Adds [tags](https://docs.aws.amazon.com/lambda/latest/dg/tagging.html) to a function, event source mapping, or code signing configuration.
+      description: Adds [tags](https://docs.aws.amazon.com/lambda/latest/dg/tagging.html) to a function, event source mapping, code signing configuration, capacity provider, network connector, customer-managed runtime, or layer.
       documentation:
-        command: Adds [tags](https://docs.aws.amazon.com/lambda/latest/dg/tagging.html) to a function, event source mapping, or code signing configuration.
+        command: Adds [tags](https://docs.aws.amazon.com/lambda/latest/dg/tagging.html) to a function, event source mapping, code signing configuration, capacity provider, network connector, customer-managed runtime, or layer.
         flag:
             cli-input-json: |-
                 Reads arguments from the JSON string provided.
@@ -2717,12 +2792,12 @@ commands:
             generate-cli-skeleton: |-
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
-            resource: The resource's Amazon Resource Name (ARN).
+            resource: 'The resource''s Amazon Resource Name (ARN). Note: Lambda does not support adding tags to versions or aliases, for example function versions or function aliases.'
             tags: A list of tags to apply to the resource.
     - name: untag-resource
-      description: Removes [tags](https://docs.aws.amazon.com/lambda/latest/dg/tagging.html) from a function, event source mapping, or code signing configuration.
+      description: Removes [tags](https://docs.aws.amazon.com/lambda/latest/dg/tagging.html) from a function, event source mapping, code signing configuration, capacity provider, network connector, customer-managed runtime, or layer.
       documentation:
-        command: Removes [tags](https://docs.aws.amazon.com/lambda/latest/dg/tagging.html) from a function, event source mapping, or code signing configuration.
+        command: Removes [tags](https://docs.aws.amazon.com/lambda/latest/dg/tagging.html) from a function, event source mapping, code signing configuration, capacity provider, network connector, customer-managed runtime, or layer.
         flag:
             cli-input-json: |-
                 Reads arguments from the JSON string provided.
@@ -2739,7 +2814,7 @@ commands:
             generate-cli-skeleton: |-
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
-            resource: The resource's Amazon Resource Name (ARN).
+            resource: 'The resource''s Amazon Resource Name (ARN). Note: Lambda does not support removing tags from versions or aliases, for example function versions or function aliases.'
             tag-keys: A list of tag keys to remove from the resource.
     - name: update-alias
       description: Updates the configuration of a Lambda Event Function [alias](https://docs.aws.amazon.com/lambda/latest/dg/configuration-aliases.html).
@@ -3145,6 +3220,31 @@ commands:
                 - `BUFFERED` – This is the default option. Lambda invokes your function using the `Invoke` API operation. Invocation results are available when the payload is complete. The maximum payload size is 6 MB.
                 - `RESPONSE_STREAM` – Your function streams payload results as they become available. Lambda invokes your function using the `InvokeWithResponseStream` API operation. The maximum response payload size is 200 MB.
             qualifier: The alias name.
+    - name: update-layer
+      description: Updates the description of an [Lambda layer](https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html) resource.
+      documentation:
+        command: |-
+            Updates the description of an [Lambda layer](https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html) resource. The layer must be in the `Active` state. To change the layer's tags, use [TagResource]().
+
+            The layer's `LastUpdateStatus` is `InProgress` until the update finishes. Use [GetLayer]() to check when the `LastUpdateStatus` is `Successful`.
+        flag:
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            description: A description of the layer. If you don't specify a description, Lambda keeps the current one. To remove the description, specify an empty string.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            layer-name: The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.
     - name: wait
       description: Wait  until  a particular condition is satisfied.
       commands:
@@ -3309,6 +3409,54 @@ commands:
                     If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                     This may  not  be  specified  along with --cli-input-yaml.
                 qualifier: Specify a version or alias to get details about a published version of the function.
+        - name: layer-active
+          description: Gets information about an [Lambda layer](https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html) resource, including its state and description.
+          documentation:
+            command: |-
+                Gets information about an [Lambda layer](https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html) resource, including its state and description. To get information about a version of the layer, use [GetLayerVersion]().
+
+                If the layer name has versions but no layer resource, GetLayer returns `ResourceNotFoundException`. To get information about those versions, use [ListLayerVersions]() and [GetLayerVersion]().
+            flag:
+                cli-input-json: |-
+                    Reads arguments from the JSON string provided.
+                    The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                    If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                    It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                    This may  not  be  specified  along with --cli-input-yaml.
+                cli-input-yaml: |-
+                    Reads arguments from the JSON string provided.
+                    The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                    If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                    It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                    This may  not  be  specified  along with --cli-input-yaml.
+                generate-cli-skeleton: |-
+                    If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                    This may  not  be  specified  along with --cli-input-yaml.
+                layer-name: The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.
+        - name: layer-updated
+          description: Gets information about an [Lambda layer](https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html) resource, including its state and description.
+          documentation:
+            command: |-
+                Gets information about an [Lambda layer](https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html) resource, including its state and description. To get information about a version of the layer, use [GetLayerVersion]().
+
+                If the layer name has versions but no layer resource, GetLayer returns `ResourceNotFoundException`. To get information about those versions, use [ListLayerVersions]() and [GetLayerVersion]().
+            flag:
+                cli-input-json: |-
+                    Reads arguments from the JSON string provided.
+                    The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                    If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                    It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                    This may  not  be  specified  along with --cli-input-yaml.
+                cli-input-yaml: |-
+                    Reads arguments from the JSON string provided.
+                    The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                    If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                    It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                    This may  not  be  specified  along with --cli-input-yaml.
+                generate-cli-skeleton: |-
+                    If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                    This may  not  be  specified  along with --cli-input-yaml.
+                layer-name: The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.
         - name: published-version-active
           description: Returns the version-specific settings of a Lambda Event Function or version.
           documentation:
