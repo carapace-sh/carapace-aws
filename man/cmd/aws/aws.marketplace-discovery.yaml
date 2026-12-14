@@ -179,7 +179,10 @@ commands:
     - name: list-listing-attributes
       description: Retrieves the requested attributes for a listing, including case studies and trust center information.
       documentation:
-        command: Retrieves the requested attributes for a listing, including case studies and trust center information. The operation returns results in pages. Use `nextToken` to retrieve the next page.
+        command: |-
+            Retrieves the requested attributes for a listing, including case studies and trust center information. The operation returns results in pages. Use `nextToken` to retrieve the next page.
+
+            **Do not depend on the order of attribute types in the response.** The order does not follow the order of the values in `attributeTypes`. The service does not guarantee any order between attribute types, and the order can change without notice. You should identify each entry by the attribute type it contains instead of relying on its position in the list.
         flag:
             attribute-types: |-
                 The attribute types to retrieve. Specify one or more of the following values:
@@ -215,6 +218,8 @@ commands:
                 TRUST\_CENTER\_UPDATE
 
                 Trust center updates associated with the listing.
+
+                The order of these values does not control the order of attribute types in the response.
             cli-input-json: |-
                 Reads arguments from the JSON string provided.
                 The JSON string follows the  format  provided  by --generate-cli-skeleton.
@@ -316,7 +321,60 @@ commands:
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
                 It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
-            facet-types: The facet types to retrieve. If you omit this field or leave it empty, the service returns all available facets.
+            facet-types: |-
+                The facet types to retrieve. If you omit this field or leave it empty, the service returns all available facets. The values for each facet type are as follows:
+
+                AVERAGE\_CUSTOMER\_RATING
+
+                Average customer ratings. To filter by rating, use `MIN_AVERAGE_CUSTOMER_RATING` and `MAX_AVERAGE_CUSTOMER_RATING`.
+
+                CATEGORY
+
+                Category identifiers.
+
+                CERTIFICATES
+
+                Certification identifiers, such as `ISO_27001` or `SOC2_TYPE_2`.
+
+                DEPLOYED\_ON\_AWS
+
+                The single value `DEPLOYED_ON_AWS`, for listings whose products are deployed on AWS infrastructure.
+
+                FULFILLMENT\_OPTION\_TYPE
+
+                Fulfillment option types, such as `SAAS`, `AMAZON_MACHINE_IMAGE`, or `CONTAINER`.
+
+                NUMBER\_OF\_PRODUCTS
+
+                `SINGLE_PRODUCT` for single-product listings and `MULTI_PRODUCT` for multi-product solutions.
+
+                PRICING\_MODEL
+
+                Pricing models, such as `BYOL` or `USAGE`.
+
+                PRICING\_UNIT
+
+                Pricing units, such as `USERS`, `HOSTS`, or `REQUESTS`.
+
+                PUBLISHER
+
+                Publisher identifiers.
+
+                SELLER\_ENGAGEMENT
+
+                `SellerEngagementType` values, such as `BUY_NOW` or `REQUEST_FOR_DEMO`.
+
+                SPECIALIZATION
+
+                Specialization identifiers.
+
+                SPECIALIZATION\_CATEGORY
+
+                Specialization category identifiers.
+
+                TRUST\_CENTER
+
+                The single value `HAS_TRUST_CENTER`, for listings that have a trust center.
             filters: Filters to apply before retrieving facets. A result must match every filter. Within one filter, a result matches if it has any of the values.
             generate-cli-skeleton: |-
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.

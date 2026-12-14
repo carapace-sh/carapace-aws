@@ -18,7 +18,7 @@ commands:
         --cli-input-json=: Read arguments from the JSON string provided.
         --cli-input-yaml=: Read arguments from the YAML string provided.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
-        --membership-id=!: Required element used in combination with CancelMembershipRequest to identify the membership ID to cancel.
+        --membership-id=!: The unique identifier of the membership to cancel.
     - name: close-case
       description: Closes an existing case.
       flags:
@@ -85,7 +85,7 @@ commands:
         --membership-name=!: Required element used in combination with CreateMembership to create a name for the membership.
         --no-cover-entire-organization: The `coverEntireOrganization` parameter is a boolean flag that determines whether the membership should be applied to the entire Amazon Web Services Organization.
         --opt-in-features=:
-            description: Optional element to enable the monitoring and investigation opt-in features for the service.
+            description: A list of optional features to enable for the membership.
             nargs: -1
         --tags=: Optional element for customer configured tags.
     - name: get-case
@@ -114,14 +114,14 @@ commands:
         --file-name=!: Required element for GetCaseAttachmentUploadUrl to identify the file name of the attachment to upload.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
     - name: get-finding-metrics
-      description: Returns finding-lifecycle metrics for a membership over a date range.
+      description: Returns finding-lifecycle metrics for a membership over a specified date range.
       flags:
         --cli-input-json=: Read arguments from the JSON string provided.
         --cli-input-yaml=: Read arguments from the YAML string provided.
-        --end-date=!: The end of the day-aligned UTC window, inclusive.
+        --end-date=!: The end of the date range to retrieve metrics for.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
-        --membership-id=!: The membership ID to retrieve metrics for.
-        --start-date=!: The start of the day-aligned UTC window, inclusive.
+        --membership-id=!: The unique identifier of the membership to retrieve finding-lifecycle metrics for.
+        --start-date=!: The start of the date range to retrieve metrics for.
     - name: get-membership
       description: Returns the attributes of a membership.
       flags:
@@ -165,15 +165,15 @@ commands:
         --page-size=: The size of each page to get in the AWS service call.
         --starting-token=: A token to specify where to start paginating.
     - name: list-investigations
-      description: Investigation performed by an agent for a security incident...
+      description: Lists all investigations associated with cases that the requester has access to.
       flags:
-        --case-id=!: Investigation performed by an agent for a security incident per caseID
+        --case-id=!: Required element that specifies the unique identifier of the case for which to list investigations.
         --cli-input-json=: Read arguments from the JSON string provided.
         --cli-input-yaml=: Read arguments from the YAML string provided.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
         --max-items=: The  total number of items to return in the command's output.
-        --max-results=: Investigation performed by an agent for a security incident request, returning max results
-        --next-token=: Investigation performed by an agent for a security incident request
+        --max-results=: Optional element for ListInvestigations to limit the number of responses.
+        --next-token=: An optional string that, if supplied, must be copied from the output of a previous call to ListInvestigations.
         --page-size=: The size of each page to get in the AWS service call.
         --starting-token=: A token to specify where to start paginating.
     - name: list-memberships
@@ -195,15 +195,15 @@ commands:
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
         --resource-arn=!: Required element for ListTagsForResource to provide the ARN to identify a specific resource.
     - name: send-feedback
-      description: Send feedback based on response investigation action
+      description: Submits feedback about an investigation action or result.
       flags:
-        --case-id=!: Send feedback based on request caseID
+        --case-id=!: Required element that specifies the unique identifier of the case for which to submit feedback.
         --cli-input-json=: Read arguments from the JSON string provided.
         --cli-input-yaml=: Read arguments from the YAML string provided.
-        --comment=: Send feedback based on request comments
+        --comment=: Optional text feedback providing additional context or details about the usefulness rating.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
-        --result-id=!: Send feedback based on request result ID
-        --usefulness=!: Required enum value indicating user assessment of result q.....
+        --result-id=!: The unique identifier of the investigation result or action for which feedback is being provided.
+        --usefulness=!: A rating indicating how useful the investigation result or action was.
       completion:
         flag:
             usefulness:
@@ -233,7 +233,7 @@ commands:
         --actual-incident-start-date=: Optional element for UpdateCase to provide content for the incident start date field.
         --case-id=!: Required element for UpdateCase to identify the case ID for updates.
         --case-metadata=:
-            description: Update the case request with case metadata
+            description: Metadata entries to update for the case.
             nargs: -1
         --cli-input-json=: Read arguments from the JSON string provided.
         --cli-input-yaml=: Read arguments from the YAML string provided.
@@ -313,11 +313,11 @@ commands:
         --membership-accounts-configurations-update=: The `membershipAccountsConfigurationsUpdate` field in the `UpdateMembershipRequest` structure allows you to update the configuration settings for accounts within a membership.
         --membership-id=!: Required element for UpdateMembership to identify the membership to update.
         --membership-name=: Optional element for UpdateMembership to update the membership name.
-        --no-undo-membership-cancellation: The `undoMembershipCancellation` parameter is a boolean flag that indicates whether to reverse a previously requested membership cancellation.
+        --no-undo-membership-cancellation: When set to true, reverses a previous membership cancellation and restores the membership to active status.
         --opt-in-features=:
             description: Optional element for UpdateMembership to enable or disable opt-in features for the service.
             nargs: -1
-        --undo-membership-cancellation: The `undoMembershipCancellation` parameter is a boolean flag that indicates whether to reverse a previously requested membership cancellation.
+        --undo-membership-cancellation: When set to true, reverses a previous membership cancellation and restores the membership to active status.
     - name: update-resolver-type
       description: Updates the resolver type for a case.
       flags:
