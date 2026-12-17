@@ -46,6 +46,7 @@ commands:
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
         --report-type=!: The type of report to generate.
         --service-arn=!: ""
+        --test-run-id=: The identifier of the test run to generate the report for.
       completion:
         flag:
             report-type:
@@ -132,6 +133,51 @@ commands:
             description: The stop conditions for the test.
             nargs: -1
         --test-template-arn=!: The ARN of the test template to configure.
+        --test-template-version=: The version of a custom test template to create the test from.
+    - name: create-test-template
+      description: The `CreateTestTemplate` operation creates a custom test template in AWS Resilience Hub.
+      flags:
+        --actions=!:
+            description: The fault actions that the test template runs.
+            nargs: -1
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time.
+        --description=!: A description of the test template.
+        --evaluation-criteria=!: How AWS Resilience Hub evaluates the runs of tests that you create from this template.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --name=!: The name of the test template.
+        --no-sharing-enabled: Specifies whether you share the test template with your organization.
+        --sharing-enabled: Specifies whether you share the test template with your organization.
+        --tags=: The tags to add to the test template.
+        --test-boundary=!: The scope of the disruption that the test template simulates.
+      completion:
+        flag:
+            evaluation-criteria:
+                - RTO
+                - SUSTAINED_HEALTH
+            test-boundary:
+                - MULTI_REGION
+                - AVAILABILITY_ZONE
+                - REGION
+    - name: create-test-template-version
+      description: Creates a new version of a custom test template.
+      flags:
+        --actions=:
+            description: The fault actions for the new version.
+            nargs: -1
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time.
+        --evaluation-criteria=: How AWS Resilience Hub evaluates the runs of tests that use this version.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --test-template-arn=!: The ARN of the test template to create a version of.
+        --version-description=: A description of the changes in this version.
+      completion:
+        flag:
+            evaluation-criteria:
+                - RTO
+                - SUSTAINED_HEALTH
     - name: create-user-journey
       description: Creates a user journey within a system.
       flags:
@@ -218,6 +264,13 @@ commands:
         --test-sources=!:
             description: The monitoring sources to remove.
             nargs: -1
+    - name: delete-test-template
+      description: Deletes a custom test template and all of its versions.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --test-template-arn=!: The ARN of the test template to delete.
     - name: delete-user-journey
       description: Deletes a user journey.
       flags:
@@ -300,6 +353,7 @@ commands:
         --cli-input-yaml=: Read arguments from the YAML string provided.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
         --test-template-arn=!: The ARN of the test template to retrieve.
+        --test-template-version=: The version of the test template to retrieve.
     - name: get-user-journey
       description: Retrieves a user journey.
       flags:
@@ -757,6 +811,18 @@ commands:
             type:
                 - SUCCESS_CRITERIA
                 - OBSERVABILITY
+    - name: list-test-template-versions
+      description: Lists the versions of a test template.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of results to return in a single call.
+        --next-token=: The token for the next page of results.
+        --page-size=: The size of each page to get in the AWS service call.
+        --starting-token=: A token to specify where to start paginating.
+        --test-template-arn=!: The ARN of the test template to list versions for.
     - name: list-test-templates
       description: Lists the available resilience test templates.
       flags:
@@ -767,7 +833,14 @@ commands:
         --max-results=: ""
         --next-token=: ""
         --page-size=: The size of each page to get in the AWS service call.
+        --source=: Filters the test templates by where they come from.
         --starting-token=: A token to specify where to start paginating.
+      completion:
+        flag:
+            source:
+                - AWS
+                - SELF
+                - CROSS_ACCOUNT
     - name: list-tests
       description: Lists the tests configured for a service.
       flags:
@@ -990,6 +1063,17 @@ commands:
             description: The updated stop conditions for the test.
             nargs: -1
         --test-id=!: The identifier of the test to update.
+        --test-template-version=: The version of the custom test template to pin the test to.
+    - name: update-test-template
+      description: Updates the description and organization sharing of a custom test template.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --description=: The new description of the test template.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --no-sharing-enabled: Specifies whether you share the test template with your organization.
+        --sharing-enabled: Specifies whether you share the test template with your organization.
+        --test-template-arn=!: The Amazon Resource Name (ARN) of the test template to update.
     - name: update-user-journey
       description: Updates an existing user journey.
       flags:

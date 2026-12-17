@@ -1385,9 +1385,9 @@ commands:
 
                 For usage examples, see Pagination in the AWS Command Line Interface User Guide.
     - name: list-cost-allocation-tag-backfill-history
-      description: Retrieves a list of your historical cost allocation tag backfill requests.
+      description: Retrieves a list of your historical cost allocation tag backfill requests, starting with the most recent request.
       documentation:
-        command: Retrieves a list of your historical cost allocation tag backfill requests.
+        command: Retrieves a list of your historical cost allocation tag backfill requests, starting with the most recent request.
         flag:
             cli-input-json: |-
                 Reads arguments from the JSON string provided.
@@ -1426,9 +1426,9 @@ commands:
 
                 For usage examples, see Pagination in the AWS Command Line Interface User Guide.
     - name: list-cost-allocation-tags
-      description: Get a list of cost allocation tags.
+      description: Lists cost allocation tags.
       documentation:
-        command: Get a list of cost allocation tags. All inputs in the API are optional and serve as filters. By default, all cost allocation tags are returned.
+        command: Lists cost allocation tags. All inputs in the API are optional and serve as filters. By default, the operation returns all cost allocation tags.
         flag:
             cli-input-json: |-
                 Reads arguments from the JSON string provided.
@@ -1467,8 +1467,17 @@ commands:
 
                 For usage examples, see Pagination in the AWS Command Line Interface User Guide.
             status: The status of cost allocation tag keys that are returned for this request.
-            tag-keys: The list of cost allocation tag keys that are returned for this request.
-            type: The type of `CostAllocationTag` object that are returned for this request. The `AWSGenerated` type tags are tags that Amazon Web Services defines and applies to support Amazon Web Services resources for cost allocation purposes. The `UserDefined` type tags are tags that you define, create, and apply to resources.
+            tag-keys: The request returns only the cost allocation tag keys in this list. Each key must match exactly, including case and any prefix. List each key only once. Otherwise, the request fails with a `ValidationException`.
+            type: |-
+                The request returns only `CostAllocationTag` objects of this type. The tag type depends on the key:
+
+                AWSGenerated
+
+                The key starts with `aws:`. Amazon Web Services defines and applies these tags to supported Amazon Web Services resources for cost allocation purposes.
+
+                UserDefined
+
+                The key doesn't start with `aws:`.
     - name: list-cost-category-definitions
       description: Returns the name, Amazon Resource Name (ARN), `NumberOfRules` and effective dates of all cost categories defined in the account.
       documentation:
@@ -1497,7 +1506,7 @@ commands:
                 Do not use the NextToken response element directly outside of the AWS CLI.
 
                 For usage examples, see Pagination in the AWS Command Line Interface User Guide.
-            max-results: The number of entries a paginated response contains.
+            max-results: The number of entries a paginated response contains. The default is 100. To get the next page of results, use `NextToken`.
             next-token: The token to retrieve the next set of results. Amazon Web Services provides the token when the response from a previous call has more results than the maximum page size.
             page-size: |-
                 The size of each page to get in the AWS service call.
@@ -1540,7 +1549,7 @@ commands:
                 Do not use the NextToken response element directly outside of the AWS CLI.
 
                 For usage examples, see Pagination in the AWS Command Line Interface User Guide.
-            max-results: The number of entries a paginated response contains.
+            max-results: The number of entries a paginated response contains. The default is 100. To get the next page of results, use `NextToken`.
             next-token: The token to retrieve the next set of results. Amazon Web Services provides the token when the response from a previous call has more results than the maximum page size.
             page-size: |-
                 The size of each page to get in the AWS service call.
@@ -1655,14 +1664,11 @@ commands:
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
     - name: start-cost-allocation-tag-backfill
-      description: Request a cost allocation tag backfill.
+      description: Backfills the activation status (either `active` or `inactive`) of all tag keys from `BackfillFrom` up to the time that you make this request, so that cost data for those months uses each tag key's current status.
       documentation:
-        command: |-
-            Request a cost allocation tag backfill. This will backfill the activation status (either `active` or `inactive`) for all tag keys from `para:BackfillFrom` up to the time this request is made.
-
-            You can request a backfill once every 24 hours.
+        command: Backfills the activation status (either `active` or `inactive`) of all tag keys from `BackfillFrom` up to the time that you make this request, so that cost data for those months uses each tag key's current status. You can request a backfill once every 24 hours, and only when no other backfill is in progress. Otherwise, the request fails with a `BackfillLimitExceededException`.
         flag:
-            backfill-from: The date you want the backfill to start from. The date can only be a first day of the month (a billing start date). Dates can't precede the previous twelve months, or in the future.
+            backfill-from: The date you want the backfill to start from. The date must be the first day of a month at 00:00:00 UTC, for example `2024-02-01T00:00:00Z`. You can choose the current month or any of the previous 12 months. You can't choose a future month.
             cli-input-json: |-
                 Reads arguments from the JSON string provided.
                 The JSON string follows the  format  provided  by --generate-cli-skeleton.
@@ -1833,7 +1839,10 @@ commands:
     - name: update-cost-allocation-tags-status
       description: Updates status for cost allocation tags in bulk, with maximum batch size of 20. If the tag status that's updated is the same as the existing tag status, the request doesn't fail.
       documentation:
-        command: Updates status for cost allocation tags in bulk, with maximum batch size of 20. If the tag status that's updated is the same as the existing tag status, the request doesn't fail. Instead, it doesn't have any effect on the tag status (for example, activating the active tag).
+        command: |-
+            Updates status for cost allocation tags in bulk, with maximum batch size of 20. If the tag status that's updated is the same as the existing tag status, the request doesn't fail. Instead, it doesn't change the tag status (for example, activating the active tag). If some tag keys in the request don't exist, the operation updates the other tag keys and returns an entry in `Errors` for each missing key.
+
+            If none of the tag keys exist, the request fails with a `ValidationException`. Check that the tag keys exist, then try again. If the update would take your account over its quota of active cost allocation tag keys, the request fails with a `ValidationException`. In that case, the request doesn't change the status of any tag key. You can't include the same tag key more than once in a request.
         flag:
             cli-input-json: |-
                 Reads arguments from the JSON string provided.
@@ -1854,7 +1863,7 @@ commands:
     - name: update-cost-category-definition
       description: Updates an existing cost category.
       documentation:
-        command: Updates an existing cost category. Changes made to the cost category rules will be used to categorize the current month’s expenses and future expenses. This won’t change categorization for the previous months.
+        command: Updates an existing cost category. Changes apply from `EffectiveStart`, or from the first day of the current month if you don't specify it. To apply changes to earlier months, set `EffectiveStart` to the first day of a month in the previous 12 months.
         flag:
             cli-input-json: |-
                 Reads arguments from the JSON string provided.

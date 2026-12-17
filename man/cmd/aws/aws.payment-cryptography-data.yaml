@@ -3,16 +3,18 @@ name: payment-cryptography-data
 description: Payment Cryptography Data Plane
 commands:
     - name: decrypt-data
-      description: Decrypts ciphertext data to plaintext using a symmetric (TDES, AES), asymmetric (RSA), or derived (DUKPT or EMV) encryption key scheme.
+      description: Decrypts ciphertext data to plaintext using a symmetric (TDES, AES), asymmetric (RSA), or derived (DUKPT, EMV, or DK (ZKA)) encryption key scheme.
       documentation:
         command: |-
-            Decrypts ciphertext data to plaintext using a symmetric (TDES, AES), asymmetric (RSA), or derived (DUKPT or EMV) encryption key scheme. For more information, see [Decrypt data](https://docs.aws.amazon.com/payment-cryptography/latest/userguide/decrypt-data.html) in the *Amazon Web Services Payment Cryptography User Guide*.
+            Decrypts ciphertext data to plaintext using a symmetric (TDES, AES), asymmetric (RSA), or derived (DUKPT, EMV, or DK (ZKA)) encryption key scheme. For more information, see [Decrypt data](https://docs.aws.amazon.com/payment-cryptography/latest/userguide/decrypt-data.html) in the *Amazon Web Services Payment Cryptography User Guide*.
 
             You can use an decryption key generated within Amazon Web Services Payment Cryptography, or you can import your own decryption key by calling [ImportKey](https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_ImportKey.html). For this operation, the key must have `KeyModesOfUse` set to `Decrypt`. In asymmetric decryption, Amazon Web Services Payment Cryptography decrypts the ciphertext using the private component of the asymmetric encryption key pair. For data encryption outside of Amazon Web Services Payment Cryptography, you can export the public component of the asymmetric key pair by calling [GetPublicCertificate](https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_GetPublicKeyCertificate.html).
 
             This operation also supports dynamic keys, allowing you to pass a dynamic decryption key as a TR-31 WrappedKeyBlock. This can be used when key material is frequently rotated, such as during every card transaction, and there is need to avoid importing short-lived keys into Amazon Web Services Payment Cryptography. To decrypt using dynamic keys, the `keyARN` is the Key Encryption Key (KEK) of the TR-31 wrapped decryption key material. The incoming wrapped key shall have a key purpose of D0 with a mode of use of B or D. For more information, see [Using Dynamic Keys](https://docs.aws.amazon.com/payment-cryptography/latest/userguide/use-cases-acquirers-dynamickeys.html) in the *Amazon Web Services Payment Cryptography User Guide*.
 
             For symmetric and DUKPT decryption, Amazon Web Services Payment Cryptography supports `TDES` and `AES` algorithms. For EMV decryption, Amazon Web Services Payment Cryptography supports `TDES` algorithms. For asymmetric decryption, Amazon Web Services Payment Cryptography supports `RSA`.
+
+            To decrypt using DK (ZKA) session key derivation, you must already have a DK (ZKA) key in your account with `KeyUsage` set to `TR31_11_ZKA_MASTER_KEY`, `KeyAlgorithm` set to `TDES_2KEY`, and `KeyModesOfUse` set to `DeriveKey`.
 
             When you use TDES or TDES DUKPT, the ciphertext data length must be a multiple of 8 bytes. For AES or AES DUKPT, the ciphertext data length must be a multiple of 16 bytes. For RSA, it sould be equal to the key size unless padding is enabled.
 
@@ -49,10 +51,10 @@ commands:
                 When a WrappedKeyBlock is provided, this value will be the identifier to the key wrapping key. Otherwise, it is the key identifier used to perform the operation.
             wrapped-key: The WrappedKeyBlock containing the encryption key for ciphertext decryption.
     - name: encrypt-data
-      description: Encrypts plaintext data to ciphertext using a symmetric (TDES, AES), asymmetric (RSA), or derived (DUKPT or EMV) encryption key scheme.
+      description: Encrypts plaintext data to ciphertext using a symmetric (TDES, AES), asymmetric (RSA), or derived (DUKPT, EMV, or DK (ZKA)) encryption key scheme.
       documentation:
         command: |-
-            Encrypts plaintext data to ciphertext using a symmetric (TDES, AES), asymmetric (RSA), or derived (DUKPT or EMV) encryption key scheme. For more information, see [Encrypt data](https://docs.aws.amazon.com/payment-cryptography/latest/userguide/encrypt-data.html) in the *Amazon Web Services Payment Cryptography User Guide*.
+            Encrypts plaintext data to ciphertext using a symmetric (TDES, AES), asymmetric (RSA), or derived (DUKPT, EMV, or DK (ZKA)) encryption key scheme. For more information, see [Encrypt data](https://docs.aws.amazon.com/payment-cryptography/latest/userguide/encrypt-data.html) in the *Amazon Web Services Payment Cryptography User Guide*.
 
             You can generate an encryption key within Amazon Web Services Payment Cryptography by calling [CreateKey](https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_CreateKey.html). You can import your own encryption key by calling [ImportKey](https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_ImportKey.html).
 
@@ -65,6 +67,8 @@ commands:
             When you use TDES or TDES DUKPT, the plaintext data length must be a multiple of 8 bytes. For AES or AES DUKPT, the plaintext data length must be a multiple of 16 bytes. For RSA, it sould be equal to the key size unless padding is enabled.
 
             To encrypt using DUKPT, you must already have a BDK (Base Derivation Key) key in your account with `KeyModesOfUse` set to `DeriveKey`, or you can generate a new DUKPT key by calling [CreateKey](https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_CreateKey.html). To encrypt using EMV, you must already have an IMK (Issuer Master Key) key in your account with `KeyModesOfUse` set to `DeriveKey`.
+
+            To encrypt using DK (ZKA) session key derivation, you must already have a DK (ZKA) key in your account with `KeyUsage` set to `TR31_11_ZKA_MASTER_KEY`, `KeyAlgorithm` set to `TDES_2KEY`, and `KeyModesOfUse` set to `DeriveKey`.
 
             For information about valid keys for this operation, see [Understanding key attributes](https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-validattributes.html) and [Key types for specific data operations](https://docs.aws.amazon.com/payment-cryptography/latest/userguide/crypto-ops-validkeys-ops.html) in the *Amazon Web Services Payment Cryptography User Guide*.
 
@@ -219,6 +223,8 @@ commands:
 
             You can use this operation to generate a DUPKT, CMAC, HMAC or EMV MAC by setting generation attributes and algorithm to the associated values. The MAC generation encryption key must have valid values for `KeyUsage` such as `TR31_M7_HMAC_KEY` for HMAC generation, and the key must have `KeyModesOfUse` set to `Generate`.
 
+            To generate a MAC using DK (ZKA) session key derivation, you must already have a DK (ZKA) key in your account with `KeyUsage` set to `TR31_11_ZKA_MASTER_KEY`, `KeyAlgorithm` set to `TDES_2KEY`, and `KeyModesOfUse` set to `DeriveKey`.
+
             For information about valid keys for this operation, see [Understanding key attributes](https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-validattributes.html) and [Key types for specific data operations](https://docs.aws.amazon.com/payment-cryptography/latest/userguide/crypto-ops-validkeys-ops.html) in the *Amazon Web Services Payment Cryptography User Guide*.
 
             **Cross-account use**: This operation supports cross-account use when the key has a resource-based policy that grants access. For more information, see [Resource-based policies](https://docs.aws.amazon.com/payment-cryptography/latest/userguide/security_iam_resource-based-policies.html).
@@ -244,7 +250,7 @@ commands:
                 This may  not  be  specified  along with --cli-input-yaml.
             generation-attributes: The attributes and data values to use for MAC generation within Amazon Web Services Payment Cryptography.
             key-identifier: The `keyARN` of the MAC generation encryption key.
-            mac-length: The length of a MAC under generation.
+            mac-length: "The length of a MAC under generation. The unit and valid values depend on the MAC algorithm:\n\n- `ISO9797_ALGORITHM1`, `ISO9797_ALGORITHM3`, and `CMAC` with a TDES key: 8 or 16 hexadecimal characters.\n- `CMAC` with an AES key: 8, 16, or 32 hexadecimal characters.\n- `AS2805_4_1`: 8 hexadecimal characters.\n- `DukptCmac`, `DukptIso9797Algorithm1`, and `DukptIso9797Algorithm3`:\n  \n  - TDES working key: 8 or 16 hexadecimal characters.\n  - AES working key: 8, 16, or 32 hexadecimal characters.\n- `EmvMac`: 4 or 8 bytes.\n- `ZkaGenerate`: 8 or 16 hexadecimal characters.\n- HMAC: this value is currently ignored. The MAC is always the full output of the hash algorithm: 56, 64, 96, or 128 hexadecimal characters for SHA-224, SHA-256, SHA-384, or SHA-512."
             message-data: The data for which a MAC is under generation. This value must be hexBinary.
     - name: generate-mac-emv-pin-change
       description: Generates an issuer script mac for EMV payment cards that use offline PINs as the cardholder verification method (CVM).
@@ -438,11 +444,13 @@ commands:
 
             PIN block translation involves changing a PIN block from one encryption key to another and optionally change its format. PIN block translation occurs entirely within the HSM boundary and PIN data never enters or leaves Amazon Web Services Payment Cryptography in clear text. The encryption key transformation can be from PEK (Pin Encryption Key) to BDK (Base Derivation Key) for DUKPT or from BDK for DUKPT to PEK.
 
-            Amazon Web Services Payment Cryptography also supports use of dynamic keys and ECDH (Elliptic Curve Diffie-Hellman) based key exchange for this operation.
+            Amazon Web Services Payment Cryptography also supports use of dynamic keys, ECDH (Elliptic Curve Diffie-Hellman) based key exchange, and DK (ZKA) PAC session key derivation for this operation.
 
             Dynamic keys allow you to pass a PEK as a TR-31 WrappedKeyBlock. They can be used when key material is frequently rotated, such as during every card transaction, and there is need to avoid importing short-lived keys into Amazon Web Services Payment Cryptography. To translate PIN block using dynamic keys, the `keyARN` is the Key Encryption Key (KEK) of the TR-31 wrapped PEK. The incoming wrapped key shall have a key purpose of P0 with a mode of use of B or D. For more information, see [Using Dynamic Keys](https://docs.aws.amazon.com/payment-cryptography/latest/userguide/use-cases-acquirers-dynamickeys.html) in the *Amazon Web Services Payment Cryptography User Guide*.
 
             Using ECDH key exchange, you can receive cardholder selectable PINs into Amazon Web Services Payment Cryptography. The ECDH derived key protects the incoming PIN block, which is translated to a PEK encrypted PIN block for use within the service. You can also use ECDH for reveal PIN, wherein the service translates the PIN block from PEK to a ECDH derived encryption key. For more information on establishing ECDH derived keys, see the [Creating keys](https://docs.aws.amazon.com/payment-cryptography/latest/userguide/create-keys.html) in the *Amazon Web Services Payment Cryptography User Guide*.
+
+            To translate a PIN block using DK (ZKA), you must already have a DK (ZKA) key in your account with `KeyUsage` set to `TR31_11_ZKA_MASTER_KEY`, `KeyAlgorithm` set to `TDES_2KEY`, and `KeyModesOfUse` set to `DeriveKey`. Only one side of the translation can use a DK (ZKA) key, and the PIN block on that side must use ISO 9564 format 0. You can't use a DK (ZKA) key in a translation that specifies `IncomingAs2805Attributes`.
 
             The allowed combinations of PIN block format translations are guided by PCI. It is important to note that not all encrypted PIN block formats (example, format 1) require PAN (Primary Account Number) as input. And as such, PIN block format that requires PAN (example, formats 0,3,4) cannot be translated to a format (format 1) that does not require a PAN for generation.
 
@@ -476,18 +484,20 @@ commands:
             incoming-as2805-attributes: The attributes and values to use for incoming AS2805 encryption key for PIN block translation.
             incoming-dukpt-attributes: The attributes and values to use for incoming DUKPT encryption key for PIN block translation.
             incoming-key-identifier: |-
-                The `keyARN` of the encryption key under which incoming PIN block data is encrypted. This key type can be PEK or BDK.
+                The `keyARN` of the encryption key under which incoming PIN block data is encrypted. This key type can be PEK, BDK, or DK (ZKA) key.
 
                 For dynamic keys, it is the `keyARN` of KEK of the TR-31 wrapped PEK. For ECDH, it is the `keyARN` of the asymmetric ECC key.
             incoming-translation-attributes: The format of the incoming PIN block data for translation within Amazon Web Services Payment Cryptography.
             incoming-wrapped-key: The WrappedKeyBlock containing the encryption key under which incoming PIN block data is encrypted.
+            incoming-zka-attributes: The attributes and values to use for incoming DK (ZKA) key for PIN block translation. These attributes are required when the incoming key is a DK (ZKA) key, and you can't use them with any other incoming key.
             outgoing-dukpt-attributes: The attributes and values to use for outgoing DUKPT encryption key after PIN block translation.
             outgoing-key-identifier: |-
-                The `keyARN` of the encryption key for encrypting outgoing PIN block data. This key type can be PEK or BDK.
+                The `keyARN` of the encryption key for encrypting outgoing PIN block data. This key type can be PEK, BDK, or DK (ZKA) key.
 
                 For ECDH, it is the `keyARN` of the asymmetric ECC key.
             outgoing-translation-attributes: The format of the outgoing PIN block data after translation by Amazon Web Services Payment Cryptography.
             outgoing-wrapped-key: The WrappedKeyBlock containing the encryption key for encrypting outgoing PIN block data.
+            outgoing-zka-attributes: The attributes and values to use for outgoing DK (ZKA) key after PIN block translation. These attributes are optional, and you can use them only when the outgoing key is a DK (ZKA) key.
     - name: verify-auth-request-cryptogram
       description: Verifies Authorization Request Cryptogram (ARQC) for a EMV chip payment card authorization.
       documentation:
@@ -571,6 +581,8 @@ commands:
 
             You can use this operation to verify MAC for message data authentication such as . In this operation, you must use the same message data, secret encryption key and MAC algorithm that was used to generate MAC. You can use this operation to verify a DUPKT, CMAC, HMAC or EMV MAC by setting generation attributes and algorithm to the associated values.
 
+            To verify a MAC using DK (ZKA) session key derivation, you must already have a DK (ZKA) key in your account with `KeyUsage` set to `TR31_11_ZKA_MASTER_KEY`, `KeyAlgorithm` set to `TDES_2KEY`, and `KeyModesOfUse` set to `DeriveKey`.
+
             For information about valid keys for this operation, see [Understanding key attributes](https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-validattributes.html) and [Key types for specific data operations](https://docs.aws.amazon.com/payment-cryptography/latest/userguide/crypto-ops-validkeys-ops.html) in the *Amazon Web Services Payment Cryptography User Guide*.
 
             **Cross-account use**: This operation supports cross-account use when the key has a resource-based policy that grants access. For more information, see [Resource-based policies](https://docs.aws.amazon.com/payment-cryptography/latest/userguide/security_iam_resource-based-policies.html).
@@ -596,7 +608,7 @@ commands:
                 This may  not  be  specified  along with --cli-input-yaml.
             key-identifier: The `keyARN` of the encryption key that Amazon Web Services Payment Cryptography uses to verify MAC data.
             mac: The MAC being verified.
-            mac-length: The length of the MAC.
+            mac-length: "The length of the MAC. The unit and valid values depend on the MAC algorithm:\n\n- `ISO9797_ALGORITHM1`, `ISO9797_ALGORITHM3`, and `CMAC` with a TDES key: 8 or 16 hexadecimal characters.\n- `CMAC` with an AES key: 8, 16, or 32 hexadecimal characters.\n- `AS2805_4_1`: 8 hexadecimal characters.\n- `DukptCmac`, `DukptIso9797Algorithm1`, and `DukptIso9797Algorithm3`:\n  \n  - TDES working key: 8 or 16 hexadecimal characters.\n  - AES working key: 8, 16, or 32 hexadecimal characters.\n- `EmvMac`: 4 or 8 bytes.\n- `ZkaVerify`: 8 or 16 hexadecimal characters.\n- HMAC: this value is currently ignored. `Mac` must be the full output of the hash algorithm: 56, 64, 96, or 128 hexadecimal characters for SHA-224, SHA-256, SHA-384, or SHA-512.\n\nFor `ISO9797_ALGORITHM1`, `ISO9797_ALGORITHM3`, `CMAC`, and `ZkaVerify`, the number of hexadecimal characters in `Mac` must equal this value."
             message-data: The data on for which MAC is under verification. This value must be hexBinary.
             verification-attributes: The attributes and data values to use for MAC verification within Amazon Web Services Payment Cryptography.
     - name: verify-pin-data
@@ -605,7 +617,7 @@ commands:
         command: |-
             Verifies pin-related data such as PIN and PIN Offset using algorithms including VISA PVV and IBM3624. For more information, see [Verify PIN data](https://docs.aws.amazon.com/payment-cryptography/latest/userguide/verify-pin-data.html) in the *Amazon Web Services Payment Cryptography User Guide*.
 
-            This operation verifies PIN data for user payment card. A card holder PIN data is never transmitted in clear to or from Amazon Web Services Payment Cryptography. This operation uses PIN Verification Key (PVK) for PIN or PIN Offset generation and then encrypts it using PIN Encryption Key (PEK) to create an `EncryptedPinBlock` for transmission from Amazon Web Services Payment Cryptography.
+            A card holder PIN data is never transmitted in clear to or from Amazon Web Services Payment Cryptography. This operation uses a PIN Verification Key (PVK) for PIN or PIN Offset verification and a PIN Encryption Key (PEK) to decrypt the incoming `EncryptedPinBlock`.
 
             For information about valid keys for this operation, see [Understanding key attributes](https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-validattributes.html) and [Key types for specific data operations](https://docs.aws.amazon.com/payment-cryptography/latest/userguide/crypto-ops-validkeys-ops.html) in the *Amazon Web Services Payment Cryptography User Guide*.
 
@@ -641,7 +653,10 @@ commands:
                 The `ISO_Format_0` PIN block format is equivalent to the ANSI X9.8, VISA-1, and ECI-1 PIN block formats. It is similar to a VISA-4 PIN block format. It supports a PIN from 4 to 12 digits in length.
 
                 The `ISO_Format_3` PIN block format is the same as `ISO_Format_0` except that the fill digits are random values from 10 to 15.
-            pin-data-length: The length of PIN being verified.
+            pin-data-length: |-
+                The length of PIN being verified. This value can be from 4 to 12 digits. If you do not specify this parameter, the entire PIN length that is protected by the offset value is validated.
+
+                If you want to validate only a part of the PIN, use the `PinDataLength` parameter. For example, if `PinDataLength` is set to 4 but the actual PIN is 6 digits, only the rightmost 4 digits are validated and 2 digits are not checked. You might do this intentionally if the cardholder PIN is 6 digits but the incoming PIN is only 4 digits, such as when the incoming network or merchant only supports a 4-digit PIN.
             primary-account-number: The Primary Account Number (PAN), a unique identifier for a payment credit or debit card that associates the card with a specific account holder.
             verification-attributes: The attributes and values for PIN data verification.
             verification-key-identifier: The `keyARN` of the PIN verification key.

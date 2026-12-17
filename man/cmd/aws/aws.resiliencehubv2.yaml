@@ -101,6 +101,7 @@ commands:
                 This may  not  be  specified  along with --cli-input-yaml.
             report-type: The type of report to generate.
             service-arn: ""
+            test-run-id: The identifier of the test run to generate the report for. Required when reportType is TESTING, and not supported for other report types.
     - name: create-service
       description: Creates a service.
       documentation:
@@ -233,6 +234,73 @@ commands:
             service-arn: The ARN of the service to create the test for.
             stop-conditions: The stop conditions for the test.
             test-template-arn: The ARN of the test template to configure.
+            test-template-version: The version of a custom test template to create the test from. If you don't specify a version, the test uses the latest version. Member accounts can use only the latest version of a shared test template, and recommended test templates have only version 1.
+    - name: create-test-template
+      description: The `CreateTestTemplate` operation creates a custom test template in AWS Resilience Hub.
+      documentation:
+        command: |-
+            The `CreateTestTemplate` operation creates a custom test template in AWS Resilience Hub. A custom test template defines the fault actions to run, the order to run them in, the test boundary, and the evaluation criteria. You can then create tests for your services from the template. The new template starts at version 1.
+
+            You don't specify a test duration. The maximum duration of a test run is the duration of the longest chain of actions in the template, up to 720 minutes. Each account has a quota of 100 test templates. If you exceed this quota, the operation fails with a `ServiceQuotaExceededException`.
+        flag:
+            actions: The fault actions that the test template runs. A template can have up to 10 actions, including wait actions.
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            client-token: A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If this token matches a previous request, AWS Resilience Hub ignores the request, but doesn't return an error, and returns the test template that the first request created.
+            description: A description of the test template. You must provide a description, and it can't be blank.
+            evaluation-criteria: How AWS Resilience Hub evaluates the runs of tests that you create from this template.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            name: |-
+                The name of the test template. The name must meet the following requirements:
+
+                - Contains 2-60 letters, numbers, hyphens, or underscores, and starts with a letter or number.
+                - Doesn't start with `aws`, in any combination of uppercase and lowercase letters.
+                - Is unique among the test templates in your account and Region.
+
+                You can't change the name after you create the template.
+            sharing-enabled: Specifies whether you share the test template with your organization. To enable sharing, you must be the delegated administrator or the management account of your organization. The default is false.
+            tags: The tags to add to the test template.
+            test-boundary: The scope of the disruption that the test template simulates. You can't change the test boundary after you create the template.
+    - name: create-test-template-version
+      description: Creates a new version of a custom test template.
+      documentation:
+        command: |-
+            Creates a new version of a custom test template. You must specify at least one of `evaluationCriteria`, `actions`, or `versionDescription`. Every request creates a new version, even if it matches the previous version. The new version becomes the latest version of the template, and fields that you don't specify keep their values from the previous latest version.
+
+            Tests that you pinned to an earlier version keep using that version until you update them. You can't create versions of recommended test templates.
+        flag:
+            actions: The fault actions for the new version. When specified, this list replaces all of the actions of the previous version.
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            client-token: A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If this token matches a previous request, AWS Resilience Hub ignores the request, but doesn't return an error.
+            evaluation-criteria: How AWS Resilience Hub evaluates the runs of tests that use this version.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            test-template-arn: The ARN of the test template to create a version of.
+            version-description: A description of the changes in this version.
     - name: create-user-journey
       description: Creates a user journey within a system.
       documentation:
@@ -455,6 +523,27 @@ commands:
             service-arn: The ARN of the service the test belongs to.
             test-id: The identifier of the test to remove sources from.
             test-sources: The monitoring sources to remove.
+    - name: delete-test-template
+      description: Deletes a custom test template and all of its versions.
+      documentation:
+        command: Deletes a custom test template and all of its versions. You can't delete recommended test templates.
+        flag:
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            test-template-arn: The ARN of the test template to delete.
     - name: delete-user-journey
       description: Deletes a user journey.
       documentation:
@@ -691,6 +780,7 @@ commands:
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
             test-template-arn: The ARN of the test template to retrieve.
+            test-template-version: The version of the test template to retrieve. If you don't specify a version, the operation returns the latest version.
     - name: get-user-journey
       description: Retrieves a user journey.
       documentation:
@@ -1801,6 +1891,48 @@ commands:
                 For usage examples, see Pagination in the AWS Command Line Interface User Guide.
             test-id: The identifier of the test to list sources for.
             type: Filter sources by type.
+    - name: list-test-template-versions
+      description: Lists the versions of a test template.
+      documentation:
+        command: Lists the versions of a test template. We recommend using pagination to ensure that the operation returns quickly and successfully.
+        flag:
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            max-items: |-
+                The total number of items to return in the command's output.
+                If the total number of items available is more than the value specified, a NextToken is provided in the command's output.
+                To resume pagination, provide the NextToken value in the starting-token argument of a subsequent  command.
+                Do not use the NextToken response element directly outside of the AWS CLI.
+
+                For usage examples, see Pagination in the AWS Command Line Interface User Guide.
+            max-results: The maximum number of results to return in a single call. The default is 100.
+            next-token: The token for the next page of results.
+            page-size: |-
+                The size of each page to get in the AWS service call.
+                This does not affect the number of items returned in the command's output.
+                Setting a smaller page size results in more calls to the AWS service, retrieving fewer items in each call.
+                This can help prevent the AWS service calls from timing out.
+
+                For usage examples, see Pagination in the AWS Command Line Interface User Guide.
+            starting-token: |-
+                A token to specify where to start paginating.
+                This is the NextToken from a previously truncated response.
+
+                For usage examples, see Pagination in the AWS Command Line Interface User Guide.
+            test-template-arn: The ARN of the test template to list versions for.
     - name: list-test-templates
       description: Lists the available resilience test templates.
       documentation:
@@ -1837,6 +1969,7 @@ commands:
                 This can help prevent the AWS service calls from timing out.
 
                 For usage examples, see Pagination in the AWS Command Line Interface User Guide.
+            source: Filters the test templates by where they come from. If you don't specify a source, the operation returns test templates from all sources.
             starting-token: |-
                 A token to specify where to start paginating.
                 This is the NextToken from a previously truncated response.
@@ -2306,6 +2439,33 @@ commands:
             service-arn: The ARN of the service the test belongs to.
             stop-conditions: The updated stop conditions for the test.
             test-id: The identifier of the test to update.
+            test-template-version: |-
+                The version of the custom test template to pin the test to. The test takes the actions, evaluation criteria, and duration of that version. Member accounts can use only the latest version of a shared test template. You can't change the version of a test that you created from a recommended test template.
+
+                AWS Resilience Hub checks the test boundary and RTO again for the new version. If the version can't be used, the operation fails with the message `Version N can't be used for this test`, followed by the reason.
+    - name: update-test-template
+      description: Updates the description and organization sharing of a custom test template.
+      documentation:
+        command: Updates the description and organization sharing of a custom test template. These settings apply to the template as a whole and don't create a new version. To change the actions or evaluation criteria, use `CreateTestTemplateVersion`.
+        flag:
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            description: The new description of the test template.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            sharing-enabled: Specifies whether you share the test template with your organization. To enable sharing, you must be the delegated administrator or the management account of your organization.
+            test-template-arn: The Amazon Resource Name (ARN) of the test template to update.
     - name: update-user-journey
       description: Updates an existing user journey.
       documentation:

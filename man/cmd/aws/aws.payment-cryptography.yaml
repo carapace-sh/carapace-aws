@@ -132,6 +132,17 @@ commands:
 
             To maintain the single-use principle of cryptographic keys in payments, ECDH derived keys should not be used for multiple purposes, such as a `TR31_P0_PIN_ENCRYPTION_KEY` and `TR31_K1_KEY_BLOCK_PROTECTION_KEY`. When creating ECC key pairs in Amazon Web Services Payment Cryptography you can optionally set the `DeriveKeyUsage` parameter, which defines the key usage bound to the symmetric key that will be derived using the ECC key pair.
 
+            You can use the `CreateKey` operation to generate a `TR31_11_ZKA_MASTER_KEY` key used for session key derivation.
+
+            Set the following parameters:
+
+            - `KeyClass`: `SYMMETRIC_KEY`
+            - `KeyAlgorithm`: `TDES_2KEY`
+            - `KeyModesOfUse`: `DeriveKey`
+            - `KeyUsage`: `TR31_11_ZKA_MASTER_KEY`
+
+            `TDES_2KEY` is the only key algorithm allowed, and `DeriveKey` is the only key mode of use allowed, for this key usage.
+
             **Cross-account use**: This operation can't be used across different Amazon Web Services accounts.
 
             **Related operations:**
@@ -825,6 +836,19 @@ commands:
             - `PrivateKeyIdentifier`: The `KeyArn` of the ECC key pair created within Amazon Web Services Payment Cryptography to derive a shared KEK.
             - `PublicKeyCertificate`: The public key certificate of the receiving ECC key pair in PEM format (base64 encoded) to derive a shared KEK.
             - `CertificateAuthorityPublicKeyIdentifier`: The `keyARN` of the CA that signed the public key certificate of the receiving ECC key pair.
+
+            **To import keys with key usage `TR31_11_ZKA_MASTER_KEY`**
+
+            Using this operation, you can import a `TR31_11_ZKA_MASTER_KEY` key as a `Tr31KeyBlock`, `DiffieHellmanTr31KeyBlock`, `Tr34KeyBlock`, or `KeyCryptogram`. You can use the imported key for session key derivation.
+
+            The key under import must have the following attributes:
+
+            - `KeyClass`: `SYMMETRIC_KEY`
+            - `KeyAlgorithm`: `TDES_2KEY`
+            - `KeyModesOfUse`: `DeriveKey`
+            - `KeyUsage`: `TR31_11_ZKA_MASTER_KEY`
+
+            When you use `KeyCryptogram`, provide these values in `KeyAttributes` for the key under import.
 
             **Cross-account use:** This operation supports cross-account use when the key has a resource-based policy that grants access. For more information, see [Resource-based policies](https://docs.aws.amazon.com/payment-cryptography/latest/userguide/security_iam_resource-based-policies.html).
 
