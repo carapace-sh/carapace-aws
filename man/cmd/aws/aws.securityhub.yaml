@@ -599,7 +599,10 @@ commands:
     - name: create-connector-v2
       description: Grants permission to create a connectorV2 based on input parameters.
       documentation:
-        command: Grants permission to create a connectorV2 based on input parameters.
+        command: |-
+            Grants permission to create a connectorV2 based on input parameters.
+
+            To create an Azure connector, the Security Hub Essentials plan must be enabled for your account. Otherwise, this operation returns an `AccessDeniedException`.
         flag:
             cli-input-json: |-
                 Reads arguments from the JSON string provided.
@@ -1623,11 +1626,23 @@ commands:
             generate-cli-skeleton: |-
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
+            security-hub-plan: |-
+                The Security Hub plan to enable for the account in the current Amazon Web Services Region. Valid values are the following:
+
+                - `SECURITYHUB` - The standard Security Hub plan.
+                - `SECURITYHUB_ESSENTIALS` - The Security Hub Essentials plan, which includes opt-in capabilities you can use, such as network scanning (`NETWORK_SCANNING`), that aren't available with the `SECURITYHUB` plan.
+
+                If you omit this parameter, the default is `SECURITYHUB_ESSENTIALS`.
+
+                If Security Hub is already enabled with a different plan, the request fails with a `ConflictException`. To change the plan of an enabled account, use `UpdateSecurityHubV2`. If an organization policy sets a plan for the account in the current Amazon Web Services Region, the plan that you specify must match it.
             tags: The tags to add to the hub V2 resource when you enable Security Hub.
     - name: generate-recommended-policy-v2
       description: Begins the recommended policy generation to remediate a Security Hub finding.
       documentation:
-        command: Begins the recommended policy generation to remediate a Security Hub finding. `GenerateRecommendedPolicyV2` only supports findings for unused permissions.
+        command: |-
+            Begins the recommended policy generation to remediate a Security Hub finding. `GenerateRecommendedPolicyV2` only supports findings for unused permissions.
+
+            If the Security Hub Essentials plan isn't enabled for your account, or for the account that owns the finding, this operation returns an `AccessDeniedException`.
         flag:
             cli-input-json: |-
                 Reads arguments from the JSON string provided.
@@ -2278,7 +2293,10 @@ commands:
     - name: get-recommended-policy-v2
       description: Retrieves the recommended policy to remediate a Security Hub finding.
       documentation:
-        command: Retrieves the recommended policy to remediate a Security Hub finding. `GetRecommendedPolicyV2` only supports findings for unused permissions.
+        command: |-
+            Retrieves the recommended policy to remediate a Security Hub finding. `GetRecommendedPolicyV2` only supports findings for unused permissions.
+
+            If the Security Hub Essentials plan isn't enabled for your account, or for the account that owns the finding, this operation returns an `AccessDeniedException`.
         flag:
             cli-input-json: |-
                 Reads arguments from the JSON string provided.
@@ -2320,7 +2338,10 @@ commands:
     - name: get-remediations-v2
       description: Retrieves remediation targets for the account, or for all member accounts if the caller is the delegated administrator.
       documentation:
-        command: Retrieves remediation targets for the account, or for all member accounts if the caller is the delegated administrator. Results are sorted by priority, highest first, and are paginated. Use `TargetUid` or `MetadataUid` to scope the request to a single target or finding.
+        command: |-
+            Retrieves remediation targets for the account, or for all member accounts if the caller is the delegated administrator. Results are sorted by priority, highest first, and are paginated. Use `TargetUid` or `MetadataUid` to scope the request to a single target or finding.
+
+            If the Security Hub Essentials plan isn't enabled for your account, this operation returns an `AccessDeniedException`. It also returns an `AccessDeniedException` if you specify a `TargetUid` that belongs to an account without the Essentials plan. If you're the delegated administrator, the results don't include member accounts that don't have the Essentials plan enabled.
         flag:
             cli-input-json: |-
                 Reads arguments from the JSON string provided.
@@ -2372,6 +2393,8 @@ commands:
             You can use the `Scopes` parameter to define the data boundary for the query. Currently, `Scopes` supports `AwsOrganizations`, which lets you aggregate resources from your entire organization or from specific organizational units. Only the delegated administrator account can use `Scopes`.
 
             If you set `GroupByField` to `ResourceSubCategory`, `ResourceInfo.AIDetails.HostResourceType`, or `ResourceInfo.AIDetails.CanonicalId`, you must include a `ResourceCategory` string filter with comparison set to `EQUALS` and value `AI/ML` in the corresponding `ResourceGroupByRule`.
+
+            If the Security Hub Essentials plan isn't enabled for your account, this operation returns an `AccessDeniedException`.
         flag:
             cli-input-json: |-
                 Reads arguments from the JSON string provided.
@@ -2400,7 +2423,10 @@ commands:
     - name: get-resources-trends-v2
       description: Returns resource trend data based on the specified criteria.
       documentation:
-        command: Returns resource trend data based on the specified criteria. This operation helps you analyze patterns and changes in resource compliance over time.
+        command: |-
+            Returns resource trend data based on the specified criteria. This operation helps you analyze patterns and changes in resource compliance over time.
+
+            If the Security Hub Essentials plan isn't enabled for your account, this operation returns an `AccessDeniedException`.
         flag:
             cli-input-json: |-
                 Reads arguments from the JSON string provided.
@@ -2454,6 +2480,8 @@ commands:
             For AI/ML resources, the response includes the `ResourceSubCategory` field. For self-hosted AI resources and their host resources, the response also includes `ResourceInfo` with AI-specific details. Self-hosted AI resources use a `ResourceType` with the `SelfHosted::AI::` prefix, such as `SelfHosted::AI::Model`, `SelfHosted::AI::Agent`, `SelfHosted::AI::InferenceEndpoint`, and `SelfHosted::AI::ExternalEndpoint`.
 
             If you filter by `ResourceSubCategory`, you must also include a `ResourceCategory` string filter with comparison set to `EQUALS` and value `AI/ML` in the same request.
+
+            If the Security Hub Essentials plan isn't enabled for your account, this operation returns an `AccessDeniedException`.
         flag:
             cli-input-json: |-
                 Reads arguments from the JSON string provided.
@@ -2531,6 +2559,8 @@ commands:
             You can use the `Filters` parameter to further refine results based on resource attributes, such as `ResourceType` or `Region`.
 
             This operation returns paginated results. To retrieve additional results, use the `NextToken` value from the previous response.
+
+            If the Security Hub Essentials plan isn't enabled for your account, this operation returns an `AccessDeniedException`.
         flag:
             cli-input-json: |-
                 Reads arguments from the JSON string provided.
@@ -2593,6 +2623,8 @@ commands:
             You can use the `Scopes` parameter to define the data boundary for the query. Currently, `Scopes` supports `AwsOrganizations`. With `AwsOrganizations`, you can aggregate software from your entire organization or from specific organizational units. Only the delegated administrator account can use `Scopes`.
 
             This operation doesn't paginate. Use `MaxStatisticResults` to control how many grouping values are returned.
+
+            If the Security Hub Essentials plan isn't enabled for your account, this operation returns an `AccessDeniedException`.
         flag:
             cli-input-json: |-
                 Reads arguments from the JSON string provided.
@@ -2631,6 +2663,8 @@ commands:
             To list the resources that contain a specific package, use `GetSoftwareResourcesV2`. To get counts of software grouped by a field, use `GetSoftwareStatisticsV2`.
 
             This operation returns paginated results. To retrieve additional results, use the `NextToken` value from the previous response.
+
+            If the Security Hub Essentials plan isn't enabled for your account, this operation returns an `AccessDeniedException`.
         flag:
             cli-input-json: |-
                 Reads arguments from the JSON string provided.
@@ -3022,7 +3056,10 @@ commands:
     - name: list-exposures-by-remediation-v2
       description: Retrieves the exposure findings tied to a specific remediation target.
       documentation:
-        command: Retrieves the exposure findings tied to a specific remediation target. Results are sorted by previous severity, highest first, and are paginated.
+        command: |-
+            Retrieves the exposure findings tied to a specific remediation target. Results are sorted by previous severity, highest first, and are paginated.
+
+            If the Security Hub Essentials plan isn't enabled for your account, or for the account that owns the remediation target, this operation returns an `AccessDeniedException`.
         flag:
             cli-input-json: |-
                 Reads arguments from the JSON string provided.
@@ -3680,7 +3717,10 @@ commands:
     - name: update-connector-v2
       description: Grants permission to update a connectorV2 based on its id and input parameters.
       documentation:
-        command: Grants permission to update a connectorV2 based on its id and input parameters.
+        command: |-
+            Grants permission to update a connectorV2 based on its id and input parameters.
+
+            To update an Azure connector, the Security Hub Essentials plan must be enabled for your account. Otherwise, this operation returns an `AccessDeniedException`.
         flag:
             cli-input-json: |-
                 Reads arguments from the JSON string provided.
@@ -3885,6 +3925,38 @@ commands:
             generate-cli-skeleton: |-
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
+    - name: update-security-hub-v2
+      description: Changes the Security Hub plan for your account in the current Amazon Web Services Region.
+      documentation:
+        command: |-
+            Changes the Security Hub plan for your account in the current Amazon Web Services Region. To change the plan, you must first enable Security Hub by calling `EnableSecurityHubV2`.
+
+            The operation is idempotent: if the account already uses the plan that you specify, no change is made. If another request changes the plan at the same time, the request fails with a `ConflictException`, and you can retry it. After a successful request, `DescribeSecurityHubV2` can take a short time to return the new plan.
+
+            If an organization policy sets a plan for your account in the current Amazon Web Services Region, you must specify that same plan. To use a different plan, update the organization policy.
+
+            Some opt-in features, such as `NETWORK_SCANNING`, are available only with the `SECURITYHUB_ESSENTIALS` plan. When you change the plan to `SECURITYHUB`, Security Hub disables these features first, which requires permission to call the `DisableSecurityHubFeatureV2` operation; if a feature can't be disabled, for example because an organization policy manages it, the request fails with a `ConflictException` and the plan doesn't change.
+        flag:
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            security-hub-plan: |-
+                The Security Hub plan to use for the account in the current Amazon Web Services Region. Valid values are the following:
+
+                - `SECURITYHUB` - The standard Security Hub plan.
+                - `SECURITYHUB_ESSENTIALS` - The Security Hub Essentials plan, which includes opt-in capabilities you can use, such as network scanning (`NETWORK_SCANNING`), that aren't available with the `SECURITYHUB` plan.
     - name: update-standards-control
       description: Used to control whether an individual security standard control is enabled or disabled.
       documentation:

@@ -1,0 +1,423 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+name: coda
+description: AWS IAM CODA
+commands:
+    - name: accept-delegation
+      description: Accepts a delegation that was offered to your account or organization.
+      flags:
+        --acknowledgments=!:
+            description: The acknowledgments that you make when accepting the delegation.
+            nargs: -1
+        --capability-parameters=:
+            description: Per-capability inputs, keyed by capability ARN.
+            nargs: -1
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+        --delegation-arn=!: The ARN of the delegation to accept.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+    - name: accept-delegation-renewal
+      description: Accepts a pending renewal and changes the delegation's expiration to its `ProposedExpiresAt` value.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+        --delegation-arn=!: The ARN of the delegation whose pending renewal to accept.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+    - name: associate-capability-grant
+      description: Associates a capability grant with an access group.
+      flags:
+        --access-group-arn=!: The ARN of the access group to associate the capability grant with.
+        --capability-grant-arn=!: The ARN of the capability grant to associate.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+    - name: cancel-delegation
+      description: Cancels a delegation that you offered.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+        --delegation-arn=!: The ARN of the delegation to cancel.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+    - name: create-access-group
+      description: Creates an access group.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+        --description=: A description of the access group.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --name=!: The name of the access group.
+        --tags=: The tags to attach to the access group.
+    - name: create-capability
+      description: 'Creates a capability: a permission template that you can bundle in a package and delegate.'
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+        --default-role-name=: The default name for the IAM role provisioned in linked accounts.
+        --description=: A description of the capability, shown to the customer in each delegation that includes the capability.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --managed-policy-arns=:
+            description: The ARNs of the Amazon Web Services managed policies to attach to the role.
+            nargs: -1
+        --name=!: The name of the capability.
+        --parameter-definitions=:
+            description: The parameters that the capability accepts.
+            nargs: -1
+        --policy-document=: The inline IAM policy template of the capability.
+        --tags=: The tags to attach to the capability.
+        --type=!: The type of the capability.
+      completion:
+        flag:
+            type:
+                - DELEGATION_AND_ACCESS
+                - DELEGATION_ONLY
+    - name: create-delegation
+      description: Offers a package of capabilities to a customer account, or to an organization or organizational units (OUs) in Organizations.
+      flags:
+        --capability-parameters=:
+            description: Per-capability inputs for the package's capabilities, one entry per capability, keyed by capability ARN.
+            nargs: -1
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+        --default-access-group-arn=!: The ARN of the access group that capability grants are associated with when the delegation is accepted.
+        --description=: A description of the delegation, shown to the customer.
+        --expires-at=!: The date and time when the delegation and its grants expire.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --message=: A message delivered to the customer with the offer.
+        --package-arn=!: The ARN of the package to delegate.
+        --role-tags=: The tags to apply to the IAM roles provisioned in linked accounts.
+        --tags=: The tags to attach to the delegation.
+        --target-name=: A label that you assign to the delegation's target, such as the customer's name.
+        --target=!: 'The customer target: a single account, an entire organization, or specific organizational units (OUs).'
+    - name: create-delegation-renewal
+      description: Proposes a new expiration date for a delegation.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+        --delegation-arn=!: The ARN of the delegation to renew.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --message=: A message delivered to the customer with the renewal proposal.
+        --proposed-expires-at=!: The proposed expiration date and time.
+    - name: create-package
+      description: Creates a package bundling one or more capabilities.
+      flags:
+        --capability-arns=!:
+            description: The ARNs of the capabilities to bundle.
+            nargs: -1
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+        --description=: A description of the package.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --name=!: The name of the package.
+        --tags=: The tags to attach to the package.
+    - name: delete-access-group
+      description: Deletes the specified access group.
+      flags:
+        --access-group-arn=!: The ARN of the access group to delete.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+    - name: delete-capability
+      description: Deletes the specified capability.
+      flags:
+        --capability-arn=!: The ARN of the capability to delete.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+    - name: delete-package
+      description: Deletes the specified package.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --package-arn=!: The ARN of the package to delete.
+    - name: disassociate-capability-grant
+      description: Disassociates a capability grant from an access group.
+      flags:
+        --access-group-arn=!: The ARN of the access group to disassociate the capability grant from.
+        --capability-grant-arn=!: The ARN of the capability grant to disassociate.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+    - name: get-access-group
+      description: Returns the specified access group.
+      flags:
+        --access-group-arn=!: The ARN of the access group to return.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+    - name: get-access-group-policy
+      description: Returns the resource policy of the specified access group.
+      flags:
+        --access-group-arn=!: The ARN of the access group whose resource policy to return.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+    - name: get-capability
+      description: Returns the specified capability.
+      flags:
+        --capability-arn=!: The ARN of the capability to return.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+    - name: get-capability-grant
+      description: Returns the specified capability grant.
+      flags:
+        --capability-grant-arn=!: The ARN of the capability grant to return.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+    - name: get-delegation
+      description: Returns the specified delegation, including the permissions that each capability provisions.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --delegation-arn=!: The ARN of the delegation to return.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+    - name: get-linked-account
+      description: Returns the specified linked account.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --linked-account-arn=!: The ARN of the linked account to return.
+    - name: get-package
+      description: Returns the specified package.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --package-arn=!: The ARN of the package to return.
+    - name: get-settings
+      description: Returns the settings of your service provider account, including the session context mapping.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+    - name: list-access-groups
+      description: Lists your access groups.
+      flags:
+        --capability-grant-arn=:
+            description: A filter that returns only access groups that the specified capability grant is associated with.
+            nargs: -1
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --linked-account-arn=:
+            description: A filter that returns only access groups that have associated grants for the specified linked account.
+            nargs: -1
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of results to return per page.
+        --name=:
+            description: A filter that returns only access groups whose name contains the specified value (case-sensitive).
+            nargs: -1
+        --next-token=: The pagination token returned by a previous request.
+        --page-size=: The size of each page to get in the AWS service call.
+        --starting-token=: A token to specify where to start paginating.
+    - name: list-capabilities
+      description: Lists your capabilities or Amazon Web Services managed capabilities.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of results to return per page.
+        --name=:
+            description: A filter that returns only capabilities whose name contains the specified value (case-sensitive).
+            nargs: -1
+        --next-token=: The pagination token returned by a previous request.
+        --owner-type=!: The ownership scope to list.
+        --page-size=: The size of each page to get in the AWS service call.
+        --starting-token=: A token to specify where to start paginating.
+        --type=:
+            description: A filter that returns only capabilities of the specified type.
+            nargs: -1
+      completion:
+        flag:
+            owner-type:
+                - SERVICE_PROVIDER
+                - AWS_MANAGED
+    - name: list-capability-grants
+      description: Lists your capability grants.
+      flags:
+        --access-group-arn=:
+            description: A filter that returns only grants associated with the specified access group.
+            nargs: -1
+        --capability-arn=:
+            description: A filter on the capability of the grants.
+            nargs: -1
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --delegation-arn=:
+            description: A filter that returns only grants produced by the specified delegation.
+            nargs: -1
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --linked-account-arn=:
+            description: A filter that returns only grants for the specified linked account.
+            nargs: -1
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of results to return per page.
+        --next-token=: The pagination token returned by a previous request.
+        --page-size=: The size of each page to get in the AWS service call.
+        --starting-token=: A token to specify where to start paginating.
+        --status=:
+            description: A filter that returns only grants with the specified status.
+            nargs: -1
+        --type=:
+            description: A filter that returns only grants of the specified type.
+            nargs: -1
+    - name: list-delegations
+      description: Lists the delegations that you offered (`OUTGOING`) or that target your account (`INCOMING`).
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --direction=: The direction of the listing.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of results to return per page.
+        --next-token=: The pagination token returned by a previous request.
+        --page-size=: The size of each page to get in the AWS service call.
+        --renewal-status=:
+            description: A filter that returns only delegations with the specified renewal status.
+            nargs: -1
+        --starting-token=: A token to specify where to start paginating.
+        --status=:
+            description: A filter that returns only delegations with the specified status.
+            nargs: -1
+        --target-account-id=:
+            description: A filter that returns only delegations that target the specified Amazon Web Services account.
+            nargs: -1
+      completion:
+        flag:
+            direction:
+                - INCOMING
+                - OUTGOING
+    - name: list-linked-accounts
+      description: Lists your linked accounts, which are the accounts that you have capability grants for.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --display-name=:
+            description: A filter that returns only linked accounts whose display name contains the specified value (case-sensitive).
+            nargs: -1
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of results to return per page.
+        --next-token=: The pagination token returned by a previous request.
+        --page-size=: The size of each page to get in the AWS service call.
+        --starting-token=: A token to specify where to start paginating.
+    - name: list-packages
+      description: Lists your packages.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of results to return per page.
+        --name=:
+            description: A filter that returns only packages whose name contains the specified value (case-sensitive).
+            nargs: -1
+        --next-token=: The pagination token returned by a previous request.
+        --page-size=: The size of each page to get in the AWS service call.
+        --starting-token=: A token to specify where to start paginating.
+    - name: list-tags-for-resource
+      description: Lists the tags attached to the specified resource.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --resource-arn=!: The ARN of the resource whose tags to return.
+    - name: put-access-group-policy
+      description: Sets the resource policy of the specified access group.
+      flags:
+        --access-group-arn=!: The ARN of the access group whose resource policy to set.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --policy-document=!: The resource policy to set, in JSON format.
+    - name: reject-delegation
+      description: Rejects a delegation that was offered to your account or organization.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+        --delegation-arn=!: The ARN of the delegation to reject.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --status-reason=: The reason for rejecting the delegation.
+    - name: reject-delegation-renewal
+      description: Rejects a pending renewal.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+        --delegation-arn=!: The ARN of the delegation whose pending renewal to reject.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --status-reason=: The reason for rejecting the renewal.
+    - name: revoke-delegation
+      description: Revokes a delegation.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+        --delegation-arn=!: The ARN of the delegation to revoke.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --status-reason=: The reason for revoking the delegation.
+    - name: tag-resource
+      description: Adds or overwrites tags on the specified resource.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --resource-arn=!: The ARN of the resource to tag.
+        --tags=!: The tags to add.
+    - name: untag-resource
+      description: Removes the specified tags from the specified resource.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --resource-arn=!: The ARN of the resource to untag.
+        --tag-keys=!:
+            description: The keys of the tags to remove from the resource.
+            nargs: -1
+    - name: update-access-group
+      description: Updates the name or description of the specified access group.
+      flags:
+        --access-group-arn=!: The ARN of the access group to update.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+        --description=: The new description of the access group.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --name=: The new name of the access group.
+    - name: update-linked-account
+      description: Updates the display name of the specified linked account.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+        --display-name=: The new display name of the linked account.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --linked-account-arn=!: The ARN of the linked account to update.
+    - name: update-settings
+      description: Replaces the session context mapping of your service provider account.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --session-context-mapping=!: The new session context mapping.

@@ -93,6 +93,8 @@ func init() {
 		"cloudtrail":                          "AWS CloudTrail",
 		"cloudwatch":                          "Amazon CloudWatch",
 		"cloudwatchomni":                      "CloudWatch Omni",
+		"coda-access":                         "AWS IAM CODA Access",
+		"coda":                                "AWS IAM CODA",
 		"codeartifact":                        "CodeArtifact",
 		"codebuild":                           "AWS CodeBuild",
 		"codecatalyst":                        "Amazon CodeCatalyst",
