@@ -11797,6 +11797,22 @@ commands:
                 The provisioned IOPS value must follow the requirements for your database engine. For more information, see [Amazon RDS Provisioned IOPS storage](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_Storage.html#USER_PIOPS) in the *Amazon RDS User Guide.*
 
                 Constraints: Must be an integer greater than 1000.
+            kms-key-id: |-
+                The Amazon Web Services KMS key identifier to use to encrypt the restored DB instance.
+
+                The Amazon Web Services KMS key identifier is the key ARN, key ID, alias ARN, or alias name for the KMS key. To use a KMS key in a different Amazon Web Services account, specify the key ARN or alias ARN.
+
+                If you specify a value for the `KmsKeyId` parameter, Amazon RDS encrypts the restored DB instance with the specified KMS key. You can use this parameter to do the following:
+
+                - Encrypt a DB instance that you restore from an unencrypted DB snapshot.
+                - Re-encrypt the restored DB instance with a different KMS key from the one that encrypts the DB snapshot.
+
+                If you don't specify a value for the `KmsKeyId` parameter, the following occurs:
+
+                - If the DB snapshot in `DBSnapshotIdentifier` is encrypted, then Amazon RDS encrypts the restored DB instance with the KMS key that was used to encrypt the DB snapshot.
+                - If the DB snapshot in `DBSnapshotIdentifier` isn't encrypted, then the restored DB instance isn't encrypted.
+
+                If you restore from an encrypted DB snapshot that's shared from another Amazon Web Services account, then you must specify a value for this parameter.
             license-model: |-
                 License model information for the restored DB instance.
 
@@ -12468,6 +12484,20 @@ commands:
                 Constraints:
 
                 - Must be an integer greater than 1000.
+            kms-key-id: |-
+                The Amazon Web Services KMS key identifier to use to encrypt the restored DB instance.
+
+                The Amazon Web Services KMS key identifier is the key ARN, key ID, alias ARN, or alias name for the KMS key.
+
+                If you specify a value for the `KmsKeyId` parameter, Amazon RDS encrypts the restored DB instance with the specified KMS key. You can use this parameter to do the following:
+
+                - Encrypt a DB instance that you restore from an unencrypted source DB instance or automated backup.
+                - Re-encrypt the restored DB instance with a different KMS key from the one that encrypts the source DB instance or automated backup.
+
+                If you don't specify a value for the `KmsKeyId` parameter, the following occurs:
+
+                - If the source DB instance in `SourceDBInstanceIdentifier` is encrypted, then Amazon RDS encrypts the restored DB instance with the KMS key that was used to encrypt the source DB instance.
+                - If the source DB instance in `SourceDBInstanceIdentifier` isn't encrypted, then the restored DB instance isn't encrypted.
             license-model: |-
                 The license model information for the restored DB instance.
 
@@ -13090,6 +13120,274 @@ commands:
     - name: wait
       description: Wait  until  a particular condition is satisfied.
       commands:
+        - name: branch-available
+          description: Describes branches.
+          documentation:
+            command: |-
+                Describes branches. You can describe one branch, the branches of a DB cluster, or all of your branches in the Amazon Web Services Region.
+
+                Results are paginated. If more results are available, the response includes a `Marker`. To get the next page, call `DescribeBranches` again with that `Marker`.
+            flag:
+                branch-name: |-
+                    The branch to describe. If you specify it, the response includes only that branch.
+
+                    Specify either the Amazon Resource Name (ARN) of the branch, or the name of the branch together with `DBClusterIdentifier`.
+
+                    The following constraints apply to this parameter:
+
+                    - A branch name must contain from 1 to 63 alphanumeric characters or hyphens, and start with a letter.
+                    - A branch ARN must be the ARN of a branch in your Amazon Web Services account and Amazon Web Services Region.
+                cli-input-json: |-
+                    Reads arguments from the JSON string provided.
+                    The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                    If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                    It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                    This may  not  be  specified  along with --cli-input-yaml.
+                cli-input-yaml: |-
+                    Reads arguments from the JSON string provided.
+                    The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                    If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                    It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                    This may  not  be  specified  along with --cli-input-yaml.
+                db-cluster-identifier: |-
+                    The name or Amazon Resource Name (ARN) of a root DB cluster. If you specify it, the response includes only branches of that DB cluster.
+
+                    Constraints: A DB cluster ARN must be the ARN of a DB cluster in your Amazon Web Services account and Amazon Web Services Region.
+                filters: |-
+                    A filter that specifies one or more branches to describe.
+
+                    Supported Filters:
+
+                    - `root-db-cluster-identifier` – Accepts DB cluster names and DB cluster Amazon Resource Names (ARNs). The results list only includes branches of these DB clusters.
+                    - `source-branch` – Accepts branch names and branch ARNs. The results list only includes branches created from these branches.
+                    - `status` – Accepts branch statuses. The results list only includes branches with these statuses. For the valid values, see `Status` in `Branch`.
+
+                    Each filter accepts up to 100 values.
+                generate-cli-skeleton: |-
+                    If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                    This may  not  be  specified  along with --cli-input-yaml.
+                marker: An optional pagination token from a previous `DescribeBranches` response. If you specify it, the response includes only records beyond the marker, up to the value that you specify in `MaxRecords`.
+                max-items: |-
+                    The total number of items to return in the command's output.
+                    If the total number of items available is more than the value specified, a NextToken is provided in the command's output.
+                    To resume pagination, provide the NextToken value in the starting-token argument of a subsequent  command.
+                    Do not use the NextToken response element directly outside of the AWS CLI.
+
+                    For usage examples, see Pagination in the AWS Command Line Interface User Guide.
+                max-records: |-
+                    The maximum number of records to include in the response. If more records exist than the `MaxRecords` value that you specify, the response includes a pagination token called a marker that you can use to retrieve the remaining results.
+
+                    Default: 100
+
+                    Constraints: Minimum 20, maximum 100
+                page-size: |-
+                    The size of each page to get in the AWS service call.
+                    This does not affect the number of items returned in the command's output.
+                    Setting a smaller page size results in more calls to the AWS service, retrieving fewer items in each call.
+                    This can help prevent the AWS service calls from timing out.
+
+                    For usage examples, see Pagination in the AWS Command Line Interface User Guide.
+                starting-token: |-
+                    A token to specify where to start paginating.
+                    This is the NextToken from a previously truncated response.
+
+                    For usage examples, see Pagination in the AWS Command Line Interface User Guide.
+        - name: branch-deleted
+          description: Describes branches.
+          documentation:
+            command: |-
+                Describes branches. You can describe one branch, the branches of a DB cluster, or all of your branches in the Amazon Web Services Region.
+
+                Results are paginated. If more results are available, the response includes a `Marker`. To get the next page, call `DescribeBranches` again with that `Marker`.
+            flag:
+                branch-name: |-
+                    The branch to describe. If you specify it, the response includes only that branch.
+
+                    Specify either the Amazon Resource Name (ARN) of the branch, or the name of the branch together with `DBClusterIdentifier`.
+
+                    The following constraints apply to this parameter:
+
+                    - A branch name must contain from 1 to 63 alphanumeric characters or hyphens, and start with a letter.
+                    - A branch ARN must be the ARN of a branch in your Amazon Web Services account and Amazon Web Services Region.
+                cli-input-json: |-
+                    Reads arguments from the JSON string provided.
+                    The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                    If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                    It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                    This may  not  be  specified  along with --cli-input-yaml.
+                cli-input-yaml: |-
+                    Reads arguments from the JSON string provided.
+                    The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                    If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                    It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                    This may  not  be  specified  along with --cli-input-yaml.
+                db-cluster-identifier: |-
+                    The name or Amazon Resource Name (ARN) of a root DB cluster. If you specify it, the response includes only branches of that DB cluster.
+
+                    Constraints: A DB cluster ARN must be the ARN of a DB cluster in your Amazon Web Services account and Amazon Web Services Region.
+                filters: |-
+                    A filter that specifies one or more branches to describe.
+
+                    Supported Filters:
+
+                    - `root-db-cluster-identifier` – Accepts DB cluster names and DB cluster Amazon Resource Names (ARNs). The results list only includes branches of these DB clusters.
+                    - `source-branch` – Accepts branch names and branch ARNs. The results list only includes branches created from these branches.
+                    - `status` – Accepts branch statuses. The results list only includes branches with these statuses. For the valid values, see `Status` in `Branch`.
+
+                    Each filter accepts up to 100 values.
+                generate-cli-skeleton: |-
+                    If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                    This may  not  be  specified  along with --cli-input-yaml.
+                marker: An optional pagination token from a previous `DescribeBranches` response. If you specify it, the response includes only records beyond the marker, up to the value that you specify in `MaxRecords`.
+                max-items: |-
+                    The total number of items to return in the command's output.
+                    If the total number of items available is more than the value specified, a NextToken is provided in the command's output.
+                    To resume pagination, provide the NextToken value in the starting-token argument of a subsequent  command.
+                    Do not use the NextToken response element directly outside of the AWS CLI.
+
+                    For usage examples, see Pagination in the AWS Command Line Interface User Guide.
+                max-records: |-
+                    The maximum number of records to include in the response. If more records exist than the `MaxRecords` value that you specify, the response includes a pagination token called a marker that you can use to retrieve the remaining results.
+
+                    Default: 100
+
+                    Constraints: Minimum 20, maximum 100
+                page-size: |-
+                    The size of each page to get in the AWS service call.
+                    This does not affect the number of items returned in the command's output.
+                    Setting a smaller page size results in more calls to the AWS service, retrieving fewer items in each call.
+                    This can help prevent the AWS service calls from timing out.
+
+                    For usage examples, see Pagination in the AWS Command Line Interface User Guide.
+                starting-token: |-
+                    A token to specify where to start paginating.
+                    This is the NextToken from a previously truncated response.
+
+                    For usage examples, see Pagination in the AWS Command Line Interface User Guide.
+        - name: data-group-active
+          description: Returns information about data groups.
+          documentation:
+            command: Returns information about data groups.
+            flag:
+                cli-input-json: |-
+                    Reads arguments from the JSON string provided.
+                    The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                    If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                    It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                    This may  not  be  specified  along with --cli-input-yaml.
+                cli-input-yaml: |-
+                    Reads arguments from the JSON string provided.
+                    The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                    If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                    It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                    This may  not  be  specified  along with --cli-input-yaml.
+                data-group-identifier: |-
+                    The data group to describe. If you specify this parameter, Amazon RDS returns only information about that data group. You can specify:
+
+                    - The data group identifier.
+                    - The data group ARN.
+                db-cluster-identifier: The identifier of a DB cluster. If you specify this parameter, Amazon RDS returns only the data groups in that DB cluster.
+                filters: |-
+                    A filter that specifies one or more data groups to describe.
+
+                    Supported Filters:
+
+                    - `datagroup-id` – Accepts data group identifiers. The results list only includes information about the data groups identified by these identifiers.
+                    - `datagroup-name` – Accepts data group names. The results list only includes information about the data groups with these names.
+                    - `db-cluster-id` – Accepts DB cluster identifiers and DB cluster Amazon Resource Names (ARNs). The results list only includes information about the data groups in the DB clusters identified by these ARNs or identifiers.
+                    - `target-db-cluster-id` – Accepts DB cluster identifiers and DB cluster ARNs. The results list only includes information about the data groups that are being moved to the DB clusters identified by these ARNs or identifiers.
+                    - `datagroup-status` – Accepts data group statuses. The results list only includes information about the data groups with these statuses.
+                generate-cli-skeleton: |-
+                    If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                    This may  not  be  specified  along with --cli-input-yaml.
+                marker: An optional pagination token provided by a previous `DescribeDataGroups` request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by `MaxRecords`.
+                max-items: |-
+                    The total number of items to return in the command's output.
+                    If the total number of items available is more than the value specified, a NextToken is provided in the command's output.
+                    To resume pagination, provide the NextToken value in the starting-token argument of a subsequent  command.
+                    Do not use the NextToken response element directly outside of the AWS CLI.
+
+                    For usage examples, see Pagination in the AWS Command Line Interface User Guide.
+                max-records: |-
+                    The maximum number of records to include in the response. If more records exist than the specified `MaxRecords` value, the response includes a pagination token called a marker that you can use to retrieve the remaining results.
+
+                    Default: 100
+
+                    Constraints: Minimum 20, maximum 100.
+                page-size: |-
+                    The size of each page to get in the AWS service call.
+                    This does not affect the number of items returned in the command's output.
+                    Setting a smaller page size results in more calls to the AWS service, retrieving fewer items in each call.
+                    This can help prevent the AWS service calls from timing out.
+
+                    For usage examples, see Pagination in the AWS Command Line Interface User Guide.
+                starting-token: |-
+                    A token to specify where to start paginating.
+                    This is the NextToken from a previously truncated response.
+
+                    For usage examples, see Pagination in the AWS Command Line Interface User Guide.
+        - name: data-group-deleted
+          description: Returns information about data groups.
+          documentation:
+            command: Returns information about data groups.
+            flag:
+                cli-input-json: |-
+                    Reads arguments from the JSON string provided.
+                    The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                    If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                    It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                    This may  not  be  specified  along with --cli-input-yaml.
+                cli-input-yaml: |-
+                    Reads arguments from the JSON string provided.
+                    The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                    If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                    It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                    This may  not  be  specified  along with --cli-input-yaml.
+                data-group-identifier: |-
+                    The data group to describe. If you specify this parameter, Amazon RDS returns only information about that data group. You can specify:
+
+                    - The data group identifier.
+                    - The data group ARN.
+                db-cluster-identifier: The identifier of a DB cluster. If you specify this parameter, Amazon RDS returns only the data groups in that DB cluster.
+                filters: |-
+                    A filter that specifies one or more data groups to describe.
+
+                    Supported Filters:
+
+                    - `datagroup-id` – Accepts data group identifiers. The results list only includes information about the data groups identified by these identifiers.
+                    - `datagroup-name` – Accepts data group names. The results list only includes information about the data groups with these names.
+                    - `db-cluster-id` – Accepts DB cluster identifiers and DB cluster Amazon Resource Names (ARNs). The results list only includes information about the data groups in the DB clusters identified by these ARNs or identifiers.
+                    - `target-db-cluster-id` – Accepts DB cluster identifiers and DB cluster ARNs. The results list only includes information about the data groups that are being moved to the DB clusters identified by these ARNs or identifiers.
+                    - `datagroup-status` – Accepts data group statuses. The results list only includes information about the data groups with these statuses.
+                generate-cli-skeleton: |-
+                    If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                    This may  not  be  specified  along with --cli-input-yaml.
+                marker: An optional pagination token provided by a previous `DescribeDataGroups` request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by `MaxRecords`.
+                max-items: |-
+                    The total number of items to return in the command's output.
+                    If the total number of items available is more than the value specified, a NextToken is provided in the command's output.
+                    To resume pagination, provide the NextToken value in the starting-token argument of a subsequent  command.
+                    Do not use the NextToken response element directly outside of the AWS CLI.
+
+                    For usage examples, see Pagination in the AWS Command Line Interface User Guide.
+                max-records: |-
+                    The maximum number of records to include in the response. If more records exist than the specified `MaxRecords` value, the response includes a pagination token called a marker that you can use to retrieve the remaining results.
+
+                    Default: 100
+
+                    Constraints: Minimum 20, maximum 100.
+                page-size: |-
+                    The size of each page to get in the AWS service call.
+                    This does not affect the number of items returned in the command's output.
+                    Setting a smaller page size results in more calls to the AWS service, retrieving fewer items in each call.
+                    This can help prevent the AWS service calls from timing out.
+
+                    For usage examples, see Pagination in the AWS Command Line Interface User Guide.
+                starting-token: |-
+                    A token to specify where to start paginating.
+                    This is the NextToken from a previously truncated response.
+
+                    For usage examples, see Pagination in the AWS Command Line Interface User Guide.
         - name: db-cluster-available
           description: Describes existing Amazon Aurora DB clusters and Multi-AZ DB clusters.
           documentation:
