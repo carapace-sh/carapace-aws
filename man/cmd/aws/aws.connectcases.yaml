@@ -156,7 +156,7 @@ commands:
                 If you retry a request with the same client token, the service returns the original response instead of processing the request again. If you reuse a client token with different request parameters, the request fails with a `ConflictException`.
             customer-id: The ARN of the customer profile to associate with all cases in the request.
             domain-id: The unique identifier of the Cases domain.
-            fields: An array of objects, each with a `fieldIdentifier` and a `value`. You can identify each field by its ID or by its name; identifying a field by name is supported only in `BatchUpdateCase`. The same field values are applied to every case in the request. This field must be present, but can be an empty list when you provide the top-level `title`, `status`, or `customerId` parameters. Do not include `title`, `status`, or `customerId` in this list; set those values only through their top-level parameters. Duplicating them in `fields` results in a validation error.
+            fields: An array of objects, each with a `fieldIdentifier` and a `value`. You can identify each field by its ID or by its name. The same field values are applied to every case in the request. This field must be present, but can be an empty list when you provide the top-level `title`, `status`, or `customerId` parameters. Do not include `title`, `status`, or `customerId` in this list; set those values only through their top-level parameters. Duplicating them in `fields` results in a validation error.
             generate-cli-skeleton: |-
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
@@ -171,11 +171,13 @@ commands:
 
             Creates a case in the specified Cases domain. Case system and custom fields are taken as an array id/value pairs with a declared data types.
 
+            You can also set the title, status, and customer profile of the case through the top-level `title`, `status`, and `customerId` parameters. Don't set the same value both at the top level and in `fields`.
+
             When creating a case from a template that has tag propagation configurations, the specified tags are automatically applied to the case.
 
             The following field is always required when creating a case:
 
-            - `title`
+            - `title` - Provide it in `fields` or through the top-level `title` parameter.
 
             The following field may be required depending on the template configuration:
 
@@ -194,14 +196,18 @@ commands:
                 It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
             client-token: A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see [Making retries safe with idempotent APIs](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/).
+            customer-id: The ARN of the customer profile to associate with the case. You can set it here or as the `customer_id` field in `fields`, but not both.
             domain-id: The unique identifier of the Cases domain.
-            fields: An array of objects with field ID (matching ListFields/DescribeField) and value union data.
+            fields: An array of objects with field ID (matching ListFields/DescribeField) and value union data. You can identify a field by its name instead of its ID. You can omit this list when the top-level `title`, `status`, and `customerId` parameters provide all the values that you set.
             generate-cli-skeleton: |-
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
             performed-by: ""
+            status: The status of the case. You can set the status here or as the `status` field in `fields`, but not both.
             tags: A map of key-value pairs that represent tags on a resource. Tags are used to organize, track, or control access for this resource.
-            template-id: A unique identifier of a template.
+            template-id: A unique identifier of a template. Provide `templateId` or `templateName`, not both.
+            template-name: The name of the template. You can provide `templateName` instead of `templateId`.
+            title: The title of the case. You can set the title here or as the `title` field in `fields`, but not both.
     - name: create-case-rule
       description: Creates a new case rule.
       documentation:
@@ -310,9 +316,7 @@ commands:
         command: |-
             Creates a related item (comments, tasks, and contacts) and associates it with a case.
 
-            There's a quota for the number of fields allowed in a Custom type related item. See [Connect Customer Cases quotas](https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-service-limits.html#cases-quotas).
-
-            There's a quota for the number of SLAs that can be attached to a case. See [Connect Customer Cases quotas](https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-service-limits.html#cases-quotas).
+            There are quotas for the number of fields that you can add to a Custom type related item and for the number of service level agreements (SLAs) that you can attach to a case. See [Connect Customer Cases quotas](https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-service-limits.html#cases-quotas).
 
             **Use cases**
 
@@ -352,6 +356,7 @@ commands:
             generate-cli-skeleton: |-
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
+            identifier-type: Specifies how to read `caseId`. To identify the case by its reference ID, set this to `NAME`. The default is `ID`.
             performed-by: Represents the creator of the related item.
             type: The type of a related item.
     - name: create-template
@@ -424,6 +429,7 @@ commands:
             generate-cli-skeleton: |-
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
+            identifier-type: Specifies how to read `caseId`. To identify the case by its reference ID, set this to `NAME`. The default is `ID`.
     - name: delete-case-rule
       description: Deletes a case rule.
       documentation:
@@ -446,6 +452,7 @@ commands:
             generate-cli-skeleton: |-
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
+            identifier-type: Specifies how to read `caseRuleId`. To identify the case rule by its name, set this to `NAME`. The default is `ID`.
     - name: delete-domain
       description: Deletes a Cases domain.
       documentation:
@@ -508,6 +515,7 @@ commands:
             generate-cli-skeleton: |-
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
+            identifier-type: Specifies how to read `fieldId`. To identify the field by its name, set this to `NAME`. The default is `ID`.
     - name: delete-layout
       description: Deletes a layout from a Cases template.
       documentation:
@@ -536,6 +544,7 @@ commands:
             generate-cli-skeleton: |-
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
+            identifier-type: Specifies how to read `layoutId`. To identify the layout by its name, set this to `NAME`. The default is `ID`.
             layout-id: The unique identifier of the layout.
     - name: delete-related-item
       description: Deletes the related item resource under a case.
@@ -564,6 +573,7 @@ commands:
             generate-cli-skeleton: |-
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
+            identifier-type: Specifies how to read `caseId`. To identify the case by its reference ID, set this to `NAME`. The default is `ID`.
             related-item-id: A unique identifier of a related item.
     - name: delete-template
       description: Deletes a Cases template.
@@ -594,11 +604,15 @@ commands:
             generate-cli-skeleton: |-
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
+            identifier-type: Specifies how to read `templateId`. To identify the template by its name, set this to `NAME`. The default is `ID`.
             template-id: A unique identifier of a template.
     - name: get-case
       description: Returns information about a specific case if it exists.
       documentation:
-        command: Returns information about a specific case if it exists.
+        command: |-
+            Returns information about a specific case if it exists.
+
+            To return all fields on the case, omit `fields` or provide an empty list. For a case with many fields, the response can be large. If you need only some fields, list them in `fields`.
         flag:
             case-id: A unique identifier of the case.
             cli-input-json: |-
@@ -614,10 +628,11 @@ commands:
                 It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
             domain-id: The unique identifier of the Cases domain.
-            fields: A list of unique field identifiers.
+            fields: A list of unique field identifiers. To return all fields on the case, omit this list or provide an empty list. To return all fields, you must have permission to access every field on the case.
             generate-cli-skeleton: |-
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
+            identifier-type: Specifies how to read `caseId`. To identify the case by its reference ID, set this to `NAME`. The default is `ID`.
             next-token: The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.
     - name: get-case-audit-events
       description: Returns the audit history about a specific case if it exists.
@@ -706,6 +721,7 @@ commands:
             generate-cli-skeleton: |-
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
+            identifier-type: Specifies how to read `layoutId`. To identify the layout by its name, set this to `NAME`. The default is `ID`.
             layout-id: The unique identifier of the layout.
     - name: get-merge-cases-status
       description: Returns the merge status of a case.
@@ -765,6 +781,7 @@ commands:
             generate-cli-skeleton: |-
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
+            identifier-type: Specifies how to read `templateId`. To identify the template by its name, set this to `NAME`. The default is `ID`.
             template-id: A unique identifier of a template.
     - name: list-case-rules
       description: Lists all case rules in a Cases domain.
@@ -1135,6 +1152,7 @@ commands:
             generate-cli-skeleton: |-
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
+            identifier-type: Specifies how to read `caseId`. To identify the case by its reference ID, set this to `NAME`. The default is `ID`.
             max-items: |-
                 The total number of items to return in the command's output.
                 If the total number of items available is more than the value specified, a NextToken is provided in the command's output.
@@ -1271,6 +1289,8 @@ commands:
 
             Updates the values of fields on a case. Fields to be updated are received as an array of id/value pairs identical to the `CreateCase` input.
 
+            You can also update the title, status, and customer profile of the case through the top-level `title`, `status`, and `customerId` parameters. Don't set the same value both at the top level and in `fields`.
+
             If the case is the secondary case of a merge that is running, the request fails with a `ConflictException`. For more information, see [StartMergeCases](https://docs.aws.amazon.com/connect/latest/APIReference/API_connect-cases_StartMergeCases.html).
 
             If the action is successful, the service sends back an HTTP 200 response with an empty HTTP body.
@@ -1288,12 +1308,16 @@ commands:
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
                 It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
+            customer-id: The ARN of the customer profile to associate with the case. You can set it here or as the `customer_id` field in `fields`, but not both.
             domain-id: The unique identifier of the Cases domain.
-            fields: An array of objects with `fieldId` (matching ListFields/DescribeField) and value union data, structured identical to `CreateCase`.
+            fields: An array of objects with `fieldId` (matching ListFields/DescribeField) and value union data, structured identical to `CreateCase`. You can omit this list when you update only the top-level `title`, `status`, or `customerId` parameters.
             generate-cli-skeleton: |-
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
+            identifier-type: Specifies how to read `caseId`. To identify the case by its reference ID, set this to `NAME`. The default is `ID`.
             performed-by: ""
+            status: The new status of the case. You can set the status here or as the `status` field in `fields`, but not both.
+            title: The new title of the case. You can set the title here or as the `title` field in `fields`, but not both.
     - name: update-case-rule
       description: Updates a case rule.
       documentation:
@@ -1317,6 +1341,7 @@ commands:
             generate-cli-skeleton: |-
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
+            identifier-type: Specifies how to read `caseRuleId`. To identify the case rule by its name, set this to `NAME`. The default is `ID`.
             name: Name of the case rule.
             rule: Represents what rule type should take place, under what conditions.
     - name: update-field
@@ -1343,6 +1368,7 @@ commands:
             generate-cli-skeleton: |-
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
+            identifier-type: Specifies how to read `fieldId`. To identify the field by its name, set this to `NAME`. The default is `ID`.
             name: The name of the field.
     - name: update-layout
       description: Updates the attributes of an existing layout.
@@ -1373,6 +1399,7 @@ commands:
             generate-cli-skeleton: |-
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
+            identifier-type: Specifies how to read `layoutId`. To identify the layout by its name, set this to `NAME`. The default is `ID`.
             layout-id: The unique identifier of the layout.
             name: The name of the layout. It must be unique per domain.
     - name: update-related-item
@@ -1383,7 +1410,7 @@ commands:
 
             - **Comment** - Update the text content of an existing comment
             - **Custom** - Update the fields of a custom related item. You can add, modify, and remove fields from a custom related item. There's a quota for the number of fields allowed in a Custom type related item. See [Connect Customer Cases quotas](https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-service-limits.html#cases-quotas).
-            - **Sla** - Update the target duration (`targetSlaMinutes`) of an SLA. The new deadline is counted from when the SLA was created. The SLA status is recalculated against the new deadline: an open SLA becomes Active or Overdue, and a completed SLA becomes Met or NotMet.
+            - **Sla** - Update the target duration (`targetSlaMinutes`) of an SLA. The new deadline counts from the SLA's creation time, not from when you make the update. When you update the SLA, Cases recalculates its status against the new deadline: an open SLA becomes Active or Overdue, and a completed SLA becomes Met or NotMet.
 
             **Important things to know**
 
@@ -1412,6 +1439,7 @@ commands:
             generate-cli-skeleton: |-
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
+            identifier-type: Specifies how to read `caseId`. To identify the case by its reference ID, set this to `NAME`. The default is `ID`.
             performed-by: Represents the user who performed the update of the related item.
             related-item-id: Unique identifier of a related item.
     - name: update-template
@@ -1444,6 +1472,7 @@ commands:
             generate-cli-skeleton: |-
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
+            identifier-type: Specifies how to read `templateId`. To identify the template by its name, set this to `NAME`. The default is `ID`.
             layout-configuration: Configuration of layouts associated to the template.
             name: The name of the template. It must be unique per domain.
             required-fields: |-
@@ -1460,3 +1489,7 @@ documentation:
         - [Cases data types](https://docs.aws.amazon.com/connect/latest/APIReference/API_Types_Amazon_Connect_Cases.html)
 
         With Connect Customer Cases, your agents can track and manage customer issues that require multiple interactions, follow-up tasks, and teams in your contact center. A case represents a customer issue. It records the issue, the steps and interactions taken to resolve the issue, and the outcome. For more information, see [Connect Customer Cases](https://docs.aws.amazon.com/connect/latest/adminguide/cases.html) in the *Connect Customer Administrator Guide*.
+
+        Some operations accept a name in place of an ID. You can use the name of a field, template, layout, or case rule, or the reference ID of a case. Cases finds the ID for the name before it checks permissions.
+
+        Cases checks permissions on the resource ID, not on the name. Your IAM policies and tag conditions apply the same way as when you send the ID. For example, to use a field by its name, you need permission on that field's ID.

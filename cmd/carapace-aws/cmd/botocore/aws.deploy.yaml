@@ -130,6 +130,7 @@ commands:
         --no-ignore-application-stop-failures: If true, then if an `ApplicationStop`, `BeforeBlockTraffic`, or `AfterBlockTraffic` deployment lifecycle event to an instance fails, then the deployment continues to the next deployment lifecycle event.
         --no-update-outdated-instances-only: Indicates whether to deploy to all instances or only to instances that are not running the latest application revision.
         --override-alarm-configuration=: Allows you to specify information about alarms associated with a deployment.
+        --priority=: The priority of the deployment.
         --revision=: The type and location of the revision to deploy.
         --s3-location=: Information about the location of the application revision in Amazon S3
         --target-instances=: Information about the instances that belong to the replacement environment in a blue/green deployment.
@@ -143,6 +144,9 @@ commands:
                 - DISALLOW
                 - OVERWRITE
                 - RETAIN
+            priority:
+                - NORMAL
+                - EXPEDITED
     - name: create-deployment-config
       description: Creates a deployment configuration.
       flags:
@@ -174,6 +178,7 @@ commands:
         --cli-input-yaml=: Read arguments from the YAML string provided.
         --deployment-config-name=: If specified, the deployment configuration name can be either one of the predefined configurations provided with CodeDeploy or a custom deployment configuration that you create by calling the create deployment configuration operation.
         --deployment-group-name=!: The name of a new deployment group for the specified application.
+        --deployment-queue=: Information about deployment queuing for the deployment group.
         --deployment-style=: Information about the type of deployment, in-place or blue/green, that you want to run and whether to route deployment traffic behind a load balancer.
         --ec2-deployment-options=: ""
         --ec2-tag-filters=:
@@ -535,7 +540,7 @@ commands:
         --deployment-id=: The unique ID of a blue/green deployment for which you want to skip the instance termination wait time.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
     - name: stop-deployment
-      description: Attempts to stop an ongoing deployment.
+      description: Attempts to stop an ongoing deployment, or a deployment that is waiting to start.
       flags:
         --auto-rollback-enabled: Indicates, when a deployment is stopped, whether instances that have been updated should be rolled back to the previous version of the application revision.
         --cli-input-json=: Read arguments from the JSON string provided.
@@ -587,6 +592,7 @@ commands:
         --cli-input-yaml=: Read arguments from the YAML string provided.
         --current-deployment-group-name=!: The current name of the deployment group.
         --deployment-config-name=: The replacement deployment configuration name to use, if you want to change it.
+        --deployment-queue=: Information about deployment queuing for the deployment group.
         --deployment-style=: Information about the type of deployment, either in-place or blue/green, you want to run and whether to route deployment traffic behind a load balancer.
         --ec2-deployment-options=: ""
         --ec2-tag-filters=:

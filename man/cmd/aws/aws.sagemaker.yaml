@@ -419,7 +419,7 @@ commands:
       documentation:
         command: Creates a recommendation job that generates intelligent optimization recommendations for generative AI inference deployments. The job analyzes your model, workload configuration, and performance targets to recommend optimal instance types, model optimization techniques (such as quantization and speculative decoding), and deployment configurations.
         flag:
-            adapter-source: The LoRA adapter source for the recommendation job. Specify either a list of model package ARNs or Amazon S3 URIs for your LoRA adapters. When this parameter is absent, the recommendation job runs without LoRA adapter support.
+            adapter-source: The LoRA adapter source for the recommendation job. Specify either a list of model package ARNs or Amazon S3 URIs for your LoRA adapters. When this parameter is absent, the recommendation job runs without LoRA adapter support. With LoRA adapters, a `Target` on `ttft-ms`, `throughput`, or `cost` isn't applied, and a `Target` on any other metric is rejected.
             ai-recommendation-job-name: The name of the AI recommendation job. The name must be unique within your Amazon Web Services account in the current Amazon Web Services Region.
             ai-workload-config-identifier: The name or Amazon Resource Name (ARN) of the AI workload configuration to use for this recommendation job.
             cli-input-json: |-
@@ -434,16 +434,16 @@ commands:
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
                 It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
-            compute-spec: The compute resource specification for the recommendation job. You can specify up to 3 instance types to consider, and optionally provide capacity reservation configuration.
+            compute-spec: The compute resource specification for the recommendation job. You can specify up to 3 instance types to consider, and optionally provide capacity reservation configuration. Use `ResourceLimits` to cap the accelerator devices that a recommended deployment can use on each instance type. To run the job on a SageMaker HyperPod cluster, use `ClusterConfig`.
             generate-cli-skeleton: |-
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
             inference-specification: The inference framework configuration. Specify the framework (such as LMI or vLLM) for the recommendation job.
             model-source: The source of the model to optimize. Specify the Amazon S3 location of the model artifacts.
-            optimize-model: Whether to allow model optimization techniques such as quantization, speculative decoding, and kernel tuning. The default is `true`.
+            optimize-model: Whether to allow model optimization techniques such as quantization, speculative decoding, and kernel tuning. The default is `true`. For a numeric performance target on `requests-per-second`, model optimization can use your dataset to train a speculative-decoding draft model. Before you set `OptimizeModel` to `true` with such a target, create the AIWorkloadConfig with a `DatasetConfig`. Otherwise, the service rejects the request or the job fails. To run without a dataset, set `OptimizeModel` to `false`.
             output-config: The output configuration for the recommendation job, including the Amazon S3 location for results and an optional model package group where the optimized model is registered.
-            performance-target: The performance targets for the recommendation job. Specify constraints on metrics such as time to first token (`ttft-ms`), `throughput`, or `cost`.
-            role-arn: The Amazon Resource Name (ARN) of an IAM role that enables Amazon SageMaker AI to perform tasks on your behalf.
+            performance-target: The performance targets for the recommendation job. Specify a constraint on a metric such as time to first token (`ttft-ms`), `throughput`, or `cost`. Where numeric performance targets are enabled, you can also set a `Target` on the constraint, such as a p90 `ttft-ms` of at most 300 milliseconds, and the service lists the recommendations that meet it first.
+            role-arn: The Amazon Resource Name (ARN) of an IAM role that enables Amazon SageMaker AI to perform tasks on your behalf. You must use a role in your account.
             tags: The metadata that you apply to Amazon Web Services resources to help you categorize and organize them.
     - name: create-ai-workload-config
       description: Creates a reusable AI workload configuration that defines datasets, data sources, and benchmark tool settings for consistent performance testing of generative AI inference deployments on Amazon SageMaker AI.
@@ -2145,8 +2145,6 @@ commands:
             Creates a model monitor configuration.
 
             The operation runs synchronously and is idempotent. If you retry the request with the same `ClientToken`, you get the result of the original request.
-
-            This operation is in public preview release for Amazon SageMaker AI and is subject to change. This feature is not recommended for production environments.
         flag:
             cli-input-json: |-
                 Reads arguments from the JSON string provided.
@@ -4237,10 +4235,7 @@ commands:
     - name: delete-model-monitor-config
       description: Deletes a model monitor configuration.
       documentation:
-        command: |-
-            Deletes a model monitor configuration. You identify the configuration by its name or Amazon Resource Name (ARN). Deletion is asynchronous: the status of the configuration changes to `Deleting`, and SageMaker AI removes the configuration when deletion completes. The response is empty.
-
-            This operation is in public preview release for Amazon SageMaker AI and is subject to change. This feature is not recommended for production environments.
+        command: 'Deletes a model monitor configuration. You identify the configuration by its name or Amazon Resource Name (ARN). Deletion is asynchronous: the status of the configuration changes to `Deleting`, and SageMaker AI removes the configuration when deletion completes. The response is empty.'
         flag:
             cli-input-json: |-
                 Reads arguments from the JSON string provided.
@@ -6930,10 +6925,7 @@ commands:
     - name: get-model-monitor-config
       description: Returns information about a model monitor configuration.
       documentation:
-        command: |-
-            Returns information about a model monitor configuration. You identify the configuration by its name or Amazon Resource Name (ARN).
-
-            This operation is in public preview release for Amazon SageMaker AI and is subject to change. This feature is not recommended for production environments.
+        command: Returns information about a model monitor configuration. You identify the configuration by its name or Amazon Resource Name (ARN).
         flag:
             cli-input-json: |-
                 Reads arguments from the JSON string provided.
@@ -6958,10 +6950,7 @@ commands:
     - name: get-model-monitor-execution
       description: Returns information about one execution of a model monitor configuration.
       documentation:
-        command: |-
-            Returns information about one execution of a model monitor configuration. You identify the execution by the name or Amazon Resource Name (ARN) of the configuration and the time that the execution was scheduled to run.
-
-            This operation is in public preview release for Amazon SageMaker AI and is subject to change. This feature is not recommended for production environments.
+        command: Returns information about one execution of a model monitor configuration. You identify the execution by the name or Amazon Resource Name (ARN) of the configuration and the time that the execution was scheduled to run.
         flag:
             cli-input-json: |-
                 Reads arguments from the JSON string provided.
@@ -10096,10 +10085,7 @@ commands:
     - name: list-model-monitor-configs
       description: Lists the model monitor configurations that are attached to a single target, a SageMaker AI endpoint or an Amazon Bedrock model, in your account.
       documentation:
-        command: |-
-            Lists the model monitor configurations that are attached to a single target, a SageMaker AI endpoint or an Amazon Bedrock model, in your account. SageMaker AI lists the configurations newest first. Results are paginated. To get the next page, use `NextToken`. A target can have more than one configuration, so the response includes every configuration that is attached to the target that you specify.
-
-            This operation is in public preview release for Amazon SageMaker AI and is subject to change. This feature is not recommended for production environments.
+        command: Lists the model monitor configurations that are attached to a single target, a SageMaker AI endpoint or an Amazon Bedrock model, in your account. SageMaker AI lists the configurations newest first. Results are paginated. To get the next page, use `NextToken`. A target can have more than one configuration, so the response includes every configuration that is attached to the target that you specify.
         flag:
             cli-input-json: |-
                 Reads arguments from the JSON string provided.
@@ -10142,10 +10128,7 @@ commands:
     - name: list-model-monitor-executions
       description: Lists the executions of a model monitor configuration, newest first.
       documentation:
-        command: |-
-            Lists the executions of a model monitor configuration, newest first. Results are paginated. To get the next page, use `NextToken`.
-
-            This operation is in public preview release for Amazon SageMaker AI and is subject to change. This feature is not recommended for production environments.
+        command: Lists the executions of a model monitor configuration, newest first. Results are paginated. To get the next page, use `NextToken`.
         flag:
             cli-input-json: |-
                 Reads arguments from the JSON string provided.
@@ -13813,8 +13796,6 @@ commands:
             Updates a model monitor configuration. Parameters that you don't specify keep their current values. If another request modifies the configuration at the same time, you get a `ConflictException`.
 
             The operation runs synchronously and is idempotent. If you retry the request with the same `ClientToken`, you get the result of the original request.
-
-            This operation is in public preview release for Amazon SageMaker AI and is subject to change. This feature is not recommended for production environments.
         flag:
             cli-input-json: |-
                 Reads arguments from the JSON string provided.

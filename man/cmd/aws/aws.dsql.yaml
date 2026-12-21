@@ -6,7 +6,7 @@ commands:
       description: The CreateCluster API allows you to create both single-Region clusters and multi-Region clusters.
       documentation:
         command: |-
-            The CreateCluster API allows you to create both single-Region clusters and multi-Region clusters. With the addition of the *multiRegionProperties* parameter, you can create a cluster with witness Region support and establish peer relationships with clusters in other Regions during creation.
+            The CreateCluster API allows you to create both single-Region clusters and multi-Region clusters. Use the *multiRegionProperties* parameter to create a cluster that is part of a multi-Region cluster. A multi-Region cluster has either two peer Regions and a witness Region, or three peer Regions and no witness Region.
 
             Creating multi-Region clusters requires additional IAM permissions beyond those needed for single-Region clusters, as detailed in the **Required permissions** section below.
 
@@ -84,7 +84,7 @@ commands:
                 This may  not  be  specified  along with --cli-input-yaml.
             kms-encryption-key: The KMS key that encrypts and protects the data on your cluster. You can specify the ARN, ID, or alias of an existing key or have Amazon Web Services create a default key for you.
             metric-groups: The metric groups to enable for advanced monitoring on the cluster. Advanced monitoring collects detailed database metrics and logs to help you analyze and resolve performance issues. If you omit this parameter, no metric groups are enabled.
-            multi-region-properties: The configuration settings when creating a multi-Region cluster, including the witness region and linked cluster properties.
+            multi-region-properties: Specifies the multi-Region cluster configuration for the new cluster, such as the `multiRegionEnabled` setting, a witness Region, or a set of linked clusters. The members you provide depend on the cluster's topology.
             policy: An optional resource-based policy document in JSON format that defines access permissions for the cluster.
             recovery-period-in-days: |-
                 The number of days that you can recover the cluster to an earlier point in time. To opt the cluster out of point-in-time recovery, specify 0.
@@ -489,7 +489,7 @@ commands:
       description: The *UpdateCluster* API allows you to modify both single-Region and multi-Region cluster configurations.
       documentation:
         command: |-
-            The *UpdateCluster* API allows you to modify both single-Region and multi-Region cluster configurations. With the *multiRegionProperties* parameter, you can set the witness Region and peer clusters of a multi-Region cluster.
+            The *UpdateCluster* API allows you to modify both single-Region and multi-Region cluster configurations. Use the *multiRegionProperties* parameter to set the peer clusters of a multi-Region cluster. For a cluster that has a witness Region, you can also set the witness Region.
 
             *UpdateCluster* accepts *multiRegionProperties* when a multi-Region cluster is in the `PENDING_SETUP` state. After peering completes, *UpdateCluster* rejects any request that includes *multiRegionProperties*. To use a different witness Region or peer clusters, create a new multi-Region cluster.
 

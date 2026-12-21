@@ -4881,6 +4881,7 @@ commands:
                 Constraints: Up to 255 characters in length. Can't start with `sg-`.
 
                 Valid characters: a-z, A-Z, 0-9, spaces, and .\_-:/()#,@\[]+=&;{}!$*
+            max-rules: The maximum number of inbound or outbound rules for the security group. Use this parameter to set a limit that differs from your quota for inbound or outbound rules per security group. The value applies separately to IPv4 inbound, IPv4 outbound, IPv6 inbound, and IPv6 outbound rules. The value must be at least 1 and can't exceed your quota for security group rules per network interface.
             tag-specifications: The tags to assign to the security group.
             vpc-id: The ID of the VPC. Required for a nondefault VPC.
     - name: create-snapshot
@@ -26666,6 +26667,34 @@ commands:
                 If you set the duration to 1 minute, then when your network appliance re-establishes BGP with route server, it has 1 minute to relearn it's adjacent network and advertise those routes to route server before route server resumes normal functionality. In most cases, 1 minute is probably sufficient. If, however, you have concerns that your BGP network may not be capable of fully re-establishing and re-learning everything in 1 minute, you can increase the duration up to 5 minutes.
             route-server-id: The ID of the route server to modify.
             sns-notifications-enabled: Specifies whether to enable SNS notifications for route server events. Enabling SNS notifications persists BGP status changes to an SNS topic provisioned by Amazon Web Services.
+    - name: modify-security-group-attribute
+      description: Modifies an attribute of the specified security group.
+      documentation:
+        command: |-
+            Modifies an attribute of the specified security group. To modify the maximum number of inbound or outbound rules, specify `MaxRules`. If you don't specify an attribute, the request fails. Use `MaxRules` to set a limit for one security group that differs from your quota for inbound or outbound rules per security group. The value applies separately to IPv4 inbound, IPv4 outbound, IPv6 inbound, and IPv6 outbound rules.
+
+            The update is asynchronous. The operation returns `maxRulesUpdate` with a status of `modify-in-progress`. To check the result, use [DescribeSecurityGroups](). The update fails if the security group has more rules than the new value, or if a network interface that uses the security group would exceed its quota for security group rules per network interface. If another update is in progress, the request fails with an `IncorrectState` error. To remove `MaxRules`, use [ResetSecurityGroupAttribute]().
+
+            For more information about `MaxRules` and security group quotas, see [Amazon VPC quotas](https://docs.aws.amazon.com/vpc/latest/userguide/amazon-vpc-limits.html#vpc-limits-security-groups) in the *Amazon VPC User Guide*.
+        flag:
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            group-id: The ID of the security group.
+            max-rules: The maximum number of inbound or outbound rules for the security group. The value must be at least 1 and can't exceed your quota for security group rules per network interface. If the security group has a `MaxRules` value, the new value must differ from it.
     - name: modify-security-group-rules
       description: Modifies the rules of a security group.
       documentation:
@@ -29361,6 +29390,34 @@ commands:
                 This may  not  be  specified  along with --cli-input-yaml.
             network-interface-id: The ID of the network interface.
             source-dest-check: The source/destination checking attribute. Resets the value to `true`.
+    - name: reset-security-group-attribute
+      description: Resets an attribute of the specified security group to its default value.
+      documentation:
+        command: |-
+            Resets an attribute of the specified security group to its default value. To reset `MaxRules` and use your account-level quota for inbound or outbound rules per security group, specify `maxRules` for `Attribute`.
+
+            The reset is asynchronous. To check the result, use [DescribeSecurityGroups](). The reset fails if the security group has more rules than that quota, or if a network interface that uses the security group would exceed one of its security group quotas. If another update is in progress, the request fails with an `IncorrectState` error.
+
+            For more information about `MaxRules` and security group quotas, see [Amazon VPC quotas](https://docs.aws.amazon.com/vpc/latest/userguide/amazon-vpc-limits.html#vpc-limits-security-groups) in the *Amazon VPC User Guide*.
+        flag:
+            attribute: The name of the attribute to reset. Specify `maxRules`.
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            dry-run: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            group-id: The ID of the security group.
     - name: reset-snapshot-attribute
       description: Resets permission settings for the specified snapshot.
       documentation:
