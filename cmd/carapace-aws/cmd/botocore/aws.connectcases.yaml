@@ -70,14 +70,18 @@ commands:
         --cli-input-json=: Read arguments from the JSON string provided.
         --cli-input-yaml=: Read arguments from the YAML string provided.
         --client-token=: A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+        --customer-id=: The ARN of the customer profile to associate with the case.
         --domain-id=!: The unique identifier of the Cases domain.
-        --fields=!:
+        --fields=:
             description: An array of objects with field ID (matching ListFields/DescribeField) and value union data.
             nargs: -1
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
         --performed-by=: ""
+        --status=: The status of the case.
         --tags=: A map of key-value pairs that represent tags on a resource.
-        --template-id=!: A unique identifier of a template.
+        --template-id=: A unique identifier of a template.
+        --template-name=: The name of the template.
+        --title=: The title of the case.
     - name: create-case-rule
       description: Creates a new case rule.
       flags:
@@ -134,10 +138,14 @@ commands:
         --content=!: The content of a related item to be created.
         --domain-id=!: The unique identifier of the Cases domain.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --identifier-type=: Specifies how to read `caseId`.
         --performed-by=: Represents the creator of the related item.
         --type=!: The type of a related item.
       completion:
         flag:
+            identifier-type:
+                - ID
+                - NAME
             type:
                 - Contact
                 - Comment
@@ -178,6 +186,12 @@ commands:
         --cli-input-yaml=: Read arguments from the YAML string provided.
         --domain-id=!: A unique identifier of the Cases domain.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --identifier-type=: Specifies how to read `caseId`.
+      completion:
+        flag:
+            identifier-type:
+                - ID
+                - NAME
     - name: delete-case-rule
       description: Deletes a case rule.
       flags:
@@ -186,6 +200,12 @@ commands:
         --cli-input-yaml=: Read arguments from the YAML string provided.
         --domain-id=!: Unique identifier of a Cases domain.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --identifier-type=: Specifies how to read `caseRuleId`.
+      completion:
+        flag:
+            identifier-type:
+                - ID
+                - NAME
     - name: delete-domain
       description: Deletes a Cases domain.
       flags:
@@ -201,6 +221,12 @@ commands:
         --domain-id=!: The unique identifier of the Cases domain.
         --field-id=!: Unique identifier of the field.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --identifier-type=: Specifies how to read `fieldId`.
+      completion:
+        flag:
+            identifier-type:
+                - ID
+                - NAME
     - name: delete-layout
       description: Deletes a layout from a Cases template.
       flags:
@@ -208,7 +234,13 @@ commands:
         --cli-input-yaml=: Read arguments from the YAML string provided.
         --domain-id=!: The unique identifier of the Cases domain.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --identifier-type=: Specifies how to read `layoutId`.
         --layout-id=!: The unique identifier of the layout.
+      completion:
+        flag:
+            identifier-type:
+                - ID
+                - NAME
     - name: delete-related-item
       description: Deletes the related item resource under a case.
       flags:
@@ -217,7 +249,13 @@ commands:
         --cli-input-yaml=: Read arguments from the YAML string provided.
         --domain-id=!: A unique identifier of the Cases domain.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --identifier-type=: Specifies how to read `caseId`.
         --related-item-id=!: A unique identifier of a related item.
+      completion:
+        flag:
+            identifier-type:
+                - ID
+                - NAME
     - name: delete-template
       description: Deletes a Cases template.
       flags:
@@ -225,7 +263,13 @@ commands:
         --cli-input-yaml=: Read arguments from the YAML string provided.
         --domain-id=!: The unique identifier of the Cases domain.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --identifier-type=: Specifies how to read `templateId`.
         --template-id=!: A unique identifier of a template.
+      completion:
+        flag:
+            identifier-type:
+                - ID
+                - NAME
     - name: get-case
       description: Returns information about a specific case if it exists.
       flags:
@@ -233,11 +277,17 @@ commands:
         --cli-input-json=: Read arguments from the JSON string provided.
         --cli-input-yaml=: Read arguments from the YAML string provided.
         --domain-id=!: The unique identifier of the Cases domain.
-        --fields=!:
+        --fields=:
             description: A list of unique field identifiers.
             nargs: -1
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --identifier-type=: Specifies how to read `caseId`.
         --next-token=: The token for the next set of results.
+      completion:
+        flag:
+            identifier-type:
+                - ID
+                - NAME
     - name: get-case-audit-events
       description: Returns the audit history about a specific case if it exists.
       flags:
@@ -269,7 +319,13 @@ commands:
         --cli-input-yaml=: Read arguments from the YAML string provided.
         --domain-id=!: The unique identifier of the Cases domain.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --identifier-type=: Specifies how to read `layoutId`.
         --layout-id=!: The unique identifier of the layout.
+      completion:
+        flag:
+            identifier-type:
+                - ID
+                - NAME
     - name: get-merge-cases-status
       description: Returns the merge status of a case.
       flags:
@@ -285,7 +341,13 @@ commands:
         --cli-input-yaml=: Read arguments from the YAML string provided.
         --domain-id=!: The unique identifier of the Cases domain.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --identifier-type=: Specifies how to read `templateId`.
         --template-id=!: A unique identifier of a template.
+      completion:
+        flag:
+            identifier-type:
+                - ID
+                - NAME
     - name: list-case-rules
       description: Lists all case rules in a Cases domain.
       flags:
@@ -423,11 +485,17 @@ commands:
             description: The list of types of related items and their parameters to use for filtering.
             nargs: -1
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --identifier-type=: Specifies how to read `caseId`.
         --max-items=: The  total number of items to return in the command's output.
         --max-results=: The maximum number of results to return per page.
         --next-token=: The token for the next set of results.
         --page-size=: The size of each page to get in the AWS service call.
         --starting-token=: A token to specify where to start paginating.
+      completion:
+        flag:
+            identifier-type:
+                - ID
+                - NAME
     - name: start-merge-cases
       description: Merges a secondary case into a primary case.
       flags:
@@ -468,12 +536,21 @@ commands:
         --case-id=!: A unique identifier of the case.
         --cli-input-json=: Read arguments from the JSON string provided.
         --cli-input-yaml=: Read arguments from the YAML string provided.
+        --customer-id=: The ARN of the customer profile to associate with the case.
         --domain-id=!: The unique identifier of the Cases domain.
-        --fields=!:
+        --fields=:
             description: An array of objects with `fieldId` (matching ListFields/DescribeField) and value union data, structured identical to `CreateCase`.
             nargs: -1
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --identifier-type=: Specifies how to read `caseId`.
         --performed-by=: ""
+        --status=: The new status of the case.
+        --title=: The new title of the case.
+      completion:
+        flag:
+            identifier-type:
+                - ID
+                - NAME
     - name: update-case-rule
       description: Updates a case rule.
       flags:
@@ -483,8 +560,14 @@ commands:
         --description=: Description of a case rule.
         --domain-id=!: Unique identifier of a Cases domain.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --identifier-type=: Specifies how to read `caseRuleId`.
         --name=: Name of the case rule.
         --rule=: Represents what rule type should take place, under what conditions.
+      completion:
+        flag:
+            identifier-type:
+                - ID
+                - NAME
     - name: update-field
       description: Updates the properties of an existing field.
       flags:
@@ -495,7 +578,13 @@ commands:
         --domain-id=!: The unique identifier of the Cases domain.
         --field-id=!: The unique identifier of a field.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --identifier-type=: Specifies how to read `fieldId`.
         --name=: The name of the field.
+      completion:
+        flag:
+            identifier-type:
+                - ID
+                - NAME
     - name: update-layout
       description: Updates the attributes of an existing layout.
       flags:
@@ -504,8 +593,14 @@ commands:
         --content=: Information about which fields will be present in the layout, the order of the fields.
         --domain-id=!: The unique identifier of the Cases domain.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --identifier-type=: Specifies how to read `layoutId`.
         --layout-id=!: The unique identifier of the layout.
         --name=: The name of the layout.
+      completion:
+        flag:
+            identifier-type:
+                - ID
+                - NAME
     - name: update-related-item
       description: Updates the content of a related item associated with a case.
       flags:
@@ -515,8 +610,14 @@ commands:
         --content=!: The content of a related item to be updated.
         --domain-id=!: The unique identifier of the Cases domain.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --identifier-type=: Specifies how to read `caseId`.
         --performed-by=: Represents the user who performed the update of the related item.
         --related-item-id=!: Unique identifier of a related item.
+      completion:
+        flag:
+            identifier-type:
+                - ID
+                - NAME
     - name: update-template
       description: Updates the attributes of an existing template.
       flags:
@@ -525,6 +626,7 @@ commands:
         --description=: A brief description of the template.
         --domain-id=!: The unique identifier of the Cases domain.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --identifier-type=: Specifies how to read `templateId`.
         --layout-configuration=: Configuration of layouts associated to the template.
         --name=: The name of the template.
         --required-fields=:
@@ -540,6 +642,9 @@ commands:
         --template-id=!: A unique identifier for the template.
       completion:
         flag:
+            identifier-type:
+                - ID
+                - NAME
             status:
                 - Active
                 - Inactive

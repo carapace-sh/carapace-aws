@@ -12,7 +12,7 @@ commands:
 
             After acceptance, IAM CODA creates a capability grant for each capability in the delegated package in each account that the delegation covers, and associates the grants with the delegation's default access group.
         flag:
-            acknowledgments: The acknowledgments that you make when accepting the delegation. The list must contain `POLICY_AND_SCOPE_REVIEWED`; otherwise, the request fails. By providing this value, you confirm that you have reviewed the request description and the underlying policies, and that you understand the scope of access being granted. You understand that you are responsible for all actions taken by the delegated party using credentials issued under this delegation.
+            acknowledgments: The acknowledgments that you make when accepting the delegation. The list must contain `POLICY_AND_SCOPE_REVIEWED`; otherwise, the request fails. By providing this value, you confirm that you have reviewed the delegation and the underlying policies, and that you understand the scope of access being granted. You understand that you are responsible for all actions taken by the delegated party using credentials issued under this delegation.
             capability-parameters: Per-capability inputs, keyed by capability ARN. You can set only `RoleName`, which replaces the role name set on CreateDelegation. `RoleName` is required for a capability that provisions an IAM role and has no role name set, and is not allowed for a capability that provisions no IAM role. If an entry sets `Parameters` or sets neither member, the request fails.
             cli-input-json: |-
                 Reads arguments from the JSON string provided.
@@ -141,7 +141,7 @@ commands:
                 This may  not  be  specified  along with --cli-input-yaml.
             client-token: A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
             default-role-name: The default name for the IAM role provisioned in linked accounts.
-            description: A description of the capability, shown to the customer in each delegation that includes the capability.
+            description: A description of the capability. In a delegation that includes the capability, it is returned only to the service provider that created the delegation.
             generate-cli-skeleton: |-
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
@@ -171,12 +171,11 @@ commands:
                 This may  not  be  specified  along with --cli-input-yaml.
             client-token: A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
             default-access-group-arn: The ARN of the access group that capability grants are associated with when the delegation is accepted. You must own the access group.
-            description: A description of the delegation, shown to the customer.
+            description: A description of the delegation. It is returned only to you, the service provider that created the delegation, and cannot be changed after creation.
             expires-at: The date and time when the delegation and its grants expire. The value must be at least 8 days after the request and no later than 23:59:59 UTC on the date 3 calendar years after the UTC date of the request (February 28 for a request on February 29). Both bounds are inclusive.
             generate-cli-skeleton: |-
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
-            message: A message delivered to the customer with the offer.
             package-arn: The ARN of the package to delegate. You must own the package.
             role-tags: The tags to apply to the IAM roles provisioned in linked accounts. Tag keys cannot begin with `aws:` or `coda:`.
             tags: The tags to attach to the delegation.
@@ -207,7 +206,6 @@ commands:
             generate-cli-skeleton: |-
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
-            message: A message delivered to the customer with the renewal proposal.
             proposed-expires-at: The proposed expiration date and time. The value must be in the future, after the delegation's current `ExpiresAt`, and no later than 23:59:59 UTC (inclusive) on the date 3 calendar years after the UTC date of the request (February 28 for a request on February 29).
     - name: create-package
       description: Creates a package bundling one or more capabilities.
@@ -823,7 +821,6 @@ commands:
             generate-cli-skeleton: |-
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
-            status-reason: The reason for rejecting the delegation.
     - name: reject-delegation-renewal
       description: Rejects a pending renewal.
       documentation:
@@ -846,7 +843,6 @@ commands:
             generate-cli-skeleton: |-
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
-            status-reason: The reason for rejecting the renewal.
     - name: revoke-delegation
       description: Revokes a delegation.
       documentation:
@@ -869,7 +865,6 @@ commands:
             generate-cli-skeleton: |-
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
-            status-reason: The reason for revoking the delegation.
     - name: tag-resource
       description: Adds or overwrites tags on the specified resource.
       documentation:

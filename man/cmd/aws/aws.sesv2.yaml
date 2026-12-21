@@ -97,6 +97,12 @@ commands:
                 It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
             configuration-set-name: The name of the configuration set. The name can contain up to 64 alphanumeric characters, including letters, numbers, hyphens (-) and underscores (\_) only.
+            contact-list-options: |-
+                An object that contains the contact list, and optionally the topic, that Amazon SES applies to emails that you send using the configuration set.
+
+                If the contact list or the topic that you specify doesn't exist, the request fails with a `NotFoundException`.
+
+                When you specify a contact list, Amazon SES API v2 authorizes the request against both the configuration set and the contact list. Your IAM policy must allow `ses:CreateConfigurationSet` on the contact list's ARN as well as on the configuration set's ARN. Otherwise, the request fails with an `AccessDeniedException`.
             delivery-options: An object that defines the dedicated IP pool that is used to send emails that you send using the configuration set.
             generate-cli-skeleton: |-
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
@@ -139,7 +145,17 @@ commands:
       documentation:
         command: Creates a contact, which is an end-user who is receiving the email, and adds them to a contact list.
         flag:
-            attributes-data: The attribute data attached to a contact.
+            attributes-data: |-
+                The attribute data attached to a contact. The value can have a maximum of 1,000 characters.
+
+                If the contact list has a non-empty contact attributes schema, Amazon SES API v2 rejects the request with a `BadRequestException` and doesn't create the contact in any of the following cases:
+
+                - The attribute data isn't a single JSON object. Amazon SES API v2 rejects duplicate keys.
+                - The attribute data has a key, at any nesting level, that isn't in the schema.
+                - A schema attribute's value isn't of its declared type. Attribute values can't be arrays. To store several values, use separate attributes.
+                - A nested schema attribute is sent as one dotted key, such as `{"address.city": "Seattle"}` instead of `{"address": {"city": "Seattle"}}`.
+
+                Schema attributes are optional, and a null value counts as an absent attribute.
             cli-input-json: |-
                 Reads arguments from the JSON string provided.
                 The JSON string follows the  format  provided  by --generate-cli-skeleton.
@@ -153,6 +169,7 @@ commands:
                 It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
             contact-list-name: The name of the contact list to which the contact should be added.
+            default-subscription-status: The default subscription status of the contact. If you don't specify a value, the contact uses `INHERIT`.
             email-address: The contact's email address.
             generate-cli-skeleton: |-
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
@@ -164,6 +181,12 @@ commands:
       documentation:
         command: Creates a contact list.
         flag:
+            attributes-schema: |-
+                The contact attributes schema of the contact list. The schema maps each attribute name to its type. If you don't specify a schema, or you specify an empty map, the contact list has no schema. Each attribute that you declare is `ACTIVE` as soon as the contact list is created.
+
+                The schema can have a maximum of 20 attributes. An attribute name can have from 1 to 64 characters. It can't contain spaces or other separator characters, control or format characters, private-use or unassigned characters, or a dollar sign ($). It can't start with `ses:`. An attribute can't be named `*`, because `ListContacts` reserves that name in `AttributesToGet`. Each type must be `STRING`, `NUMBER`, `BOOLEAN`, or `DATE`. Amazon SES API v2 rejects a schema that doesn't meet these requirements with a `BadRequestException`.
+
+                In an attribute name, a period (.) separates nesting levels. For example, `address.city` names the `city` value inside `address`, written as `{"address": {"city": ...}}`. A name can have at most 5 levels, a level can't be empty or contain `[`, `]`, or `\`, and a level can't have whitespace at its start or end. In a schema, a name can't also be the parent of another name, such as `address` together with `address.city`.
             cli-input-json: |-
                 Reads arguments from the JSON string provided.
                 The JSON string follows the  format  provided  by --generate-cli-skeleton.
@@ -262,6 +285,58 @@ commands:
                 This may  not  be  specified  along with --cli-input-yaml.
             report-name: A unique name that helps you to identify the predictive inbox placement test when you retrieve the results.
             tags: An array of objects that define the tags (keys and values) that you want to associate with the predictive inbox placement test.
+    - name: create-dns-setup-url
+      description: Returns a DNS setup URL that you open at the DNS provider of a domain identity to review and approve the DNS records that Amazon SES recommends.
+      documentation:
+        command: |-
+            Returns a DNS setup URL that you open at the DNS provider of a domain identity to review and approve the DNS records that Amazon SES recommends. Amazon SES doesn't write any DNS records itself. Your DNS provider publishes them only after you approve them there.
+
+            To choose which record sets to request, supply the matching block in the request. You can request the following record sets:
+
+            - `Dkim` – Easy DKIM.
+            - `MailFrom` – A custom MAIL FROM domain.
+            - `Dmarc` – Domain-based Message Authentication, Reporting, and Conformance (DMARC).
+            - `Tracking` – Open and click tracking.
+            - `Bimi` – Brand Indicators for Message Identification (BIMI).
+
+            You must supply at least one of these blocks. If you don't, the request returns a `BadRequestException`.
+
+            For each record set that you request, the `SetupRecords` field in the response reports whether that set was `INCLUDED` in the URL or `SKIPPED`. When a set is skipped, the field also reports the reason.
+
+            Amazon SES skips a record set for one of the following reasons:
+
+            - The records already exist, and Amazon SES keeps them.
+            - The records would conflict with records that Amazon SES manages, or Amazon SES can't resolve the DNS name.
+            - The identity has nothing to publish for the set.
+            - The identity doesn't use Easy DKIM for signing.
+
+            The response includes `SetupUrl` only when at least one requested record set is `INCLUDED`. When no record set is included, the response omits `SetupUrl` and reports the outcome for each requested set. For manual setup, get the DKIM tokens and MAIL FROM domain from `GetEmailIdentity`.
+
+            The `EmailIdentity` that you specify must be a domain identity in your account. If you specify an email address identity, the request returns a `BadRequestException`. If the domain identity doesn't exist in your account, the request returns a `NotFoundException`.
+
+            If the domain's DNS provider doesn't support automatic setup, the request returns a `DnsSetupNotSupportedException`.
+        flag:
+            bimi: Include this block to request a Brand Indicators for Message Identification (BIMI) record for the identity, at `default._bimi` below the domain identity. Amazon SES leaves this record out when a BIMI record already exists there, or is inherited from the identity's organizational domain.
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            dkim: Include this block to request the Easy DKIM CNAME records for the identity.
+            dmarc: Include this block to request a Domain-based Message Authentication, Reporting, and Conformance (DMARC) record for the identity. Amazon SES leaves this record out when a DMARC record already exists at the identity, or at a parent domain whose DMARC policy a receiver would apply.
+            email-identity: The domain identity that the DNS records apply to. This must be a domain identity in your account.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            mail-from: Include this block to request the MX and Sender Policy Framework (SPF) records for the identity's custom MAIL FROM domain.
+            tracking: Include this block to request the open and click tracking CNAME record for the identity, at the subdomain that you specify.
     - name: create-email-identity
       description: Starts the process of verifying an email identity.
       documentation:
@@ -566,7 +641,10 @@ commands:
     - name: delete-contact-list
       description: Deletes a contact list and all of the contacts on that list.
       documentation:
-        command: Deletes a contact list and all of the contacts on that list.
+        command: |-
+            Deletes a contact list and all of the contacts on that list.
+
+            While a configuration set uses the contact list in its `ContactListOptions`, the request fails.
         flag:
             cli-input-json: |-
                 Reads arguments from the JSON string provided.
@@ -1259,6 +1337,26 @@ commands:
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
             job-id: The export job ID.
+    - name: get-health
+      description: 'Retrieves the health of your Amazon SES account in the current Amazon Web Services Region: a score out of 100, its status, and the state of each vital.'
+      documentation:
+        command: 'Retrieves the health of your Amazon SES account in the current Amazon Web Services Region: a score out of 100, its status, and the state of each vital. For each vital, the response lists the issues that lower its score and the recommendations that fix them.'
+        flag:
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
     - name: get-import-job
       description: Provides information about an import job.
       documentation:
@@ -1328,6 +1426,27 @@ commands:
             generate-cli-skeleton: |-
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
+    - name: get-recommendation
+      description: Retrieves details about a recommendation for your Amazon SES account in the current Amazon Web Services Region.
+      documentation:
+        command: Retrieves details about a recommendation for your Amazon SES account in the current Amazon Web Services Region.
+        flag:
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            recommendation-id: The ID of the recommendation to retrieve.
     - name: get-reputation-entity
       description: Retrieve information about a specific reputation entity, including its reputation management policy, customer-managed status, Amazon Web Services Amazon SES-managed status, and aggregate sending status.
       documentation:
@@ -1452,6 +1571,16 @@ commands:
       documentation:
         command: Lists the contacts present in a specific contact list.
         flag:
+            attributes-to-get: |-
+                The names of the contact attributes to return in the `AttributesData` of each contact. You can specify up to 20 names. You can use this parameter with any filter, or with no filter. If you don't specify this parameter, or if you specify an empty list, `ListContacts` doesn't return attribute data.
+
+                To return every attribute in the contact attributes schema of the contact list, specify `*` as the only name in the list. If the list contains `*` and any other name, Amazon SES API v2 rejects the request with a `BadRequestException`.
+
+                If the contact list has a contact attributes schema, each name other than `*` must be an attribute in the schema. Otherwise, Amazon SES API v2 rejects the request with a `BadRequestException`.
+
+                If the contact list has no schema, each name other than `*` must still be a valid attribute path, or Amazon SES API v2 rejects the request with a `BadRequestException`. A period (.) separates nesting levels, so `address.city` names the `city` value inside `address`, never a key that contains a period. A name can have at most 5 levels, and a level can't be empty, contain `[`, `]`, or `\`, or have whitespace at its start or end. Amazon SES API v2 returns the value at each listed path, nested the same way in `AttributesData`, and `*` returns every top-level key of each contact. A stored key that itself contains a period can be returned only with `*`.
+
+                A request that specifies one or more names also requires permission for `ses:GetContact` on the contact list, in addition to `ses:ListContacts`. Without that permission, the request fails with an `AccessDeniedException`.
             cli-input-json: |-
                 Reads arguments from the JSON string provided.
                 The JSON string follows the  format  provided  by --generate-cli-skeleton.
@@ -1751,6 +1880,43 @@ commands:
                 This is the NextToken from a previously truncated response.
 
                 For usage examples, see Pagination in the AWS Command Line Interface User Guide.
+    - name: list-recommendation-events
+      description: 'Lists the history of a recommendation in your Amazon SES account in the current Amazon Web Services Region: what Amazon SES observed, each decision and change, and what Amazon SES observed after a change.'
+      documentation:
+        command: 'Lists the history of a recommendation in your Amazon SES account in the current Amazon Web Services Region: what Amazon SES observed, each decision and change, and what Amazon SES observed after a change.'
+        flag:
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            max-items: |-
+                The total number of items to return in the command's output.
+                If the total number of items available is more than the value specified, a NextToken is provided in the command's output.
+                To resume pagination, provide the NextToken value in the starting-token argument of a subsequent  command.
+                Do not use the NextToken response element directly outside of the AWS CLI.
+
+                For usage examples, see Pagination in the AWS Command Line Interface User Guide.
+            next-token: A token returned from a previous call to `ListRecommendationEvents` to indicate the position in the list of events.
+            page-size: The maximum number of events to return in one call. Specify a value between 1 and 100. If the response includes a `NextToken`, use it to continue listing events.
+            recommendation-id: The ID of the recommendation whose history you want to list.
+            sort-order: The order of the events by `Timestamp`. The default is `DESCENDING`, which lists the newest event first.
+            starting-token: |-
+                A token to specify where to start paginating.
+                This is the NextToken from a previously truncated response.
+
+                For usage examples, see Pagination in the AWS Command Line Interface User Guide.
+            type: Lists only the events of this type. Without it, the list has every type.
     - name: list-recommendations
       description: Lists the recommendations present in your Amazon SES account in the current Amazon Web Services Region.
       documentation:
@@ -1771,7 +1937,10 @@ commands:
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
                 It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
-            filter: Filters applied when retrieving recommendations. Can eiter be an individual filter, or combinations of `STATUS` and `IMPACT` or `STATUS` and `TYPE`
+            filter: |-
+                Use a single filter, or combine `STATUS` with `IMPACT` or `TYPE`. See `ListRecommendationsFilterKey` for the filter keys and their values.
+
+                Eligible accounts can combine the listed filter keys and use comma-separated `STATUS` values to match any of the specified statuses. The filter `{"VITAL":"DELIVERY","STATUS":"OPEN,PENDING_REVIEW"}` matches delivery recommendations with either status.
             generate-cli-skeleton: |-
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
@@ -2184,9 +2353,9 @@ commands:
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
     - name: put-configuration-set-delivery-options
-      description: Associate a configuration set with a dedicated IP pool.
+      description: Specify the delivery options for a configuration set.
       documentation:
-        command: Associate a configuration set with a dedicated IP pool. You can use dedicated IP pools to create groups of dedicated IP addresses for sending specific types of email.
+        command: Specify the delivery options for a configuration set. You can associate the configuration set with a dedicated IP pool, and set its TLS policy, maximum delivery time, and shared pool delivery mode.
         flag:
             cli-input-json: |-
                 Reads arguments from the JSON string provided.
@@ -2200,7 +2369,7 @@ commands:
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
                 It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
-            configuration-set-name: The name of the configuration set to associate with a dedicated IP pool.
+            configuration-set-name: The name of the configuration set to change the delivery options for.
             generate-cli-skeleton: |-
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
@@ -2760,7 +2929,7 @@ commands:
             generate-cli-skeleton: |-
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
-            list-management-options: An object used to specify a list or topic to which an email belongs, which will be used when a contact chooses to unsubscribe.
+            list-management-options: An object used to specify a list or topic to which an email belongs, which will be used when a contact chooses to unsubscribe. If the configuration set that the email uses specifies `ContactListOptions`, this value overrides it for this email.
             reply-to-addresses: The "Reply-to" email addresses for the message. When the recipient replies to the message, each Reply-to address receives the reply.
             tenant-name: |-
                 The name of the tenant through which this email will be sent.
@@ -2862,6 +3031,12 @@ commands:
                 It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
             configuration-set-name: The name of the configuration set to update.
+            contact-list-options: |-
+                An object that contains the contact list, and optionally the topic, that Amazon SES applies to emails that you send using the configuration set. If you specify this value, it replaces the stored value. To stop applying a contact list or topic, specify `NoContactListOptions`.
+
+                If the contact list or the topic that you specify doesn't exist, the request fails with a `NotFoundException`.
+
+                When you specify a contact list, Amazon SES API v2 authorizes the request against both the configuration set and the contact list. Your IAM policy must allow `ses:UpdateConfigurationSet` on the contact list's ARN as well as on the configuration set's ARN. Otherwise, the request fails with an `AccessDeniedException`.
             generate-cli-skeleton: |-
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
@@ -2904,7 +3079,17 @@ commands:
 
             You must specify all existing topic preferences in the `TopicPreferences` object, not just the ones that need updating; otherwise, all your existing preferences will be removed.
         flag:
-            attributes-data: The attribute data attached to a contact.
+            attributes-data: |-
+                The attribute data attached to a contact. The value can have a maximum of 1,000 characters.
+
+                If the contact list has a non-empty contact attributes schema, Amazon SES API v2 rejects the request with a `BadRequestException` and doesn't change the contact in any of the following cases:
+
+                - The attribute data isn't a single JSON object. Amazon SES API v2 rejects duplicate keys.
+                - The attribute data has a key, at any nesting level, that isn't in the schema.
+                - A schema attribute's value isn't of its declared type. Attribute values can't be arrays. To store several values, use separate attributes.
+                - A nested schema attribute is sent as one dotted key, such as `{"address.city": "Seattle"}` instead of `{"address": {"city": "Seattle"}}`.
+
+                Schema attributes are optional, and a null value counts as an absent attribute.
             cli-input-json: |-
                 Reads arguments from the JSON string provided.
                 The JSON string follows the  format  provided  by --generate-cli-skeleton.
@@ -2918,6 +3103,7 @@ commands:
                 It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
             contact-list-name: The name of the contact list.
+            default-subscription-status: The default subscription status of the contact. If you don't specify a value, the stored value doesn't change.
             email-address: The contact's email address.
             generate-cli-skeleton: |-
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
@@ -2927,8 +3113,25 @@ commands:
     - name: update-contact-list
       description: Updates contact list metadata.
       documentation:
-        command: Updates contact list metadata. This operation does a complete replacement.
+        command: |-
+            Updates contact list metadata. The request replaces the description and the topics of the contact list. If you don't specify `Description` or `Topics`, Amazon SES API v2 removes it from the contact list. The contact attributes schema changes only if you specify `AttributesSchema`.
+
+            The request fails if it removes a topic that a configuration set uses in its `ContactListOptions`, or if it specifies a different `SubscriptionManagement` value for an existing topic.
         flag:
+            attributes-schema: |-
+                The contact attributes schema of the contact list. The schema maps each attribute name to its type.
+
+                - If you don't specify this value, Amazon SES API v2 doesn't change the schema.
+                - If you specify a map, it replaces the schema of the contact list. A map with the same names and types as the current schema doesn't change the schema.
+                - If you specify an empty map, Amazon SES API v2 removes the schema from the contact list.
+
+                An attribute that you add, or whose type you change, is `PENDING` until Amazon SES API v2 indexes the existing contacts of the contact list. You can't use a `PENDING` attribute in a `ListContacts` filter. While any attribute is `PENDING`, a request that changes the schema fails with a `ConcurrentModificationException`.
+
+                Adding a schema to a contact list that already has contacts doesn't change those contacts.
+
+                The schema can have a maximum of 20 attributes. An attribute name can have from 1 to 64 characters. It can't contain spaces or other separator characters, control or format characters, private-use or unassigned characters, or a dollar sign ($). It can't start with `ses:`. An attribute can't be named `*`, because `ListContacts` reserves that name in `AttributesToGet`. Each type must be `STRING`, `NUMBER`, `BOOLEAN`, or `DATE`. Amazon SES API v2 rejects a schema that doesn't meet these requirements with a `BadRequestException`.
+
+                In an attribute name, a period (.) separates nesting levels. For example, `address.city` names the `city` value inside `address`, written as `{"address": {"city": ...}}`. A name can have at most 5 levels, a level can't be empty or contain `[`, `]`, or `\`, and a level can't have whitespace at its start or end. In a schema, a name can't also be the parent of another name, such as `address` together with `address.city`.
             cli-input-json: |-
                 Reads arguments from the JSON string provided.
                 The JSON string follows the  format  provided  by --generate-cli-skeleton.
@@ -3039,6 +3242,38 @@ commands:
                 This may  not  be  specified  along with --cli-input-yaml.
             template-content: The content of the email template, composed of a subject line, an HTML part, and a text-only part.
             template-name: The name of the template.
+    - name: update-recommendation
+      description: Records your decision on a recommendation in your Amazon SES account in the current Amazon Web Services Region.
+      documentation:
+        command: |-
+            Records your decision on a recommendation in your Amazon SES account in the current Amazon Web Services Region. `ACCEPTED` lets Amazon SES make the change that the recommendation's action describes. `REJECTED` declines the change.
+
+            A successful response confirms that your decision is recorded. Action execution is asynchronous. Use `GetRecommendation` to check progress. An action status of `SUCCESS` means the action completed. A recommendation status of `FIXED` means the success condition has been met.
+
+            Retry a failed request with the same decision. Repeating a recorded decision preserves it. Retrying `ACCEPTED` can resume action execution.
+
+            `ConflictException` indicates that the decision conflicts with the recommendation's current state. `BadRequestException` indicates a request with no decision to record, because it omits the optional `Status`. `NotFoundException` indicates that the recommendation or action is unavailable.
+        flag:
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            recommendation-id: The ID of the recommendation that you decide on.
+            status: |-
+                Your decision. Specify `ACCEPTED` or `REJECTED`. Omitting `Status` returns `BadRequestException`.
+
+                `REVERTED` is reserved. Sending it for an existing action returns `ConflictException`.
     - name: update-reputation-entity-customer-managed-status
       description: Update the customer-managed sending status for a reputation entity.
       documentation:
