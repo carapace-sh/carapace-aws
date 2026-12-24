@@ -142,7 +142,7 @@ commands:
     - name: batch-delete-firewall-rule
       description: Deletes multiple DNS Firewall rules from the specified rule group.
       documentation:
-        command: Deletes multiple DNS Firewall rules from the specified rule group.
+        command: Deletes multiple DNS Firewall rules from the specified rule group. Deleting an AutoAllowlist rule also deletes its managed domain list and the domains that you allowed.
         flag:
             cli-input-json: |-
                 Reads arguments from the JSON string provided.
@@ -212,9 +212,9 @@ commands:
 
             - `FirewallDomainListId` — match a customer-managed or Amazon Web Services-managed domain list.
             - `DnsThreatProtection` — match a built-in DNS Firewall Advanced threat detector (`DGA`, `DNS_TUNNELING`, or `DICTIONARY_DGA`).
-            - `FirewallRuleType` — match one of the rule-type variants: `FirewallAdvancedContentCategory`, `FirewallAdvancedThreatCategory`, `DnsThreatProtection`, `PartnerThreatProtection`, or `AutoAllowlist`. [ListFirewallRuleTypes]() returns the first four. The `PartnerThreatProtection` variant requires an active Amazon Web Services Marketplace subscription to the named partner product.
+            - `FirewallRuleType` — match one of the rule-type variants: `FirewallAdvancedContentCategory`, `FirewallAdvancedThreatCategory`, `DnsThreatProtection`, `PartnerThreatProtection`, or `AutoAllowlist`. The `PartnerThreatProtection` variant requires an active Amazon Web Services Marketplace subscription to the named partner product.
 
-            For rules that require asynchronous provisioning (the `PartnerThreatProtection` and `AutoAllowlist` rule types), the rule's `Status` begins at `CREATING` and transitions to `COMPLETE` once the rule is provisioned: for `PartnerThreatProtection`, when the marketplace entitlement is verified, and for `AutoAllowlist`, when DNS Firewall has read the look-back window of every VPC that uses the rule group, which can take hours for a rule group that many VPCs use. If provisioning fails, `Status` becomes `CREATION_FAILED` and `StatusMessage` contains a human-readable reason; the rule is then immutable and must be removed with [DeleteFirewallRule]().
+            For rules that require asynchronous provisioning (the `PartnerThreatProtection` and `AutoAllowlist` rule types), the rule's `Status` begins at `CREATING` and transitions to `COMPLETE` once the rule is provisioned: for `PartnerThreatProtection`, when the marketplace entitlement is verified, and for `AutoAllowlist`, when DNS Firewall has read the look-back window of every VPC that uses the rule group, which can take days for a rule group that thousands of VPCs use. If provisioning of a `PartnerThreatProtection` rule fails, `Status` becomes `CREATION_FAILED` and `StatusMessage` contains a human-readable reason; the rule is then immutable and must be removed with [DeleteFirewallRule]().
         flag:
             action: |-
                 The action that DNS Firewall should take on a DNS query when it matches one of the domains in the rule's domain list, or a threat in a DNS Firewall Advanced rule:
@@ -284,9 +284,9 @@ commands:
                 - `FirewallAdvancedThreatCategory` — match an Amazon Web Services-managed advanced threat category (for example, `PHISHING`).
                 - `DnsThreatProtection` — match a built-in DNS Firewall Advanced threat detector (`DGA`, `DNS_TUNNELING`, or `DICTIONARY_DGA`).
                 - `PartnerThreatProtection` — match a third-party threat feed delivered through Amazon Web Services Marketplace. The selected partner must be an active subscription on the calling account.
-                - `AutoAllowlist` — automatically observe the domains that the VPCs associated with the rule group resolve, and allow the ones that you approve. See [AutoAllowlistConfig]().
+                - `AutoAllowlist` — observe the DNS traffic of the VPCs that use the rule group, through a rule group association or a Route 53 Profile, and allow the domains that you approve. See [AutoAllowlistConfig]().
 
-                To enumerate the values supported in your account, call [ListFirewallRuleTypes](). It doesn't return `AutoAllowlist`.
+                To enumerate the values supported in your account, call [ListFirewallRuleTypes]().
             generate-cli-skeleton: |-
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
@@ -343,7 +343,7 @@ commands:
         command: |-
             Creates a Route 53 Resolver on an Outpost.
 
-            This operation applies to first-generation Outposts only. On second-generation Outposts, Resolver is enabled by default and managed automatically by Amazon Web Services, so you don't need to create it.
+            This operation applies to first-generation Outposts only. By default, Amazon Web Services doesn't set up Resolver on second-generation Outposts. To use Resolver on a second-generation Outpost, contact Amazon Web Services Support. If your second-generation Outpost already has Resolver, it keeps it.
         flag:
             cli-input-json: |-
                 Reads arguments from the JSON string provided.
@@ -414,10 +414,7 @@ commands:
 
                 When you enable IPv6 internet access, use network controls like security groups, NACLs, or egress-only internet gateways to protect the endpoint ENIs from unsolicited ingress traffic. Be aware that some network controls can affect DNS query throughput due to connection tracking. For more information, see [Amazon EC2 security group connection tracking](https://docs.aws.amazon.com/ec2/latest/userguide/security-group-connection-tracking.html) and [Resolver endpoint scaling](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/best-practices-resolver-endpoint-scaling.html).
             name: A friendly name that lets you easily find a configuration in the Resolver dashboard in the Route 53 console.
-            outpost-arn: |-
-                The Amazon Resource Name (ARN) of the Outpost. If you specify this, you must also specify a value for the `PreferredInstanceType`.
-
-                Resolver endpoints on Outposts are supported on first-generation Outposts only. Inbound and outbound Resolver endpoints aren't supported on second-generation Outposts.
+            outpost-arn: The Amazon Resource Name (ARN) of the Outpost. If you specify this, you must also specify a value for the `PreferredInstanceType`.
             preferred-instance-type: The instance type. If you specify this, you must also specify a value for the `OutpostArn`.
             protocols: |-
                 The protocols you want to use for the endpoint. DoH-FIPS is applicable for default inbound endpoints only.
@@ -553,6 +550,8 @@ commands:
             Deletes the specified firewall rule. Identify the rule using either `FirewallDomainListId` (for domain-list and DNS Firewall Advanced rules) or `FirewallThreatProtectionId` (for partner-managed and DNS Firewall Advanced rules) — together with `FirewallRuleGroupId`.
 
             `DeleteFirewallRule` is the only operation that succeeds against a rule whose `Status` is `CREATION_FAILED`.
+
+            To delete an AutoAllowlist rule, identify it by `FirewallThreatProtectionId`. Deleting an AutoAllowlist rule also deletes its managed domain list and the domains that you allowed.
         flag:
             cli-input-json: |-
                 Reads arguments from the JSON string provided.
@@ -568,7 +567,7 @@ commands:
                 This may  not  be  specified  along with --cli-input-yaml.
             firewall-domain-list-id: The ID of the domain list that's used in the rule.
             firewall-rule-group-id: The unique identifier of the firewall rule group that you want to delete the rule from.
-            firewall-threat-protection-id: The ID that is created for a DNS Firewall Advanced rule.
+            firewall-threat-protection-id: The ID that is created for a DNS Firewall Advanced rule. For an AutoAllowlist rule, use this ID to delete the rule.
             generate-cli-skeleton: |-
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
@@ -1328,9 +1327,9 @@ commands:
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
                 It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
-            firewall-domain-list-id: The ID of the AutoAllowlist rule's managed domain list. Provide this to list the domains that the rule currently allows.
+            firewall-domain-list-id: The ID of the AutoAllowlist rule's managed domain list. Provide this to list the domains that the rule currently allows. Only the AutoAllowlist rule's managed domain list is accepted. In this mode, each returned domain includes only `DomainName`, which ends with a trailing period (for example, `example.com.`), and you can't specify `QueryOptions`. Specify either `FirewallThreatProtectionId` or `FirewallDomainListId`, but not both.
             firewall-rule-group-id: The unique identifier of the firewall rule group that contains the rule.
-            firewall-threat-protection-id: The threat protection ID that identifies an AutoAllowlist rule. Provide this to list an AutoAllowlist rule's domains.
+            firewall-threat-protection-id: The threat protection ID that identifies an AutoAllowlist rule. Provide this to list an AutoAllowlist rule's domains. Specify either `FirewallThreatProtectionId` or `FirewallDomainListId`, but not both.
             generate-cli-skeleton: |-
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
@@ -1350,7 +1349,7 @@ commands:
                 This can help prevent the AWS service calls from timing out.
 
                 For usage examples, see Pagination in the AWS Command Line Interface User Guide.
-            query-options: Optional filters and sort order for the returned domains. If you don't specify this, the operation returns the `OBSERVED` domains sorted by `TIME_ADDED` in descending order. See [ListFirewallRuleDomainsQueryOptions]().
+            query-options: Optional filters and sort order for the returned domains. If you don't specify this, the operation returns the `OBSERVED` domains sorted by `TIME_ADDED` in descending order. Valid only with `FirewallThreatProtectionId`. See [ListFirewallRuleDomainsQueryOptions]().
             starting-token: |-
                 A token to specify where to start paginating.
                 This is the NextToken from a previously truncated response.
@@ -1467,8 +1466,6 @@ commands:
             Retrieves the rule-type variants that can be used in the `FirewallRuleType` field of [CreateFirewallRule]() and [UpdateFirewallRule](). Each returned [FirewallRuleTypeDefinition]() identifies one variant + value combination — for example, `FirewallAdvancedContentCategory` + `VIOLENCE_AND_HATE_SPEECH`, or `PartnerThreatProtection` + a partner-managed feed.
 
             The supported `RuleType` filter values are `FirewallAdvancedContentCategory`, `FirewallAdvancedThreatCategory`, `DnsThreatProtection`, and `PartnerThreatProtection`. When a returned definition's variant requires an external subscription (currently only `PartnerThreatProtection`), the response also includes a [SubscriptionInfo]() identifying the Amazon Web Services Marketplace product that backs it; absence of `SubscriptionInfo` means the variant is fully managed by Amazon Web Services and requires no separate subscription.
-
-            This operation doesn't return the `AutoAllowlist` variant. Configure an AutoAllowlist rule with [AutoAllowlistConfig]().
         flag:
             cli-input-json: |-
                 Reads arguments from the JSON string provided.
@@ -2326,7 +2323,7 @@ commands:
                 - `DnsThreatProtection` — match a built-in DNS Firewall Advanced threat detector (`DGA`, `DNS_TUNNELING`, or `DICTIONARY_DGA`).
                 - `PartnerThreatProtection` — match a third-party threat feed delivered through Amazon Web Services Marketplace. The selected partner must be an active subscription on the calling account.
 
-                To enumerate the values supported in your account, call [ListFirewallRuleTypes](). It doesn't return `AutoAllowlist`.
+                To enumerate the values supported in your account, call [ListFirewallRuleTypes]().
 
                 You can't specify `FirewallRuleType` when you update an AutoAllowlist rule, even with its current values. `InitialDataTimeframeHours` and `ImportFromFirewallDomainListId` can't be changed. To change them, delete the rule and create a new one. Deleting an AutoAllowlist rule also deletes its managed domain list and the domains that you allowed.
             firewall-threat-protection-id: The DNS Firewall Advanced rule ID.

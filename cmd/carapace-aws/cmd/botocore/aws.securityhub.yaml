@@ -284,6 +284,52 @@ commands:
         --cli-input-json=: Read arguments from the JSON string provided.
         --cli-input-yaml=: Read arguments from the YAML string provided.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+    - name: create-provider-deployment
+      description: Creates a provider deployment.
+      flags:
+        --auto-deployment-mode=: Specifies whether Security Hub starts the deployment automatically.
+        --capability-id=!: The identifier of the capability to include in the provider deployment.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: A unique, case-sensitive identifier that you provide to make sure that the operation completes no more than one time.
+        --cross-account-role-arns=:
+            description: The ARN of a role in the management account of your organization.
+            nargs: -1
+        --deployment-parameters=:
+            description: Values for the parameters of the capability template, as key-value pairs.
+            nargs: -1
+        --deployment-targets=!: The organizational units (OUs) or the organization root to deploy to.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --invoker-role-arn=!: The ARN of the deployment invoker role.
+        --tags=: The tags to add to the provider deployment.
+        --target-regions=!:
+            description: The Amazon Web Services Regions to deploy to.
+            nargs: -1
+        --tenant-id=!: The identifier of the provider tenant to create the deployment for.
+      completion:
+        flag:
+            auto-deployment-mode:
+                - ENABLED
+                - DISABLED
+    - name: create-provider-tenant
+      description: Creates a provider tenant for an Extended plan product.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: A unique, case-sensitive identifier that you provide to make sure that the operation completes no more than one time.
+        --encryption-key-type=: The type of key that Security Hub uses to encrypt the tenant data.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --kms-encryption-key-id=: The customer managed key in Key Management Service (KMS) that Security Hub uses to encrypt the tenant data.
+        --product-id=!: The identifier of the Extended plan product.
+        --tags=: The tags to add to the provider tenant.
+        --tenant-data=:
+            description: The provider sign-up information, as a list of key-value pairs.
+            nargs: -1
+      completion:
+        flag:
+            encryption-key-type:
+                - CUSTOMER_MANAGED_KEY
+                - AWS_OWNED_KEY
     - name: create-ticket-v2
       description: Grants permission to create a ticket in the chosen ITSM based on finding information for the provided finding metadata UID.
       flags:
@@ -381,6 +427,22 @@ commands:
         --cli-input-json=: Read arguments from the JSON string provided.
         --cli-input-yaml=: Read arguments from the YAML string provided.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+    - name: delete-provider-deployment
+      description: Deletes a provider deployment and the resources that it deployed to the accounts in your organization.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: A unique, case-sensitive identifier that you provide to make sure that the operation completes no more than one time.
+        --deployment-id=!: The identifier of the provider deployment to delete.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+    - name: delete-provider-tenant
+      description: Deletes a provider tenant.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: A unique, case-sensitive identifier that you provide to make sure that the operation completes no more than one time.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --tenant-id=!: The identifier of the provider tenant to delete.
     - name: describe-action-targets
       description: Returns a list of the custom action targets in Security Hub CSPM in your account.
       flags:
@@ -790,6 +852,20 @@ commands:
         --cli-input-json=: Read arguments from the JSON string provided.
         --cli-input-yaml=: Read arguments from the YAML string provided.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+    - name: get-provider-deployment
+      description: Returns the details of a provider deployment, including its status.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --deployment-id=!: The identifier of the provider deployment to retrieve.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+    - name: get-provider-tenant
+      description: Returns the details of a provider tenant, including the tenant data.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --tenant-id=!: The identifier of the provider tenant to retrieve.
     - name: get-recommended-policy-v2
       description: Retrieves the recommended policy to remediate a Security Hub finding.
       flags:
@@ -1169,6 +1245,30 @@ commands:
             feature:
                 - SecurityHub
                 - SecurityHubV2
+    - name: list-provider-deployments
+      description: Returns a list of the provider deployments in your account.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of results to return in a single call.
+        --next-token=: The token required for pagination.
+        --page-size=: The size of each page to get in the AWS service call.
+        --starting-token=: A token to specify where to start paginating.
+        --tenant-id=: Filters the results to deployments for the specified provider tenant.
+    - name: list-provider-tenants
+      description: Returns a list of the provider tenants in your account.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of results to return in a single call.
+        --next-token=: The token required for pagination.
+        --page-size=: The size of each page to get in the AWS service call.
+        --product-id=: Filters the results to tenants for the specified product.
+        --starting-token=: A token to specify where to start paginating.
     - name: list-security-control-definitions
       description: Lists all of the security controls that apply to a specified standard.
       flags:
@@ -1203,6 +1303,27 @@ commands:
         --cli-input-yaml=: Read arguments from the YAML string provided.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
         --resource-arn=!: The ARN of the resource to retrieve tags for.
+    - name: put-provider-parameters
+      description: Reports the status of a provisioning request to Security Hub, and sends the provider parameters.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: A unique, case-sensitive identifier that you provide to make sure that the operation completes no more than one time.
+        --customer-account-id=!: The Amazon Web Services account ID of the customer that the provisioning request is for.
+        --failed-reason=: The reason that the provisioning failed.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --message-id=!: The identifier of the provisioning request that Security Hub sent to the provider.
+        --provider-parameters=:
+            description: The values of the provider parameters that the capability template declares, as key-value pairs.
+            nargs: -1
+        --provisioning-status=!: The status of the provisioning.
+      completion:
+        flag:
+            provisioning-status:
+                - ACKNOWLEDGED
+                - IN_PROGRESS
+                - COMPLETED
+                - FAILED
     - name: register-connector-v2
       description: Grants permission to complete the authorization based on input parameters.
       flags:
@@ -1238,6 +1359,14 @@ commands:
         --name=: An optional, user-provided name for the export job that helps you identify it in `ListExportJobsV2` results.
         --output-configuration=!: Specifies what data to export and how to format it.
         --scopes=: Limits the export to findings from specific organizational units (OUs) or from the delegated administrator's organization.
+    - name: start-provider-deployment
+      description: Starts a provider deployment.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: A unique, case-sensitive identifier that you provide to make sure that the operation completes no more than one time.
+        --deployment-id=!: The identifier of the provider deployment to start.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
     - name: tag-resource
       description: Adds one or more tags to a resource.
       flags:
@@ -1375,6 +1504,46 @@ commands:
             auto-enable-standards:
                 - NONE
                 - DEFAULT
+    - name: update-provider-deployment
+      description: Updates a provider deployment.
+      flags:
+        --auto-deployment-mode=: Specifies whether Security Hub starts the deployment automatically after the provider completes the provisioning.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: A unique, case-sensitive identifier that you provide to make sure that the operation completes no more than one time.
+        --cross-account-role-arns=:
+            description: The ARN of a role in the management account of your organization.
+            nargs: -1
+        --deployment-id=!: The identifier of the provider deployment to update.
+        --deployment-parameters=:
+            description: Values for the parameters of the capability template, as key-value pairs.
+            nargs: -1
+        --deployment-targets=: The organizational units (OUs) or the organization root to deploy to.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --invoker-role-arn=: The ARN of the deployment invoker role.
+        --target-regions=:
+            description: The Amazon Web Services Regions to deploy to.
+            nargs: -1
+      completion:
+        flag:
+            auto-deployment-mode:
+                - ENABLED
+                - DISABLED
+    - name: update-provider-tenant
+      description: Updates a provider tenant.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: A unique, case-sensitive identifier that you provide to make sure that the operation completes no more than one time.
+        --encryption-key-type=: The type of key that Security Hub uses to encrypt the tenant data.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --kms-encryption-key-id=: The customer managed key in Key Management Service (KMS) that Security Hub uses to encrypt the tenant data.
+        --tenant-id=!: The identifier of the provider tenant to update.
+      completion:
+        flag:
+            encryption-key-type:
+                - CUSTOMER_MANAGED_KEY
+                - AWS_OWNED_KEY
     - name: update-security-control
       description: Updates the properties of a security control.
       flags:
