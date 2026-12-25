@@ -17325,6 +17325,7 @@ commands:
 
                 - `association.state` - The state of the association (`associating` | `associated` | `disassociating`).
                 - `association.transit-gateway-route-table-id` - The ID of the route table for the transit gateway.
+                - `association.transit-gateway-policy-table-id` - The ID of the policy table for the transit gateway.
                 - `resource-id` - The ID of the resource.
                 - `resource-owner-id` - The ID of the Amazon Web Services account that owns the resource.
                 - `resource-type` - The resource type. Valid values are `vpc` | `vpn` | `direct-connect-gateway` | `peering` | `connect`.
@@ -23064,6 +23065,7 @@ commands:
 
                 - Elastic IP addresses
                 - Application Load Balancers
+                - Network Load Balancers
                 - Amazon RDS
                 - NAT gateways in regional availability mode
                 - Lambda Network Connector
@@ -26092,6 +26094,7 @@ commands:
 
                 - Elastic IP addresses
                 - Application Load Balancers
+                - Network Load Balancers
                 - Amazon RDS
                 - NAT gateways in regional availability mode
                 - Lambda Network Connector
@@ -29708,6 +29711,7 @@ commands:
             - Not all instance types support IPv6 addresses. For more information, see [Instance types](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html).
             - If you don't specify a security group ID, we use the default security group for the VPC. For more information, see [Security groups](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-network-security.html).
             - If any of the AMIs have a product code attached for which the user has not subscribed, the request fails.
+            - You can no longer launch an instance from an Amazon S3-backed AMI. The request fails with the `UnsupportedOperation` error and the following message: `Amazon S3-backed AMI ami-id can no longer be used to launch instances. Use an Amazon EBS-backed AMI instead.` Amazon EC2 returns the same error when you specify `DryRun`. This restriction applies whether you specify the AMI directly on the request or through a launch template.
 
             You can create a [launch template](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-launch-templates.html), which is a resource that contains the parameters to launch an instance. When you launch an instance using [RunInstances](), you can specify the launch template instead of specifying the launch parameters.
 
@@ -29777,7 +29781,10 @@ commands:
 
                 You can't enable hibernation and Amazon Web Services Nitro Enclaves on the same instance.
             iam-instance-profile: The name or Amazon Resource Name (ARN) of an IAM instance profile.
-            image-id: The ID of the AMI. An AMI ID is required to launch an instance and must be specified here or in a launch template.
+            image-id: |-
+                The ID of the AMI. An AMI ID is required to launch an instance and must be specified here or in a launch template.
+
+                You can no longer use an Amazon S3-backed AMI to launch an instance, whether specified directly here or through a launch template. Use an Amazon EBS-backed AMI instead.
             instance-initiated-shutdown-behavior: |-
                 Indicates whether an instance stops or terminates when you initiate shutdown from the instance (using the operating system command for system shutdown).
 
@@ -29855,6 +29862,7 @@ commands:
                 - Volumes
                 - Spot Instance requests
                 - Network interfaces
+                - Secondary interfaces
 
                 To tag a resource after it has been created, see [CreateTags](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateTags.html).
             user-data: The user data to make available to the instance. User data must be base64-encoded. Depending on the tool or SDK that you're using, the base64-encoding might be performed for you. For more information, see [Run commands at launch using instance user data](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/user-data.html).
