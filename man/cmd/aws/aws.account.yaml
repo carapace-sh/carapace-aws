@@ -12,6 +12,8 @@ commands:
 
                 This operation can only be called from the management account or the delegated administrator account of an organization for a member account.
 
+                The `AccountId` is optional. If you omit it, the operation applies to the calling account. Omitting `AccountId` is supported when the caller is the management account of an organization that has multi-party approval enabled.
+
                 The management account can't specify its own `AccountId`.
             cli-input-json: |-
                 Reads arguments from the JSON string provided.
@@ -30,6 +32,7 @@ commands:
                 This may  not  be  specified  along with --cli-input-yaml.
             otp: The OTP code sent to the `PrimaryEmail` specified on the `StartPrimaryEmailUpdate` API call.
             primary-email: The new primary email address for use with the specified account. This must match the `PrimaryEmail` from the `StartPrimaryEmailUpdate` API call.
+            requester-comment: An optional comment, up to 200 characters. When multi-party approval protects the account, accepting the update starts an approval session for the associated team, and the approvers see this comment with the approval request.
     - name: delete-alternate-contact
       description: Deletes the specified alternate contact from an Amazon Web Services account.
       documentation:
@@ -66,6 +69,28 @@ commands:
             generate-cli-skeleton: |-
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
+    - name: delete-mpa-configuration
+      description: Removes multi-party approval from the calling management account.
+      documentation:
+        command: Removes multi-party approval from the calling management account. This operation starts an approval session for the currently associated team and returns an HTTP 202 response. Multi-party approval stays in effect for your account until the team approves the session.
+        flag:
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            client-token: A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request with the same client token and the same parameters, the operation returns the result of the original request without an error and doesn't start a new approval session. If you use the same client token with different parameters, the operation returns a `ConflictException`. Amazon Web Services SDKs generate a client token for you if you don't specify one.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            requester-comment: An optional comment, up to 200 characters, that the approvers see with the approval request. Use it to explain why you're removing multi-party approval.
     - name: disable-region
       description: Disables (opts-out) a particular Region for an account.
       documentation:
@@ -248,6 +273,26 @@ commands:
                 The management account can't specify its own `AccountId`; it must call the operation in standalone context by not including the `AccountId` parameter.
 
                 To call this operation on an account that is not a member of an organization, then don't specify this parameter, and call the operation using an identity belonging to the account whose contacts you wish to retrieve or modify.
+    - name: get-mpa-configuration
+      description: Returns the multi-party approval configuration of the calling account, which must be the management account of an organization.
+      documentation:
+        command: Returns the multi-party approval configuration of the calling account, which must be the management account of an organization. A call from any other account returns an `AccessDeniedException`.
+        flag:
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
     - name: get-primary-email
       description: Retrieves the primary email address for the specified account.
       documentation:
@@ -257,6 +302,8 @@ commands:
                 Specifies the 12-digit account ID number of the Amazon Web Services account that you want to access or modify with this operation. To use this parameter, the caller must be an identity in the [organization's management account](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_getting-started_concepts.html#account) or a delegated administrator account. The specified account ID must be a member account in the same organization. The organization must have [all features enabled](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_org_support-all-features.html), and the organization must have [trusted access](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_integrate_services.html) enabled for the Account Management service, and optionally a [delegated admin](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_getting-started_concepts.html#delegated-admin) account assigned.
 
                 This operation can only be called from the management account or the delegated administrator account of an organization for a member account.
+
+                The `AccountId` is optional. If you omit it, the operation returns the primary email address of the calling account. Omitting `AccountId` is supported when the caller is the management account of an organization that has multi-party approval enabled.
 
                 The management account can't specify its own `AccountId`.
             cli-input-json: |-
@@ -277,12 +324,14 @@ commands:
     - name: get-primary-email-update-status
       description: Retrieves the status of the most recent primary email update for the specified account.
       documentation:
-        command: Retrieves the status of the most recent primary email update for the specified account. For complete details about how to update the primary email address, see [Update the primary email address for your AWS account](https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-update-root-user-email.html).
+        command: Retrieves the status of the most recent primary email update for the specified account. For more information about updating the primary email address, see [Update the primary email address for your AWS account](https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-update-root-user-email.html).
         flag:
             account-id: |-
                 Specifies the 12-digit account ID number of the Amazon Web Services account that you want to access or modify with this operation. To use this parameter, the caller must be an identity in the [organization's management account](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_getting-started_concepts.html#account) or a delegated administrator account. The specified account ID must be a member account in the same organization. The organization must have [all features enabled](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_org_support-all-features.html), and the organization must have [trusted access](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_integrate_services.html) enabled for the Account Management service, and optionally a [delegated admin](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_getting-started_concepts.html#delegated-admin) account assigned.
 
                 This operation can only be called from the management account or the delegated administrator account of an organization for a member account.
+
+                The `AccountId` is optional. If you omit it, the operation returns the status of the most recent primary email update request for the calling account.
 
                 The management account can't specify its own `AccountId`.
             cli-input-json: |-
@@ -452,6 +501,8 @@ commands:
         command: |-
             Updates the primary contact information of an Amazon Web Services account.
 
+            Changing the phone number doesn't send a verification code. To verify the new phone number, call [SendPhoneNumberVerification]().
+
             For complete details about how to use the primary contact operations, see [Update the primary contact for your Amazon Web Services account](https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-update-contact-primary.html).
         flag:
             account-id: |-
@@ -476,11 +527,42 @@ commands:
             generate-cli-skeleton: |-
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
-    - name: send-phone-number-verification
-      description: Sends a one-time passcode to the phone number in the primary contact information of an Amazon Web Services account.
+    - name: put-mpa-configuration
+      description: Enables multi-party approval for the calling management account, or changes its approval team.
       documentation:
         command: |-
-            Sends a one-time passcode to the phone number in the primary contact information of an Amazon Web Services account. Use [VerifyPhoneNumber]() to submit the passcode and complete the verification.
+            Enables multi-party approval for the calling management account, or changes its approval team. The operation starts the required approval sessions and returns an HTTP 202 response. The change takes effect only after every session is approved.
+
+            To enable multi-party approval, the new team must approve. To change the team, both the new team and the currently associated team must approve.
+
+            Each approval session lasts 24 hours. If a session is rejected or expires, the configuration doesn't change. The account can have only one pending configuration request at a time.
+
+            When multi-party approval isn't yet enabled, the request must come from the root user of the management account.
+        flag:
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            client-token: A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request with the same client token and the same parameters, the operation returns the result of the original request without an error and doesn't start new approval sessions. If you use the same client token with different parameters, the operation returns a `ConflictException`. Amazon Web Services SDKs generate a client token for you if you don't specify one.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            mpa-approval-team-arn: The Amazon Resource Name (ARN) of the multi-party approval team to associate with the account. The team must be an `AWS::MPA::ApprovalTeam` in the calling account, must be active, and must not be pending deletion. It must be different from the team that is currently associated with the account.
+            protected-actions-version: The version of protected actions to apply to the account. When you enable multi-party approval, including when you re-enable it after removing it, you must specify the newest version (`V1`). When you change an existing configuration, you can keep the current version or move to a newer version. You can't move to an older version.
+            requester-comment: An optional comment, up to 200 characters, that the approvers see with the approval request. Use it to explain why you're making the change.
+    - name: send-phone-number-verification
+      description: Sends a one-time passcode (OTP) by SMS to the primary contact phone number that is currently associated with the specified Amazon Web Services account, to begin verifying that phone number.
+      documentation:
+        command: |-
+            Sends a one-time passcode (OTP) by SMS to the primary contact phone number that is currently associated with the specified Amazon Web Services account, to begin verifying that phone number. You do not supply a phone number in the request; the operation uses the number currently on file for the account. To use this operation, you must have the `account:SendPhoneNumberVerification` IAM permission. After the code is delivered, call [VerifyPhoneNumber]() with that code to complete verification.
 
             For complete details about how to use the primary contact operations, see [Update the primary contact for your Amazon Web Services account](https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-update-contact-primary.html).
         flag:
@@ -519,6 +601,8 @@ commands:
 
                 This operation can only be called from the management account or the delegated administrator account of an organization for a member account.
 
+                The `AccountId` is optional. If you omit it, the operation applies to the calling account. Omitting `AccountId` is supported when the caller is the management account of an organization that has multi-party approval enabled.
+
                 The management account can't specify its own `AccountId`.
             cli-input-json: |-
                 Reads arguments from the JSON string provided.
@@ -537,10 +621,12 @@ commands:
                 This may  not  be  specified  along with --cli-input-yaml.
             primary-email: The new primary email address (also known as the root user email address) to use in the specified account.
     - name: verify-phone-number
-      description: Verifies the phone number in the primary contact information of an Amazon Web Services account by submitting the one-time passcode that [SendPhoneNumberVerification]() sent to that phone number.
+      description: Completes verification of the primary contact phone number for the specified Amazon Web Services account by submitting the one-time passcode (OTP) that was delivered by [SendPhoneNumberVerification]().
       documentation:
         command: |-
-            Verifies the phone number in the primary contact information of an Amazon Web Services account by submitting the one-time passcode that [SendPhoneNumberVerification]() sent to that phone number.
+            Completes verification of the primary contact phone number for the specified Amazon Web Services account by submitting the one-time passcode (OTP) that was delivered by [SendPhoneNumberVerification](). You do not supply a phone number in the request; the operation verifies the number that the code was sent to. To use this operation, you must have the `account:VerifyPhoneNumber` IAM permission.
+
+            If the primary contact phone number changes after you call [SendPhoneNumberVerification](), this operation returns a `ConflictException`. Call [SendPhoneNumberVerification]() again to send a code to the current phone number. If the code is incorrect or has expired, request a new code and try again.
 
             For complete details about how to use the primary contact operations, see [Update the primary contact for your Amazon Web Services account](https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-update-contact-primary.html).
         flag:
@@ -569,6 +655,9 @@ commands:
             generate-cli-skeleton: |-
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
-            otp: The one-time passcode sent to the phone number in the primary contact information by the `SendPhoneNumberVerification` operation.
+            otp: The one-time passcode (OTP) that was sent by SMS to the account's primary contact phone number by a call to [SendPhoneNumberVerification](). The code expires 5 minutes after it is sent. If you call [SendPhoneNumberVerification]() again, codes that were sent earlier no longer work.
 documentation:
-    command: Operations for Amazon Web Services Account Management
+    command: |-
+        Amazon Web Services Account Management provides operations to view and modify the settings of an Amazon Web Services account. You can manage the account name and the primary contact information, and verify the contact phone number. You can also set the alternate contacts for billing, operations, and security. You can update the primary email address and control the Amazon Web Services Regions available to the account.
+
+        By default, an operation applies to the account that calls it. If you are in an Organizations management account or a delegated administrator account, you can specify the account ID of a member account in the same organization.

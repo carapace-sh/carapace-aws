@@ -6,7 +6,7 @@ commands:
       description: The CreateCluster API allows you to create both single-Region clusters and multi-Region clusters.
       documentation:
         command: |-
-            The CreateCluster API allows you to create both single-Region clusters and multi-Region clusters. Use the *multiRegionProperties* parameter to create a cluster that is part of a multi-Region cluster. A multi-Region cluster has either two peer Regions and a witness Region, or three peer Regions and no witness Region.
+            The CreateCluster API allows you to create both single-Region clusters and multi-Region clusters. Use the *multiRegionProperties* parameter to create a multi-Region cluster. A multi-Region cluster has either two peer Regions and a witness Region, or three peer Regions and no witness Region.
 
             Creating multi-Region clusters requires additional IAM permissions beyond those needed for single-Region clusters, as detailed in the **Required permissions** section below.
 
@@ -79,24 +79,57 @@ commands:
 
                 If you don't specify a client token, the Amazon Web Services SDK automatically generates one.
             deletion-protection-enabled: If enabled, you can't delete your cluster. You must first disable this property before you can delete your cluster.
+            early-access: |-
+                The early-access features to enable for the cluster. Each feature can appear only once. For example:
+
+                version-upgrades
+
+                Makes the cluster eligible for a major version upgrade. To upgrade the cluster, use the Aurora DSQL console.
+
+                preview-versions
+
+                You can create the cluster on a preview major version. You must specify the preview version in `versions`.
+
+                Both `version-upgrades` and `preview-versions` require an ephemeral cluster, so you must also specify `ephemeral`:
+
+                - To create an ephemeral cluster on a preview version, specify `ephemeral`, `preview-versions` in `earlyAccess`, and one preview version in `versions`.
+                - To create an ephemeral cluster from a source, specify `ephemeral` and `version-upgrades` in `earlyAccess`, and omit `versions`. You can't specify `preview-versions` together with `source`.
+
+                You can't add or remove early-access features after you create the cluster.
+            ephemeral: |-
+                The amount of time that the cluster exists before Aurora DSQL deletes it automatically, as an ISO 8601 duration such as `PT12H` or `P3D`. The maximum is 7 days (`P7D`). If you omit this parameter, the cluster isn't ephemeral.
+
+                If you specify `ephemeral`, you must also specify at least one feature in `earlyAccess`. You can't create an ephemeral multi-Region cluster, and you can't change how long an ephemeral cluster exists after you create it.
+
+                You can't recover an ephemeral cluster to an earlier point in time. Its recovery period is 0, even if you create it from a source cluster that has a recovery period. If you specify `ephemeral` and a `recoveryPeriodInDays` greater than 0, the request fails.
             generate-cli-skeleton: |-
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
             kms-encryption-key: The KMS key that encrypts and protects the data on your cluster. You can specify the ARN, ID, or alias of an existing key or have Amazon Web Services create a default key for you.
             metric-groups: The metric groups to enable for advanced monitoring on the cluster. Advanced monitoring collects detailed database metrics and logs to help you analyze and resolve performance issues. If you omit this parameter, no metric groups are enabled.
-            multi-region-properties: Specifies the multi-Region cluster configuration for the new cluster, such as the `multiRegionEnabled` setting, a witness Region, or a set of linked clusters. The members you provide depend on the cluster's topology.
+            multi-region-properties: Specifies the multi-Region cluster configuration for the new cluster, such as the `multiRegionEnabled` setting, a witness Region, or a set of peer clusters. The members you provide depend on the cluster's topology.
             policy: An optional resource-based policy document in JSON format that defines access permissions for the cluster.
             recovery-period-in-days: |-
                 The number of days that you can recover the cluster to an earlier point in time. To opt the cluster out of point-in-time recovery, specify 0.
 
-                If you don't specify `recoveryPeriodInDays` and you create a new cluster, it defaults to 0. If you create a cluster from a source and don't specify it, the new cluster copies the source cluster's recovery period.
+                If you don't specify `recoveryPeriodInDays` and you create a new cluster, it defaults to 0. If you create a cluster from a source and don't specify it, the new cluster copies the source cluster's recovery period, unless the new cluster is ephemeral.
+
+                You can't recover an ephemeral cluster to an earlier point in time. If you specify `ephemeral`, the recovery period is 0, even if you create the cluster from a source cluster that has a recovery period. If you specify `ephemeral` and a `recoveryPeriodInDays` greater than 0, the request fails.
             source: |-
                 The data to create the cluster from. To create a cluster from a source cluster's data at a point in time, specify `pointInTime`. If you omit this parameter, the cluster is created empty.
 
                 Creating a cluster from a source doesn't change the source cluster. The new cluster is `CREATING` until its data is restored. While it is, *GetCluster* returns its progress in `creationProgressPercent`.
 
+                To create an ephemeral copy of the source cluster, also specify `ephemeral` and `earlyAccess`.
+
                 To create a multi-Region cluster from a multi-Region source, call *CreateCluster* in each Region with that Region's source cluster and the same point in time, then peer the new clusters. If the Regions don't agree on the source, the clusters fail when they peer, and *GetCluster* returns the reason in `statusReason`.
             tags: A map of key and value pairs to use to tag your cluster.
+            versions: |-
+                The major version to create the cluster on. Specify one version. If you omit this parameter, Aurora DSQL chooses the version.
+
+                To create a cluster on a preview version, such as `MVR.2026.1`, also specify `preview-versions` in `earlyAccess` and a duration in `ephemeral`.
+
+                You can't specify `versions` together with `source`. A cluster that you create from a source uses the source cluster's version.
     - name: create-stream
       description: Creates a new change data capture (CDC) stream for an Aurora DSQL cluster.
       documentation:
@@ -581,7 +614,10 @@ commands:
 
                 To view the metric groups enabled on a cluster, use *GetCluster*.
             multi-region-properties: The new multi-Region cluster configuration settings to be applied during an update operation.
-            recovery-period-in-days: The number of days that you can recover the cluster to an earlier point in time. To opt the cluster out of point-in-time recovery, specify 0. If you omit this parameter, the recovery period doesn't change.
+            recovery-period-in-days: |-
+                The number of days that you can recover the cluster to an earlier point in time. To opt the cluster out of point-in-time recovery, specify 0. If you omit this parameter, the recovery period doesn't change.
+
+                You can't specify a value greater than 0 for an ephemeral cluster.
     - name: wait
       description: Wait  until  a particular condition is satisfied.
       commands:
