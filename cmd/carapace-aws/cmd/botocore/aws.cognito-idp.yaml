@@ -246,8 +246,14 @@ commands:
         --cli-input-yaml=: Read arguments from the YAML string provided.
         --client-metadata=: A map of custom key-value pairs that you can provide as input for any custom workflows that this action triggers.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --message-action=: Set to `SUPPRESS` to suppress sending the password-reset message.
         --user-pool-id=!: The ID of the user pool where you want to reset the user's password.
         --username=!: The name of the user that you want to query or modify.
+      completion:
+        flag:
+            message-action:
+                - SEND
+                - SUPPRESS
     - name: admin-respond-to-auth-challenge
       description: Some API operations in a user pool generate a challenge, like a prompt for an MFA code, for device authentication that bypasses MFA, or for a custom authentication challenge.
       flags:
@@ -380,6 +386,15 @@ commands:
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
         --user-pool-id=!: The ID of the user pool where you want to sign out a user.
         --username=!: The name of the user that you want to query or modify.
+    - name: associate-managed-login-branding
+      description: Assigns an Amazon Cognito managed login branding style to an app client.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-id=!: The ID of the app client that you want to display the requested branding style.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --managed-login-branding-id=!: The ID of the branding style that you want the app client to display.
+        --user-pool-id=!: The ID of the user pool that contains the branding style and the app client.
     - name: associate-software-token
       description: Begins setup of time-based one-time password (TOTP) multi-factor authentication (MFA) for a user, with a unique private key that Amazon Cognito generates and returns in the API response.
       flags:
@@ -388,6 +403,15 @@ commands:
         --cli-input-yaml=: Read arguments from the YAML string provided.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
         --session=: The session identifier that maintains the state of authentication requests and challenge responses.
+    - name: associate-terms
+      description: Assigns a set of Amazon Cognito terms documents to an app client.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-id=!: The ID of the app client that you want to display the requested terms documents.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --terms-id=!: The ID of the terms documents that you want the app client to display.
+        --user-pool-id=!: The ID of the user pool that contains the terms documents and the app client.
     - name: cancel-point-in-time-recovery
       description: Cancels a point-in-time recovery of a user pool before Amazon Cognito applies any changes.
       flags:
@@ -456,7 +480,7 @@ commands:
     - name: create-cimd-policy
       description: Creates a Client ID Metadata Document (CIMD) policy for an app client.
       flags:
-        --cache-duration=: The length of time, in seconds, that Amazon Cognito caches a client metadata document that it retrieved from a URL that matches the policy.
+        --cache-duration=: The length of time, in seconds, that Amazon Cognito caches a client metadata document when the document's `Cache-Control` header doesn't set a `max-age` between one day and one year.
         --cli-input-json=: Read arguments from the JSON string provided.
         --cli-input-yaml=: Read arguments from the YAML string provided.
         --client-id=!: The ID of the app client that you want to associate with the CIMD policy.
@@ -502,15 +526,16 @@ commands:
                 - SignInWithApple
                 - OIDC
     - name: create-managed-login-branding
-      description: Creates a new set of branding settings for a user pool style and associates it with an app client.
+      description: Creates a new set of branding settings for a user pool style in Amazon Cognito.
       flags:
         --assets=:
             description: An array of image files that you want to apply to functions like backgrounds, logos, and icons.
             nargs: -1
         --cli-input-json=: Read arguments from the JSON string provided.
         --cli-input-yaml=: Read arguments from the YAML string provided.
-        --client-id=!: The app client that you want to create the branding style for.
+        --client-id=: The app client that you want to display the new branding style.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --managed-login-branding-name=: A friendly name that identifies the new branding style in responses and in the branding editor.
         --no-use-cognito-provided-values: When true, applies the default branding style options.
         --settings=: A JSON file, encoded as a `Document` type, with the the settings that you want to apply to your style.
         --use-cognito-provided-values: When true, applies the default branding style options.
@@ -528,11 +553,11 @@ commands:
             nargs: -1
         --user-pool-id=!: The ID of the user pool where you want to create a resource server.
     - name: create-terms
-      description: Creates terms documents for the requested app client.
+      description: Creates terms documents in an Amazon Cognito user pool.
       flags:
         --cli-input-json=: Read arguments from the JSON string provided.
         --cli-input-yaml=: Read arguments from the YAML string provided.
-        --client-id=!: The ID of the app client where you want to create terms documents.
+        --client-id=: The ID of the app client that you want to display the new terms documents.
         --enforcement=!: This parameter is reserved for future use and currently accepts only one value.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
         --links=: A map of URLs to languages.
@@ -914,6 +939,24 @@ commands:
         --cli-input-yaml=: Read arguments from the YAML string provided.
         --domain=!: The domain that you want to describe.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+    - name: disassociate-managed-login-branding
+      description: Removes the assignment of a managed login branding style from an app client.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-id=!: The ID of the app client that you want to stop displaying the requested branding style.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --managed-login-branding-id=!: The ID of the branding style that you want the app client to stop displaying.
+        --user-pool-id=!: The ID of the user pool that contains the branding style and the app client.
+    - name: disassociate-terms
+      description: Removes the assignment of a set of terms documents from an app client.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-id=!: The ID of the app client that you want to stop displaying the requested terms documents.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --terms-id=!: The ID of the terms documents that you want the app client to stop displaying.
+        --user-pool-id=!: The ID of the user pool that contains the terms documents and the app client.
     - name: forget-device
       description: Given a device key, deletes a remembered device as the currently signed-in user.
       flags:
@@ -1196,6 +1239,25 @@ commands:
         --page-size=: The size of each page to get in the AWS service call.
         --starting-token=: A token to specify where to start paginating.
         --user-pool-id=!: The ID of the user pool where you want to list IdPs.
+    - name: list-managed-login-branding-associations
+      description: Returns the app clients that display a managed login branding style.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --managed-login-branding-id=!: The ID of the branding style whose app clients you want to list.
+        --max-results=: The maximum number of app clients that you want Amazon Cognito to return in the response.
+        --next-token=: This API operation returns a limited number of results.
+        --user-pool-id=!: The ID of the user pool that contains the branding style.
+    - name: list-managed-login-brandings
+      description: Returns the managed login branding styles in a user pool, with a summary of each.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-results=: The maximum number of branding styles that you want Amazon Cognito to return in the response.
+        --next-token=: This API operation returns a limited number of results.
+        --user-pool-id=!: The ID of the user pool where you want to list branding styles.
     - name: list-point-in-time-recoveries
       description: Lists the point-in-time recoveries of a user pool, including the active recovery and past recoveries.
       flags:
@@ -1233,6 +1295,16 @@ commands:
         --max-results=: The maximum number of terms documents that you want Amazon Cognito to return in the response.
         --next-token=: This API operation returns a limited number of results.
         --user-pool-id=!: The ID of the user pool where you want to list terms documents.
+    - name: list-terms-associations
+      description: Returns the app clients that display a set of terms documents.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-results=: The maximum number of app clients that you want Amazon Cognito to return in the response.
+        --next-token=: This API operation returns a limited number of results.
+        --terms-id=!: The ID of the terms documents whose app clients you want to list.
+        --user-pool-id=!: The ID of the user pool that contains the terms documents.
     - name: list-user-import-jobs
       description: Given a user pool ID, returns user import jobs and their details.
       flags:
@@ -1587,7 +1659,7 @@ commands:
     - name: update-cimd-policy
       description: Updates the configuration of a Client ID Metadata Document (CIMD) policy.
       flags:
-        --cache-duration=: The length of time, in seconds, that Amazon Cognito caches a client metadata document that it retrieved from a URL that matches the policy.
+        --cache-duration=: The length of time, in seconds, that Amazon Cognito caches a client metadata document when the document's `Cache-Control` header doesn't set a `max-age` between one day and one year.
         --cimd-policy-id=!: The ID of the CIMD policy that you want to update.
         --cli-input-json=: Read arguments from the JSON string provided.
         --cli-input-yaml=: Read arguments from the YAML string provided.
@@ -1599,7 +1671,7 @@ commands:
             nargs: -1
         --user-pool-id=!: The ID of the user pool that contains the CIMD policy.
     - name: update-client-metadata-url-state
-      description: Changes the cache state of a client metadata document URL for a client ID metadata document (CIMD) policy.
+      description: Changes the cache state of a client metadata document URL for a Client ID Metadata Document (CIMD) policy.
       flags:
         --action=!: The action to take on the cached client metadata document.
         --cimd-policy-id=!: The ID of the CIMD policy that the URL belongs to.
@@ -1662,6 +1734,7 @@ commands:
         --cli-input-yaml=: Read arguments from the YAML string provided.
         --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
         --managed-login-branding-id=: The ID of the managed login branding style that you want to update.
+        --managed-login-branding-name=: The new friendly name that you want to apply to the requested branding style.
         --no-use-cognito-provided-values: When `true`, applies the default branding style options.
         --settings=: A JSON file, encoded as a `Document` type, with the the settings that you want to apply to your style.
         --use-cognito-provided-values: When `true`, applies the default branding style options.
