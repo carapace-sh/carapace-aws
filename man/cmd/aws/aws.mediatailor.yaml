@@ -1105,18 +1105,20 @@ commands:
                 This may  not  be  specified  along with --cli-input-yaml.
             concurrent-executor-configuration: The configuration for a `CONCURRENT_EXECUTOR` function. Specifies the list of child functions to run in parallel, the maximum concurrency, an optional output block, and a timeout. Required when `FunctionType` is `CONCURRENT_EXECUTOR`.
             custom-output-configuration: The configuration for a `CUSTOM_OUTPUT` function. Specifies the runtime and output expressions. Required when `FunctionType` is `CUSTOM_OUTPUT`.
+            dash-node-processor-configuration: The runtime, node filter, optional run condition, and output expressions that define how this `DASH_NODE_PROCESSOR` function evaluates nodes. You need to configure this when `FunctionType` is `DASH_NODE_PROCESSOR`.
             description: A description of the function.
             function-id: The identifier of the function. The identifier must be unique within your account.
             function-type: |-
                 The type of the function, which determines what the function can do at runtime. Valid values:
 
-                - `CUSTOM_OUTPUT` – Evaluates expressions and produces output bindings with no external calls.
-                - `HTTP_REQUEST` – Makes an HTTP call to an external service and evaluates output expressions that can reference the response.
-                - `AWS_SERVICE_REQUEST` – Makes an authenticated request to a supported AWS service API and evaluates output expressions that can reference the response.
-                - `HLS_TAG_PROCESSOR` – Reads and changes HLS tags in the origin manifest at the `POST_ORIGIN_RESPONSE` lifecycle hook.
-                - `VAST_REQUEST` – Calls a VAST endpoint, parses the response as VAST, and makes the parsed ads available to output expressions.
-                - `SEQUENTIAL_EXECUTOR` – Runs a sequence of child functions in order, passing data between steps through temporary data.
-                - `CONCURRENT_EXECUTOR` – Runs a set of child functions in parallel, up to a maximum concurrency, and combines their output when all functions complete.
+                - `CUSTOM_OUTPUT` evaluates expressions and produces output bindings with no external calls.
+                - `HTTP_REQUEST` makes an HTTP call to an external service and evaluates output expressions that can reference the response.
+                - `AWS_SERVICE_REQUEST` makes an authenticated request to a supported AWS service API and evaluates output expressions that can reference the response.
+                - `HLS_TAG_PROCESSOR` reads and changes HLS tags in the origin manifest at the `POST_ORIGIN_RESPONSE` lifecycle hook.
+                - `DASH_NODE_PROCESSOR` reads and changes nodes in a DASH origin manifest at the `POST_ORIGIN_RESPONSE` lifecycle hook.
+                - `VAST_REQUEST` calls a VAST endpoint, parses the response as VAST, and makes the parsed ads available to output expressions.
+                - `SEQUENTIAL_EXECUTOR` runs a sequence of child functions in order, passing data between steps through temporary data.
+                - `CONCURRENT_EXECUTOR` runs a set of child functions in parallel, up to a maximum concurrency, and combines their output when all functions complete.
 
                 For more information, see [Function types and composition](https://docs.aws.amazon.com/mediatailor/latest/ug/monetization-functions-types.html) in the *MediaTailor User Guide*.
             generate-cli-skeleton: |-

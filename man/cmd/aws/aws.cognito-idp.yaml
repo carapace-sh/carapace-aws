@@ -64,7 +64,10 @@ commands:
     - name: add-user-pool-client-secret
       description: Creates a new client secret for an existing confidential user pool app client.
       documentation:
-        command: Creates a new client secret for an existing confidential user pool app client. Supports up to 2 active secrets per app client for zero-downtime credential rotation workflows.
+        command: |-
+            Creates a new client secret for an existing confidential user pool app client. Supports up to 2 active secrets per app client for zero-downtime credential rotation workflows.
+
+            `DescribeUserPoolClient` and `UpdateUserPoolClient` don't return secrets that you add with this operation.
         flag:
             cli-input-json: |-
                 Reads arguments from the JSON string provided.
@@ -960,6 +963,7 @@ commands:
             generate-cli-skeleton: |-
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
+            message-action: Set to `SUPPRESS` to suppress sending the password-reset message. Set to `SEND`, or omit this parameter, to send the user a message with a password-reset code. You can specify only one value.
             user-pool-id: The ID of the user pool where you want to reset the user's password.
             username: The name of the user that you want to query or modify. The value of this parameter is typically your user's username, but it can be any of their alias attributes. If `username` isn't an alias attribute in your user pool, this value must be the `sub` of a local user or the username of a user from a third-party IdP.
     - name: admin-respond-to-auth-challenge
@@ -1293,6 +1297,43 @@ commands:
                 This may  not  be  specified  along with --cli-input-yaml.
             user-pool-id: The ID of the user pool where you want to sign out a user.
             username: The name of the user that you want to query or modify. The value of this parameter is typically your user's username, but it can be any of their alias attributes. If `username` isn't an alias attribute in your user pool, this value must be the `sub` of a local user or the username of a user from a third-party IdP.
+    - name: associate-managed-login-branding
+      description: Assigns an Amazon Cognito managed login branding style to an app client.
+      documentation:
+        command: |-
+            Assigns an Amazon Cognito managed login branding style to an app client. The app client then displays that style in managed login. You can assign one style to multiple app clients and reuse a single style across your user pool.
+
+            When the app client currently displays another style, this operation moves it to the requested style in one step, so that managed login is never without a style. The style that the app client left remains in your user pool, even when it has no other app clients. You can assign it to app clients again, or delete it.
+
+            When the app client already displays the requested style, this operation changes nothing and returns the existing assignment.
+
+            You can assign a style to a maximum of 100 app clients. For more information about quotas, see [Quotas in Amazon Cognito](https://docs.aws.amazon.com/cognito/latest/developerguide/quotas.html).
+
+            Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.
+
+            **Learn more**
+
+            - [Signing Amazon Web Services API Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
+            - [Using the Amazon Cognito user pools API and user pool endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        flag:
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            client-id: The ID of the app client that you want to display the requested branding style. Must be an app client in the requested user pool.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            managed-login-branding-id: The ID of the branding style that you want the app client to display.
+            user-pool-id: The ID of the user pool that contains the branding style and the app client.
     - name: associate-software-token
       description: Begins setup of time-based one-time password (TOTP) multi-factor authentication (MFA) for a user, with a unique private key that Amazon Cognito generates and returns in the API response.
       documentation:
@@ -1323,6 +1364,47 @@ commands:
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
             session: The session identifier that maintains the state of authentication requests and challenge responses. In `AssociateSoftwareToken`, this is the session ID from a successful sign-in. You can provide either an access token or a session ID in the request.
+    - name: associate-terms
+      description: Assigns a set of Amazon Cognito terms documents to an app client.
+      documentation:
+        command: |-
+            Assigns a set of Amazon Cognito terms documents to an app client. The app client then displays links to those documents in the sign-up page of managed login. You can assign one set of terms documents to multiple app clients and reuse a single set across your user pool.
+
+            An app client displays one set of terms documents for each `TermsName`, for example one `terms-of-use` document and one `privacy-policy` document. When the app client is already assigned another set with the same `TermsName`, this operation moves it to the requested set in one step. The set that the app client left remains in your user pool, even when it has no other app clients. You can assign it to app clients again, or delete it.
+
+            When the `TermsName` differs, the app client keeps its existing assignment and gains an additional one.
+
+            When the app client is already assigned the requested terms documents, this operation changes nothing and returns the existing assignment.
+
+            You can assign a set of terms documents to a maximum of 100 app clients. For more information about quotas, see [Quotas in Amazon Cognito](https://docs.aws.amazon.com/cognito/latest/developerguide/quotas.html).
+
+            For more information, see [Terms documents](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-terms-documents).
+
+            Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.
+
+            **Learn more**
+
+            - [Signing Amazon Web Services API Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
+            - [Using the Amazon Cognito user pools API and user pool endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        flag:
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            client-id: The ID of the app client that you want to display the requested terms documents. Must be an app client in the requested user pool.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            terms-id: The ID of the terms documents that you want the app client to display.
+            user-pool-id: The ID of the user pool that contains the terms documents and the app client.
     - name: cancel-point-in-time-recovery
       description: Cancels a point-in-time recovery of a user pool before Amazon Cognito applies any changes.
       documentation:
@@ -1541,7 +1623,7 @@ commands:
       description: Creates a Client ID Metadata Document (CIMD) policy for an app client.
       documentation:
         command: |-
-            Creates a Client ID Metadata Document (CIMD) policy for an app client. A CIMD policy lets OAuth clients identify themselves to your user pool with an HTTPS URL as their client ID. Amazon Cognito retrieves the client metadata document from that URL and accepts the client only when the URL matches one of the URL patterns in the policy.
+            Creates a Client ID Metadata Document (CIMD) policy for an app client. With a CIMD policy, OAuth clients can identify themselves to your user pool with an HTTPS URL as their client ID. Amazon Cognito retrieves the client metadata document from that URL and accepts the client only when the URL matches one of the URL patterns in the policy.
 
             Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.
 
@@ -1550,7 +1632,7 @@ commands:
             - [Signing Amazon Web Services API Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
         flag:
-            cache-duration: The length of time, in seconds, that Amazon Cognito caches a client metadata document that it retrieved from a URL that matches the policy. The value must be between 86,400 seconds (one day) and 31,556,952 seconds (one year).
+            cache-duration: The length of time, in seconds, that Amazon Cognito caches a client metadata document when the document's `Cache-Control` header doesn't set a `max-age` between one day and one year. When the header sets a `max-age` in that range, Amazon Cognito uses the header value instead. The value must be between 86,400 seconds (one day) and 31,556,952 seconds (one year). If you don't set a value, the default is 86,400 seconds.
             cli-input-json: |-
                 Reads arguments from the JSON string provided.
                 The JSON string follows the  format  provided  by --generate-cli-skeleton.
@@ -1568,7 +1650,7 @@ commands:
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
             policy-name: A friendly name for the CIMD policy.
-            url-patterns: One to five HTTPS URL patterns. Amazon Cognito accepts a client ID metadata document URL only when it matches one of these patterns. Patterns can contain the `*` wildcard character.
+            url-patterns: One to five HTTPS URL patterns. Amazon Cognito accepts a client ID metadata document URL only when it matches one of these patterns. Each pattern can contain at most one `*` wildcard, which must replace a whole domain label or path segment. For example, `https://*.example.com/client.json` or `https://client.example.com/cimd/*`.
             user-pool-id: The ID of the user pool where you want to create the CIMD policy.
     - name: create-group
       description: Creates a new group in the specified user pool.
@@ -1690,10 +1772,12 @@ commands:
             provider-type: The type of IdP that you want to add. Amazon Cognito supports OIDC, SAML 2.0, Login With Amazon, Sign In With Apple, Google, and Facebook IdPs.
             user-pool-id: The Id of the user pool where you want to create an IdP.
     - name: create-managed-login-branding
-      description: Creates a new set of branding settings for a user pool style and associates it with an app client.
+      description: Creates a new set of branding settings for a user pool style in Amazon Cognito.
       documentation:
         command: |-
-            Creates a new set of branding settings for a user pool style and associates it with an app client. This operation is the programmatic option for the creation of a new style in the branding editor.
+            Creates a new set of branding settings for a user pool style in Amazon Cognito. This operation programmatically creates a new style in the branding editor.
+
+            To assign the new style to an app client immediately, provide a `ClientId`. To create a style that you want to assign to app clients later, omit `ClientId` and then assign the style with .
 
             Provides values for UI customization in a `Settings` JSON object and image files in an `Assets` array. To send the JSON object `Document` type parameter in `Settings`, you might need to update to the most recent version of your Amazon Web Services SDK. To create a new style with default settings, set `UseCognitoProvidedValues` to `true` and don't provide values for any other options.
 
@@ -1719,10 +1803,14 @@ commands:
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
                 It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
-            client-id: The app client that you want to create the branding style for. Each style is linked to an app client until you delete it.
+            client-id: |-
+                The app client that you want to display the new branding style. Must be an app client in the requested user pool.
+
+                When you omit this parameter, Amazon Cognito creates the style without an app client. Assign it to app clients later with .
             generate-cli-skeleton: |-
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
+            managed-login-branding-name: A friendly name that identifies the new branding style in responses and in the branding editor. When you reuse a style across app clients, a name tells you what the style is for.
             settings: |-
                 A JSON file, encoded as a `Document` type, with the the settings that you want to apply to your style.
 
@@ -1773,10 +1861,12 @@ commands:
             scopes: A list of custom scopes. Each scope is a key-value map with the keys `ScopeName` and `ScopeDescription`. The name of a custom scope is a combination of `ScopeName` and the resource server `Name` in this request, for example `MyResourceServerName/MyScopeName`.
             user-pool-id: The ID of the user pool where you want to create a resource server.
     - name: create-terms
-      description: Creates terms documents for the requested app client.
+      description: Creates terms documents in an Amazon Cognito user pool.
       documentation:
         command: |-
-            Creates terms documents for the requested app client. When Terms and conditions and Privacy policy documents are configured, the app client displays links to them in the sign-up page of managed login for the app client.
+            Creates terms documents in an Amazon Cognito user pool. When Terms and conditions and Privacy policy documents are configured, an app client that is assigned them displays links to them in the sign-up page of managed login for the app client.
+
+            To assign the new terms documents to an app client immediately, provide a `ClientId`. To create terms documents that you want to assign to app clients later, omit `ClientId` and then assign them with .
 
             You can provide URLs for terms documents in the languages that are supported by [managed login localization](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-localization). Amazon Cognito directs users to the terms documents for their current language, with fallback to `default` if no document exists for the language.
 
@@ -1803,7 +1893,10 @@ commands:
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
                 It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
-            client-id: The ID of the app client where you want to create terms documents. Must be an app client in the requested user pool.
+            client-id: |-
+                The ID of the app client that you want to display the new terms documents. Must be an app client in the requested user pool.
+
+                When you omit this parameter, Amazon Cognito creates the terms documents without an app client. Assign them to app clients later with .
             enforcement: This parameter is reserved for future use and currently accepts only one value.
             generate-cli-skeleton: |-
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
@@ -2081,7 +2174,9 @@ commands:
             write-attributes: |-
                 The list of user attributes that you want your app client to have write access to. After your user authenticates in your app, their access token authorizes them to set or modify their own attribute value for any attribute in this list.
 
-                When you don't specify the `WriteAttributes` for your app client, your app can write the values of the Standard attributes of your user pool. When your user pool has write access to these default attributes, `WriteAttributes` doesn't return any information. Amazon Cognito only populates `WriteAttributes` in the API response if you have specified your own custom set of write attributes.
+                When you don't specify the `WriteAttributes` for your app client, your app can write the values of all standard and custom attributes of your user pool. When your user pool has write access to these default attributes, `WriteAttributes` doesn't return any information. Amazon Cognito only populates `WriteAttributes` in the API response if you have specified your own custom set of write attributes.
+
+                User attributes are shared by all app clients in a user pool. A value that a user writes through one app client appears in the tokens that every app client issues for that user. If you use an attribute for authorization decisions, for example as a principal tag in an identity pool, remove that attribute from the `WriteAttributes` of every app client in your user pool. For more information, see [Using attributes for access control](https://docs.aws.amazon.com/cognito/latest/developerguide/attributes-for-access-control.html).
 
                 If your app client allows users to sign in through an IdP, this array must include all attributes that you have mapped to IdP attributes. Amazon Cognito updates mapped attributes when users sign in to your application through an IdP. If your app client does not have write access to a mapped attribute, Amazon Cognito throws an error when it tries to update the attribute. For more information, see [Specifying IdP Attribute Mappings for Your user pool](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-specifying-attribute-mapping.html).
     - name: create-user-pool-domain
@@ -2258,6 +2353,8 @@ commands:
         command: |-
             Deletes a managed login branding style. When you delete a style, you delete the branding association for an app client. When an app client doesn't have a style assigned, your managed login pages for that app client are nonfunctional until you create a new style or switch the domain branding version.
 
+            You can't delete a style that more than one app client displays. Remove the additional assignments with before you delete the style.
+
             Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.
 
             **Learn more**
@@ -2319,6 +2416,8 @@ commands:
       documentation:
         command: |-
             Deletes the terms documents with the requested ID from your app client.
+
+            You can't delete terms documents that more than one app client displays. Remove the additional assignments with before you delete the documents.
 
             Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.
 
@@ -2429,7 +2528,10 @@ commands:
     - name: delete-user-pool-client
       description: Deletes a user pool app client.
       documentation:
-        command: Deletes a user pool app client. After you delete an app client, users can no longer sign in to the associated application.
+        command: |-
+            Deletes a user pool app client. After you delete an app client, users can no longer sign in to the associated application.
+
+            Deleting an app client doesn't delete the managed login branding style or the terms documents that the app client displayed. Those resources remain in your user pool, and you can assign them to other app clients or delete them.
         flag:
             cli-input-json: |-
                 Reads arguments from the JSON string provided.
@@ -2451,7 +2553,10 @@ commands:
     - name: delete-user-pool-client-secret
       description: Deletes a specific client secret from a user pool app client.
       documentation:
-        command: Deletes a specific client secret from a user pool app client. You cannot delete the last remaining secret for an app client.
+        command: |-
+            Deletes a specific client secret from a user pool app client. You cannot delete the last remaining secret for an app client.
+
+            When you delete the secret that the app client had when you created it, `DescribeUserPoolClient` and `UpdateUserPoolClient` no longer return `ClientSecret` for the app client.
         flag:
             cli-input-json: |-
                 Reads arguments from the JSON string provided.
@@ -2845,6 +2950,8 @@ commands:
         command: |-
             Given an app client ID, returns configuration information. This operation is useful when you want to inspect an existing app client and programmatically replicate the configuration to another app client. For more information about app clients, see [App clients](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-client-apps.html).
 
+            The response includes `ClientSecret` only when Amazon Cognito generated the app client's original secret and you haven't deleted it. The response doesn't include custom secrets that you provided, or secrets that you added with `AddUserPoolClientSecret`. After you delete the original secret with `DeleteUserPoolClientSecret`, the response doesn't include `ClientSecret`. To get the IDs and creation dates of all of an app client's secrets without their values, use `ListUserPoolClientSecrets`.
+
             Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.
 
             **Learn more**
@@ -2900,6 +3007,78 @@ commands:
             generate-cli-skeleton: |-
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
+    - name: disassociate-managed-login-branding
+      description: Removes the assignment of a managed login branding style from an app client.
+      documentation:
+        command: |-
+            Removes the assignment of a managed login branding style from an app client. The app client then displays the default Amazon Cognito style in managed login.
+
+            The branding style remains in your user pool, even when the requested app client was its last one. You can assign it to app clients again, or delete it with .
+
+            When the requested app client doesn't display the requested style, this operation changes nothing and succeeds. When the requested style doesn't exist, this operation returns a `ResourceNotFoundException` error.
+
+            Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.
+
+            **Learn more**
+
+            - [Signing Amazon Web Services API Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
+            - [Using the Amazon Cognito user pools API and user pool endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        flag:
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            client-id: The ID of the app client that you want to stop displaying the requested branding style.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            managed-login-branding-id: The ID of the branding style that you want the app client to stop displaying.
+            user-pool-id: The ID of the user pool that contains the branding style and the app client.
+    - name: disassociate-terms
+      description: Removes the assignment of a set of terms documents from an app client.
+      documentation:
+        command: |-
+            Removes the assignment of a set of terms documents from an app client. The sign-up page of managed login for the app client stops displaying links to those documents.
+
+            The terms documents remain in your user pool, even when the requested app client was their last one. You can assign them to app clients again, or delete them with .
+
+            When the requested app client isn't assigned the requested terms documents, this operation changes nothing and succeeds. When the requested terms documents don't exist, this operation returns a `ResourceNotFoundException` error.
+
+            For more information, see [Terms documents](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-terms-documents).
+
+            Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.
+
+            **Learn more**
+
+            - [Signing Amazon Web Services API Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
+            - [Using the Amazon Cognito user pools API and user pool endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        flag:
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            client-id: The ID of the app client that you want to stop displaying the requested terms documents.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            terms-id: The ID of the terms documents that you want the app client to stop displaying.
+            user-pool-id: The ID of the user pool that contains the terms documents and the app client.
     - name: forget-device
       description: Given a device key, deletes a remembered device as the currently signed-in user.
       documentation:
@@ -3059,7 +3238,7 @@ commands:
 
             The requesting app client must have `ALLOW_TOKEN_EXCHANGE_IMPERSONATION` or `ALLOW_TOKEN_EXCHANGE_DELEGATION` in its `ExplicitAuthFlows` (depending on whether you include an `ActorToken`), or the request fails.
         flag:
-            actor-token: A token that identifies the intermediary service that is exchanging the token on behalf of the user. When you provide an `ActorToken`, the token that Amazon Cognito issues carries an `act` claim that identifies the intermediary, so that downstream services can distinguish a user acting directly from an intermediary acting on the user's behalf.
+            actor-token: A token that identifies the intermediary service that is exchanging the token on behalf of the user. When you provide an `ActorToken`, the token that Amazon Cognito issues carries an `act` claim that identifies the intermediary, so that downstream services can distinguish a user acting directly from an intermediary acting on the user's behalf. This token is subject to the same user pool restriction as `SubjectToken`.
             actor-token-provider-name: The name of the third-party identity provider that issued the `ActorToken`, if the actor token isn't a Amazon Cognito token.
             actor-token-type: |-
                 The type of the `ActorToken` that you provide. Required when you provide an `ActorToken`. Valid values:
@@ -3094,7 +3273,7 @@ commands:
                 Amazon Cognito can't issue a SAML assertion, so `SAML2` isn't a valid value for this parameter.
             resources: The identifier of a resource server in your user pool where you intend to use the issued token. You can't request both `Resources` and `Audiences` in the same request.
             scopes: The scopes that you want the new token to have. Amazon Cognito issues a token with the intersection of these requested scopes, the scopes of your `SubjectToken`, and the scopes that are allowed for the requesting app client. If you don't specify any scopes, Amazon Cognito issues a token with the same scopes as your `SubjectToken`.
-            subject-token: The token that you want to exchange for a new token. This is the credential that represents the identity of the party on behalf of whom the request is being made.
+            subject-token: The token that you want to exchange for a new token. This is the credential that represents the identity of the party on behalf of whom the request is being made. If you use a Amazon Cognito token, use one that belongs to the user pool of the app client that you use to make the request.
             subject-token-provider-name: The name of the third-party identity provider that issued the `SubjectToken`, if the subject token isn't a Amazon Cognito token. Provide this value when your `SubjectToken` came from a SAML or OIDC provider that you registered with your user pool, so that Amazon Cognito can validate it against that provider's configuration. Omit this parameter for a Amazon Cognito ID or access token.
             subject-token-type: |-
                 The type of the `SubjectToken` that you want to exchange. Valid values:
@@ -3902,6 +4081,73 @@ commands:
 
                 For usage examples, see Pagination in the AWS Command Line Interface User Guide.
             user-pool-id: The ID of the user pool where you want to list IdPs.
+    - name: list-managed-login-branding-associations
+      description: Returns the app clients that display a managed login branding style.
+      documentation:
+        command: |-
+            Returns the app clients that display a managed login branding style. Results are paginated. To retrieve additional results, present the pagination token from the response in a new request with the same parameters.
+
+            A pagination token is bound to the user pool and the branding style that you requested it with. To list the app clients of another style, start a new request without a pagination token.
+
+            When the requested style doesn't exist in the requested user pool, this operation returns a `ResourceNotFoundException` error.
+
+            Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.
+
+            **Learn more**
+
+            - [Signing Amazon Web Services API Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
+            - [Using the Amazon Cognito user pools API and user pool endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        flag:
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            managed-login-branding-id: The ID of the branding style whose app clients you want to list.
+            max-results: The maximum number of app clients that you want Amazon Cognito to return in the response. When you don't provide a value, Amazon Cognito returns up to 60 app clients.
+            next-token: This API operation returns a limited number of results. The pagination token is an identifier that you can present in an additional API request with the same parameters. When you include the pagination token, Amazon Cognito returns the next set of items after the current list. Subsequent requests return a new pagination token. By use of this token, you can paginate through the full list of items.
+            user-pool-id: The ID of the user pool that contains the branding style.
+    - name: list-managed-login-brandings
+      description: Returns the managed login branding styles in a user pool, with a summary of each.
+      documentation:
+        command: |-
+            Returns the managed login branding styles in a user pool, with a summary of each. Results are paginated. To retrieve additional results, present the pagination token from the response in a new request with the same parameters.
+
+            Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.
+
+            **Learn more**
+
+            - [Signing Amazon Web Services API Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
+            - [Using the Amazon Cognito user pools API and user pool endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        flag:
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            max-results: The maximum number of branding styles that you want Amazon Cognito to return in the response. When you don't provide a value, Amazon Cognito returns up to 60 branding styles.
+            next-token: This API operation returns a limited number of results. The pagination token is an identifier that you can present in an additional API request with the same parameters. When you include the pagination token, Amazon Cognito returns the next set of items after the current list. Subsequent requests return a new pagination token. By use of this token, you can paginate through the full list of items.
+            user-pool-id: The ID of the user pool where you want to list branding styles.
     - name: list-point-in-time-recoveries
       description: Lists the point-in-time recoveries of a user pool, including the active recovery and past recoveries.
       documentation:
@@ -4035,6 +4281,44 @@ commands:
             max-results: The maximum number of terms documents that you want Amazon Cognito to return in the response.
             next-token: This API operation returns a limited number of results. The pagination token is an identifier that you can present in an additional API request with the same parameters. When you include the pagination token, Amazon Cognito returns the next set of items after the current list. Subsequent requests return a new pagination token. By use of this token, you can paginate through the full list of items.
             user-pool-id: The ID of the user pool where you want to list terms documents.
+    - name: list-terms-associations
+      description: Returns the app clients that display a set of terms documents.
+      documentation:
+        command: |-
+            Returns the app clients that display a set of terms documents. Results are paginated. To retrieve additional results, present the pagination token from the response in a new request with the same parameters.
+
+            A pagination token is bound to the user pool and the terms documents that you requested it with. To list the app clients of another set of terms documents, start a new request without a pagination token.
+
+            When the requested terms documents don't exist in the requested user pool, this operation returns a `ResourceNotFoundException` error.
+
+            For more information, see [Terms documents](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-terms-documents).
+
+            Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.
+
+            **Learn more**
+
+            - [Signing Amazon Web Services API Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
+            - [Using the Amazon Cognito user pools API and user pool endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+        flag:
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            max-results: The maximum number of app clients that you want Amazon Cognito to return in the response. When you don't provide a value, Amazon Cognito returns up to 60 app clients.
+            next-token: This API operation returns a limited number of results. The pagination token is an identifier that you can present in an additional API request with the same parameters. When you include the pagination token, Amazon Cognito returns the next set of items after the current list. Subsequent requests return a new pagination token. By use of this token, you can paginate through the full list of items.
+            terms-id: The ID of the terms documents whose app clients you want to list.
+            user-pool-id: The ID of the user pool that contains the terms documents.
     - name: list-user-import-jobs
       description: Given a user pool ID, returns user import jobs and their details.
       documentation:
@@ -5053,7 +5337,7 @@ commands:
             - [Signing Amazon Web Services API Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
         flag:
-            cache-duration: The length of time, in seconds, that Amazon Cognito caches a client metadata document that it retrieved from a URL that matches the policy. The value must be between 86,400 seconds (one day) and 31,556,952 seconds (one year).
+            cache-duration: The length of time, in seconds, that Amazon Cognito caches a client metadata document when the document's `Cache-Control` header doesn't set a `max-age` between one day and one year. When the header sets a `max-age` in that range, Amazon Cognito uses the header value instead. The value must be between 86,400 seconds (one day) and 31,556,952 seconds (one year). If you don't set a value, Amazon Cognito keeps the current cache duration.
             cimd-policy-id: The ID of the CIMD policy that you want to update.
             cli-input-json: |-
                 Reads arguments from the JSON string provided.
@@ -5071,14 +5355,14 @@ commands:
             generate-cli-skeleton: |-
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
-            policy-name: A friendly name for the CIMD policy.
-            url-patterns: One to five HTTPS URL patterns. Amazon Cognito accepts a client ID metadata document URL only when it matches one of these patterns. Patterns can contain the `*` wildcard character.
+            policy-name: A friendly name for the CIMD policy. If you don't set a value, Amazon Cognito keeps the current name.
+            url-patterns: One to five HTTPS URL patterns. Amazon Cognito accepts a client ID metadata document URL only when it matches one of these patterns. Each pattern can contain at most one `*` wildcard, which must replace a whole domain label or path segment. For example, `https://*.example.com/client.json` or `https://client.example.com/cimd/*`.
             user-pool-id: The ID of the user pool that contains the CIMD policy.
     - name: update-client-metadata-url-state
-      description: Changes the cache state of a client metadata document URL for a client ID metadata document (CIMD) policy.
+      description: Changes the cache state of a client metadata document URL for a Client ID Metadata Document (CIMD) policy.
       documentation:
         command: |-
-            Changes the cache state of a client metadata document URL for a client ID metadata document (CIMD) policy. Refresh a URL to make Amazon Cognito retrieve the client metadata document again, or invalidate it to remove the cached document.
+            Changes the cache state of a client metadata document URL for a Client ID Metadata Document (CIMD) policy. Refresh a URL to make Amazon Cognito retrieve the client metadata document again, or invalidate it to remove the cached document.
 
             Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.
 
@@ -5087,7 +5371,11 @@ commands:
             - [Signing Amazon Web Services API Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
             - [Using the Amazon Cognito user pools API and user pool endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
         flag:
-            action: The action to take on the cached client metadata document. `REFRESH` retrieves the document from the URL again. `INVALIDATE` removes the cached document.
+            action: |-
+                The action to take on the cached client metadata document. Valid values are as follows:
+
+                - `REFRESH`: Retrieve the document from the URL again.
+                - `INVALIDATE`: Remove the cached document.
             cimd-policy-id: The ID of the CIMD policy that the URL belongs to.
             cli-input-json: |-
                 Reads arguments from the JSON string provided.
@@ -5286,6 +5574,7 @@ commands:
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
             managed-login-branding-id: The ID of the managed login branding style that you want to update.
+            managed-login-branding-name: The new friendly name that you want to apply to the requested branding style. Amazon Cognito returns this name in responses and displays it in the branding editor.
             settings: |-
                 A JSON file, encoded as a `Document` type, with the the settings that you want to apply to your style.
 
@@ -5306,7 +5595,7 @@ commands:
         command: |-
             Sets the provisioned limit for a specific API category. The value must be between the default limit and your account-level maximum limit in Service Quotas.
 
-            Managed login user pools don't support adjustments to the `UserAuthentication` or `UserFederation` categories. To increase these limits, submit a Service Quotas increase request.
+            If you use managed login user pools, submit an Amazon Web Services Support case and receive Amazon Cognito approval before you adjust the `UserAuthentication` or `UserFederation` categories. Without approval, adjustments succeed but don't apply to managed login.
 
             Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.
 
@@ -5381,6 +5670,8 @@ commands:
 
             For more information, see [Terms documents](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-terms-documents).
 
+            You can't rename terms documents that more than one app client displays. To give an app client terms documents with a different name, assign it another set of documents with . To change where the current documents point, update `Links`.
+
             Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.
 
             **Learn more**
@@ -5409,7 +5700,7 @@ commands:
 
                 For example, `"cognito:default": "https://terms.example.com", "cognito:spanish": "https://terms.example.com/es"`.
             terms-id: The ID of the terms document that you want to update.
-            terms-name: The new name that you want to apply to the requested terms documents.
+            terms-name: The new name that you want to apply to the requested terms documents. You can't rename terms documents that more than one app client displays.
             terms-source: This parameter is reserved for future use and currently accepts only one value.
             user-pool-id: The ID of the user pool that contains the terms that you want to update.
     - name: update-user-attributes
@@ -5680,7 +5971,9 @@ commands:
             write-attributes: |-
                 The list of user attributes that you want your app client to have write access to. After your user authenticates in your app, their access token authorizes them to set or modify their own attribute value for any attribute in this list.
 
-                When you don't specify the `WriteAttributes` for your app client, your app can write the values of the Standard attributes of your user pool. When your user pool has write access to these default attributes, `WriteAttributes` doesn't return any information. Amazon Cognito only populates `WriteAttributes` in the API response if you have specified your own custom set of write attributes.
+                When you don't specify the `WriteAttributes` for your app client, your app can write the values of all standard and custom attributes of your user pool. When your user pool has write access to these default attributes, `WriteAttributes` doesn't return any information. Amazon Cognito only populates `WriteAttributes` in the API response if you have specified your own custom set of write attributes.
+
+                User attributes are shared by all app clients in a user pool. A value that a user writes through one app client appears in the tokens that every app client issues for that user. If you use an attribute for authorization decisions, for example as a principal tag in an identity pool, remove that attribute from the `WriteAttributes` of every app client in your user pool. For more information, see [Using attributes for access control](https://docs.aws.amazon.com/cognito/latest/developerguide/attributes-for-access-control.html).
 
                 If your app client allows users to sign in through an IdP, this array must include all attributes that you have mapped to IdP attributes. Amazon Cognito updates mapped attributes when users sign in to your application through an IdP. If your app client does not have write access to a mapped attribute, Amazon Cognito throws an error when it tries to update the attribute. For more information, see [Specifying IdP Attribute Mappings for Your user pool](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-specifying-attribute-mapping.html).
     - name: update-user-pool-domain
