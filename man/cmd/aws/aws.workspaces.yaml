@@ -2802,6 +2802,38 @@ commands:
                 This may  not  be  specified  along with --cli-input-yaml.
             resource-id: The identifier of the directory.
             workspace-creation-properties: The default properties for creating WorkSpaces.
+    - name: modify-workspace-iam-properties
+      description: Modifies the IAM role associated with a WorkSpace or with a WorkSpace directory.
+      documentation:
+        command: |-
+            Modifies the IAM role associated with a WorkSpace or with a WorkSpace directory.
+
+            Specify the identifier of a WorkSpace to set the role for that WorkSpace, or the identifier of a directory to set the default role for the WorkSpaces in that directory. WorkSpaces that have a role of their own keep it; a WorkSpace that has no role of its own uses the default role of its directory.
+
+            To remove a role instead of replacing it, specify `WORKSPACE_IAM_ROLE_ARN` in `PropertiesToDelete`.
+
+            Removing or replacing a role does not revoke credentials that a WorkSpace already obtained for it. Those credentials remain valid until they expire. To end them sooner, revoke the active sessions for the role in IAM.
+
+            Revoking sessions affects every use of the role, not only the WorkSpaces that you changed. A WorkSpace that still uses the role obtains new credentials the next time it requests them.
+        flag:
+            cli-input-json: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            cli-input-yaml: |-
+                Reads arguments from the JSON string provided.
+                The JSON string follows the  format  provided  by --generate-cli-skeleton.
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
+                It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            generate-cli-skeleton: |-
+                If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
+                This may  not  be  specified  along with --cli-input-yaml.
+            properties-to-delete: The IAM properties to remove.
+            resource-id: The identifier of the WorkSpace or of the WorkSpace directory.
+            workspace-iam-role-arn: The ARN of the IAM role to associate. Omit this member when you are removing the role with `PropertiesToDelete`.
     - name: modify-workspace-properties
       description: Modifies the specified WorkSpace properties.
       documentation:

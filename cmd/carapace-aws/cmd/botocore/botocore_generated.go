@@ -241,6 +241,7 @@ func init() {
 		"kinesisanalytics":                    "Amazon Kinesis Analytics",
 		"kinesisanalyticsv2":                  "Amazon Kinesis Analytics",
 		"kinesisvideo":                        "Amazon Kinesis Video Streams",
+		"kiro-admin":                          "Kiro Admin",
 		"kms":                                 "AWS Key Management Service",
 		"lakeformation":                       "AWS Lake Formation",
 		"lambda-core":                         "AWS Lambda Core",
