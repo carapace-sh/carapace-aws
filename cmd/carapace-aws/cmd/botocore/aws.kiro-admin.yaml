@@ -1,0 +1,259 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+name: kiro-admin
+description: Kiro Admin
+commands:
+    - name: batch-describe-groups
+      description: Returns details for up to 50 groups in the external identity provider connected to your Kiro profile.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --group-ids=!:
+            description: The IDs of the groups to describe, up to 50.
+            nargs: -1
+        --profile-arn=!: The Amazon Resource Name (ARN) of your Kiro profile.
+    - name: batch-describe-users
+      description: Returns details for up to 50 users in the external identity provider connected to your Kiro profile.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --profile-arn=!: The Amazon Resource Name (ARN) of your Kiro profile.
+        --user-ids=!:
+            description: The IDs of the users to describe, up to 50.
+            nargs: -1
+    - name: create-assignment
+      description: Subscribes a user or group to a Kiro subscription tier, or adds a user or group to your account's credit pool.
+      flags:
+        --assignment-type=: The type of request.
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --principal-id=: The ID of the user or group.
+        --principal-type=: Whether `principalId` is a user or a group.
+        --subscription-type=: The Kiro subscription tier to assign, or `CREDIT_POOL` to add the user or group to the credit pool.
+      completion:
+        flag:
+            assignment-type:
+                - ASSIGN_PRINCIPAL
+                - CREATE_POOL
+            principal-type:
+                - USER
+                - GROUP
+            subscription-type:
+                - CREDIT_POOL
+                - KIRO_PRO
+                - KIRO_PRO_PLUS
+                - KIRO_POWER
+                - KIRO_PRO_MAX
+    - name: create-profile
+      description: Creates a Kiro profile, which you can then use to give the users and groups of an identity source access to Kiro.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+        --description=: A description of the profile.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --identity-source=!: The identity source whose users and groups can use Kiro through this profile.
+        --kms-key-arn=: The Amazon Resource Name (ARN) of a customer managed AWS KMS key that Kiro uses to encrypt the profile's data.
+        --profile-name=!: The name of the profile.
+        --reference-tracker-configuration=!: The configuration for code suggestions that match publicly available code.
+        --tags=:
+            description: The tags to attach to the profile.
+            nargs: -1
+    - name: delete-assignment
+      description: Unsubscribes a user or group from Kiro, or removes them from the credit pool when `subscriptionType` is `CREDIT_POOL`.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --deletion-mode=: When access ends.
+        --deletion-scope=: The scope of the request.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --principal-id=: The ID of the user or group.
+        --principal-type=: Whether `principalId` is a user or a group.
+        --subscription-type=: The subscription type of the assignment to delete.
+      completion:
+        flag:
+            deletion-mode:
+                - IMMEDIATE
+                - END_OF_PERIOD
+            deletion-scope:
+                - PRINCIPAL
+                - RECONCILE_STALE
+            principal-type:
+                - USER
+                - GROUP
+            subscription-type:
+                - CREDIT_POOL
+                - KIRO_PRO
+                - KIRO_PRO_PLUS
+                - KIRO_POWER
+                - KIRO_PRO_MAX
+    - name: delete-profile
+      description: Deletes a Kiro profile, its subscriptions and credit pool, and, for a profile that uses IAM Identity Center, the application that Kiro created for it.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --profile-arn=!: The Amazon Resource Name (ARN) of the profile to delete.
+    - name: get-payment-model-eligibility
+      description: Returns whether your account uses, or would use, a prepaid or postpaid credit pool.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+    - name: list-assignments
+      description: Lists the users and groups subscribed to a Kiro tier, or the users and groups in your account's credit pool.
+      flags:
+        --assignment-category=!: 'Which assignments to list: subscriptions to a Kiro tier, or credit pool assignments.'
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of results to return in one response.
+        --next-token=: The token for the next page of results, from the `nextToken` of a previous response.
+        --page-size=: The size of each page to get in the AWS service call.
+        --starting-token=: A token to specify where to start paginating.
+      completion:
+        flag:
+            assignment-category:
+                - SUBSCRIPTION
+                - CREDIT_POOL
+    - name: list-credit-purchases
+      description: Lists the credit purchases for the credit pool.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of results to return in one response.
+        --next-token=: The token for the next page of results, from the `nextToken` of a previous response.
+        --page-size=: The size of each page to get in the AWS service call.
+        --starting-token=: A token to specify where to start paginating.
+        --status=: Return only purchases with this status.
+      completion:
+        flag:
+            status:
+                - ACTIVE
+                - CANCELLED
+    - name: list-groups
+      description: Lists the groups in the external identity provider connected to your Kiro profile.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of results to return in one response.
+        --next-token=: The token for the next page of results, from the `nextToken` of a previous response.
+        --page-size=: The size of each page to get in the AWS service call.
+        --profile-arn=!: The Amazon Resource Name (ARN) of your Kiro profile, or of its credit pool.
+        --starting-token=: A token to specify where to start paginating.
+    - name: list-profiles
+      description: Lists one or more Kiro profiles that you have created.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of results to return in one response.
+        --next-token=: The token for the next page of results, from the previous response.
+        --page-size=: The size of each page to get in the AWS service call.
+        --starting-token=: A token to specify where to start paginating.
+    - name: list-usage-limits
+      description: Lists the credit usage limits set for the credit pool, its groups, and its users.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of results to return in one response.
+        --next-token=: The token for the next page of results, from the `nextToken` of a previous response.
+        --page-size=: The size of each page to get in the AWS service call.
+        --resource-type=: Return only limits on this resource.
+        --scope-id=: 'Return only the limit for this ID: your AWS account ID for `POOL`, the group ID for `GROUP`, or the user ID for `USER`.'
+        --scope=: Return only limits set at this scope.
+        --starting-token=: A token to specify where to start paginating.
+      completion:
+        flag:
+            resource-type:
+                - CREDIT
+            scope:
+                - POOL
+                - GROUP
+                - USER
+    - name: list-users
+      description: Lists the users in the external identity provider connected to your Kiro profile.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --max-items=: The  total number of items to return in the command's output.
+        --max-results=: The maximum number of results to return in one response.
+        --next-token=: The token for the next page of results, from the `nextToken` of a previous response.
+        --page-size=: The size of each page to get in the AWS service call.
+        --profile-arn=!: The Amazon Resource Name (ARN) of your Kiro profile.
+        --starting-token=: A token to specify where to start paginating.
+    - name: set-usage-limit
+      description: Sets or removes a credit usage limit for the credit pool, a group, or a user.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --client-token=: A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --resource-type=!: The resource to limit.
+        --scope-id=!: 'The ID of what the limit applies to: your AWS account ID for `POOL`, the group ID for `GROUP`, or the user ID for `USER`.'
+        --scope=!: What the limit applies to.
+        --usage-limit=: The limit, in credits.
+      completion:
+        flag:
+            resource-type:
+                - CREDIT
+            scope:
+                - POOL
+                - GROUP
+                - USER
+    - name: update-assignment
+      description: Changes the Kiro subscription tier of a user or group that already has a Kiro subscription.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --principal-id=!: The ID of the user or group.
+        --principal-type=!: Whether `principalId` is a user or a group.
+        --subscription-type=: The new Kiro subscription tier.
+      completion:
+        flag:
+            principal-type:
+                - USER
+                - GROUP
+            subscription-type:
+                - CREDIT_POOL
+                - KIRO_PRO
+                - KIRO_PRO_PLUS
+                - KIRO_POWER
+                - KIRO_PRO_MAX
+    - name: update-profile
+      description: Updates the name, description, code reference configuration, or encryption key of a Kiro profile.
+      flags:
+        --cli-input-json=: Read arguments from the JSON string provided.
+        --cli-input-yaml=: Read arguments from the YAML string provided.
+        --description=: The new description of the profile.
+        --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+        --kms-key-arn=: The Amazon Resource Name (ARN) of a customer managed AWS KMS key that Kiro uses to encrypt the profile's data.
+        --profile-arn=!: The Amazon Resource Name (ARN) of the profile to update.
+        --profile-name=: The new name of the profile.
+        --reference-tracker-configuration=: The new configuration for code suggestions that match publicly available code.
+    - name: wait
+      description: Wait  until  a particular condition is satisfied.
+      commands:
+        - name: profile-active
+          description: Lists one or more Kiro profiles that you have created.
+          flags:
+            --cli-input-json=: Read arguments from the JSON string provided.
+            --cli-input-yaml=: Read arguments from the YAML string provided.
+            --generate-cli-skeleton: Prints a JSON skeleton to standard output without sending an API request.
+            --max-items=: The  total number of items to return in the command's output.
+            --max-results=: The maximum number of results to return in one response.
+            --next-token=: The token for the next page of results, from the previous response.
+            --page-size=: The size of each page to get in the AWS service call.
+            --starting-token=: A token to specify where to start paginating.
