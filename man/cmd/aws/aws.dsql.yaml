@@ -84,7 +84,7 @@ commands:
 
                 version-upgrades
 
-                Makes the cluster eligible for a major version upgrade. To upgrade the cluster, use the Aurora DSQL console.
+                Makes the cluster eligible for a major version upgrade. To upgrade the cluster, specify `versions` in *UpdateCluster* or use the Aurora DSQL console. For more information, see [Upgrading cluster versions in Aurora DSQL](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/version-upgrade.html) in the *Aurora DSQL User Guide*.
 
                 preview-versions
 
@@ -96,6 +96,8 @@ commands:
                 - To create an ephemeral cluster from a source, specify `ephemeral` and `version-upgrades` in `earlyAccess`, and omit `versions`. You can't specify `preview-versions` together with `source`.
 
                 You can't add or remove early-access features after you create the cluster.
+
+                For more information, see [Early-access features and ephemeral clusters in Aurora DSQL](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/ephemeral-clusters.html) in the *Aurora DSQL User Guide*.
             ephemeral: |-
                 The amount of time that the cluster exists before Aurora DSQL deletes it automatically, as an ISO 8601 duration such as `PT12H` or `P3D`. The maximum is 7 days (`P7D`). If you omit this parameter, the cluster isn't ephemeral.
 
@@ -519,10 +521,10 @@ commands:
             resource-arn: The ARN of the resource from which to remove tags.
             tag-keys: The array of keys of the tags that you want to remove.
     - name: update-cluster
-      description: The *UpdateCluster* API allows you to modify both single-Region and multi-Region cluster configurations.
+      description: With the *UpdateCluster* API, you can modify both single-Region and multi-Region cluster configurations.
       documentation:
         command: |-
-            The *UpdateCluster* API allows you to modify both single-Region and multi-Region cluster configurations. Use the *multiRegionProperties* parameter to set the peer clusters of a multi-Region cluster. For a cluster that has a witness Region, you can also set the witness Region.
+            With the *UpdateCluster* API, you can modify both single-Region and multi-Region cluster configurations. Use the *multiRegionProperties* parameter to set the peer clusters of a multi-Region cluster. For a cluster that has a witness Region, you can also set the witness Region. Use the *versions* parameter to start and manage a major version upgrade.
 
             *UpdateCluster* accepts *multiRegionProperties* when a multi-Region cluster is in the `PENDING_SETUP` state. After peering completes, *UpdateCluster* rejects any request that includes *multiRegionProperties*. To use a different witness Region or peer clusters, create a new multi-Region cluster.
 
@@ -539,6 +541,12 @@ commands:
             dsql:UpdateClusterRecoveryConfiguration
 
             With this permission, you can set the cluster's recovery period. You need this permission when you specify `recoveryPeriodInDays`.
+
+            Resources: `arn:aws:dsql:region:account-id:cluster/cluster-id`
+
+            dsql:UpdateClusterVersions
+
+            To specify `versions` in *UpdateCluster*, you must have the `dsql:UpdateClusterVersions` permission. You specify `versions` to start and manage a major version upgrade of the cluster.
 
             Resources: `arn:aws:dsql:region:account-id:cluster/cluster-id`
 
@@ -618,6 +626,21 @@ commands:
                 The number of days that you can recover the cluster to an earlier point in time. To opt the cluster out of point-in-time recovery, specify 0. If you omit this parameter, the recovery period doesn't change.
 
                 You can't specify a value greater than 0 for an ephemeral cluster.
+            versions: |-
+                The complete list of major versions for the cluster, with the action for each version. This list replaces the current list. If you omit this parameter, the versions don't change.
+
+                You can specify `versions` only for a cluster that has the `version-upgrades` early-access feature. To enable this feature, specify it in `earlyAccess` when you create the cluster with *CreateCluster*. You can't add it later. For more information, see [Early-access features and ephemeral clusters in Aurora DSQL](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/ephemeral-clusters.html) in the *Aurora DSQL User Guide*.
+
+                The list can contain at most two versions. Each version can appear only once, and exactly one version must have the `DEFAULT` action. Use this parameter to do the following:
+
+                - To start an upgrade, keep the current version as `DEFAULT` and add the new version with the `ALLOW` action. You can't add a new version as `DEFAULT`.
+                - To make the new version the default for new connections, specify `DEFAULT` for the new version and `ALLOW` for the previous version.
+                - To retire the previous version, specify `DRAIN` for it. After the drain is complete, specify `DECOMMISSION`. You can't undo `DECOMMISSION`. After the decommission is complete, *GetCluster* continues to return the most recently decommissioned version, with the `DECOMMISSION` action and the `COMPLETE` status.
+                - To cancel an upgrade, omit the new version from the list. You can't specify `CANCEL`.
+
+                *UpdateCluster* returns before the change is complete. To view the action and status of each version, use *GetCluster*.
+
+                For more information, see [Upgrading cluster versions in Aurora DSQL](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/version-upgrade.html) in the *Aurora DSQL User Guide*.
     - name: wait
       description: Wait  until  a particular condition is satisfied.
       commands:
