@@ -919,7 +919,10 @@ commands:
             client-token: A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see [Making retries safe with idempotent APIs](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/).
             data-segments: The data segments of the dashboard, which narrows the set of data to retrieve to a specified time range or filters. A dashboard has one or two data segments, and one of them must have the `Id` `Initial` with a time range set.
             description: The description of the dashboard.
-            filter-options: The filters that users viewing the dashboard can change.
+            filter-options: |-
+                The filters that users viewing the dashboard can change.
+
+                Valid filter options: `AGENT` | `AGENT_STATUS` | `AI_AGENT_NAME` | `AI_AGENT_TYPE` | `AI_PROMPT_TYPE` | `AI_TOOL_NAME` | `AI_USE_CASE` | `AGENT_HIERARCHY_LEVEL_ONE` | `AGENT_HIERARCHY_LEVEL_TWO` | `AGENT_HIERARCHY_LEVEL_THREE` | `AGENT_HIERARCHY_LEVEL_FOUR` | `AGENT_HIERARCHY_LEVEL_FIVE` | `ASSIGNED_USER` | `BOT_ID` | `BOT_LOCALE` | `BOT_VERSION` | `CAMPAIGN` | `CAMPAIGN_DELIVERY_EVENT_TYPE` | `CASE_STATUS` | `CASE_TEMPLATE_ARN` | `CHANNEL` | `CONTACT_CATEGORY` | `CONTACT_STATE` | `contact/segmentAttributes/connect:Subtype` | `contact/segmentAttributes/connect:ValidationTestType` | `contact/segmentAttributes/connect:WorkloadType` | `CURRENT_ACTIVE_SLOTS` | `CURRENT_AGENT_ADHERENCE_STATUS` | `CURRENT_AGENT_SCHEDULED_ACTIVITY` | `CURRENT_AGENT_ADHERENCE_STATUS_DURATION` | `CURRENT_AGENT_SCHEDULE_ADHERENCE` | `CURRENT_SLOTS_ACTIVE` | `DELIVERY_DISPOSITION` | `EMAIL_ADDRESS` | `EVALUATED_PARTICIPANT_ID` | `EVALUATED_PARTICIPANT_TYPE` | `EVALUATION_FORM` | `EVALUATION_QUESTION` | `EVALUATION_SECTION` | `EVALUATION_SOURCE` | `EVALUATOR_ID` | `FLOW_TYPE` | `FLOWS_MODULE_RESOURCE_ID` | `FLOWS_RESOURCE_ID` | `INITIATING_FLOW` | `LAST_UPDATED_USER` | `LIFETIME_VALUE` | `PERFORMED_BY_USER_ARN` | `PROFICIENCY` | `Q_CONNECT_ENABLED` | `QUEUE` | `REPEAT_CALLER` | `ROUTING_PROFILE` | `ROUTING_STEP_EXPRESSION` | `SLA_NAME` | `SLA_STATUS` | `TELEPHONE_NUMBER` | `TEST_CASE` | `TEST_CASE_EXECUTION_RESULT` |
             filters: The filters applied to all widgets on the dashboard.
             generate-cli-skeleton: |-
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
@@ -1544,6 +1547,8 @@ commands:
             metric-calculation: The calculation definition for the metric, including the formula expression and the component metrics it references.
             name: The name of the metric.
             positive-trend-indicator: 'How an increase in the metric value should be interpreted. Valid values: `POSITIVE`, `NEUTRAL`, `NEGATIVE`.'
+            primary-event-source: 'The event source whose rows the metric computes values for. Valid values: `contact_record`, `contact_evaluation_record`, and `contact_flow_events`. You must provide it if `RelatedEventSources` is non-empty, and you can''t provide it otherwise. If you omit it, Amazon Connect infers the primary event source from the first calculation component.'
+            related-event-sources: The related event sources that the metric joins onto its primary event source. Each related event source adds data to the metric. Calculation components and metric filters refer to that data with the related event source's `Alias` as a prefix. A metric can use at most three related event sources, and each related event source can be at most two relationships away from the primary event source. If you omit this field, the metric uses only its primary event source. When you provide related event sources, each calculation component must name its metric with `MetricName`, not `MetricId`.
             status: The publish status of the metric. Set to `PUBLISHED` to make the metric available for use in dashboards and reports, or `SAVED` to keep it in draft state.
             tags: 'The tags used to organize, track, or control access for this resource. For example, { "Tags": {"key1":"value1", "key2":"value2"} }.'
             unit: The display unit for the metric's data.
@@ -3811,7 +3816,7 @@ commands:
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
             instance-id: The identifier of the Connect Customer instance. You can [find the instance ID](https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html) in the Amazon Resource Name (ARN) of the instance.
-            metric-id: The identifier of the metric to describe. Adding the `$SAVED` qualifier will describe the saved version of the metric. Adding `$LATEST` or omitting a qualifier will describe the published version.
+            metric-id: The identifier of the metric to describe. Add the `$SAVED` qualifier to describe the saved version of the metric. Add the `$LATEST` qualifier or omit a qualifier to describe the published version.
     - name: describe-notification
       description: Retrieves detailed information about a specific notification, including its content, priority, recipients, and metadata.
       documentation:
@@ -5462,7 +5467,7 @@ commands:
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values.
                 It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
-            end-time: The timestamp, in UNIX Epoch time format, at which to end the reporting interval for the retrieval of historical metrics data. The time must be later than the start time timestamp. It cannot be later than the current timestamp.
+            end-time: The timestamp, in UNIX Epoch time format, at which to end the reporting interval for the retrieval of historical metrics data. The time must be later than the start time timestamp. It cannot be later than the current timestamp. Required unless you specify `SnapshotTimes`.
             filters: "Filtering is an operation that selects records that match a set of specified criteria. By narrowing the dataset before aggregation, filters ensure that only relevant records are included in the computation.\n\n**Filter keys**\n\nThe following are valid filter keys for a `GetMetricDataV2` request:\n\n`AGENT` | `AI_AGENT` | `AI_AGENT_ID` | `AI_AGENT_NAME` | `AI_AGENT_NAME_VERSION` | `AI_AGENT_TYPE` | `AI_PROMPT` | `AI_PROMPT_ID` | `AI_PROMPT_NAME` | `AI_PROMPT_TYPE` | `AI_TOOL_ID` | `AI_TOOL_NAME` | `AI_TOOL_TYPE` | `AI_USE_CASE` | `AGENT_HIERARCHY_LEVEL_ONE` | `AGENT_HIERARCHY_LEVEL_TWO` | `AGENT_HIERARCHY_LEVEL_THREE` | `AGENT_HIERARCHY_LEVEL_FOUR` | `AGENT_HIERARCHY_LEVEL_FIVE` | `ANSWERING_MACHINE_DETECTION_STATUS` | `BOT_ALIAS` | `BOT_ID` | `BOT_INTENT_NAME` | `BOT_LOCALE` | `BOT_VERSION` | `BROWSER_NAME` | `CAMPAIGN` | `CAMPAIGN_DELIVERY_EVENT_TYPE` | `CAMPAIGN_EXCLUDED_EVENT_TYPE` | `CASE_STATUS` | `CASE_TEMPLATE_ARN` | `CHANNEL` | `contact/segmentAttributes/connect:Subtype` | `contact/segmentAttributes/connect:ValidationTestType` | `DEVICE_MODEL` | `DEVICE_TYPE` | `DISCONNECT_REASON` | `EVALUATION_FORM` | `EVALUATION_QUESTION` | `EVALUATION_SECTION` | `EVALUATION_SOURCE` | `EVALUATOR_ID` | `FEATURE` | `FLOW_ACTION_ID` | `FLOW_TYPE` | `FLOWS_MODULE_RESOURCE_ID` | `FLOWS_NEXT_RESOURCE_ID` | `FLOWS_NEXT_RESOURCE_QUEUE_ID` | `FLOWS_OUTCOME_TYPE` | `FLOWS_RESOURCE_ID` | `FORM_VERSION` | `INITIATING_FLOW` | `INITIATION_METHOD` | `INVOKING_RESOURCE_PUBLISHED_TIMESTAMP` | `INVOKING_RESOURCE_TYPE` | `KNOWLEDGE_BASE_NAME` | `LIFETIME_VALUE` | `PARENT_FLOWS_RESOURCE_ID` | `Q_CONNECT_ENABLED` | `QUEUE` | `REPEAT_CALLER` | `RESOURCE_PUBLISHED_TIMESTAMP` | `ROUTING_PROFILE` | `ROUTING_STEP_EXPRESSION` | `SESSION_ID` | `TEST_CASE` | `TEST_CASE_EXECUTION_FAILURE_REASON` | `TEST_CASE_EXECUTION_RESULT` | `TEST_CASE_EXECUTION_STATE` | `WEB_NOTIFICATION_TYPE`\n\nThe following filter keys correspond to Connect Customer resources and are used for authorizing requests. A `GetMetricDataV2` request requires at least one of these filters:\n\n`QUEUE`, `ROUTING_PROFILE`, `AGENT`, `AGENT_HIERARCHY_LEVEL_ONE`, `AGENT_HIERARCHY_LEVEL_TWO`, `AGENT_HIERARCHY_LEVEL_THREE`, `AGENT_HIERARCHY_LEVEL_FOUR`, `AGENT_HIERARCHY_LEVEL_FIVE`, `CAMPAIGN`, `EVALUATION_FORM`, `EVALUATOR_ID`\n\nYou can use up to 5 filter keys in a single request, and up to 100 filter values across all filter keys.\n\n**Filter values**\n\n- VOICE, CHAT, TASK, and EMAIL are valid filter values for the `CHANNEL` filter key. They do not count towards the limit of 100 filter values. For example, a `GetMetricDataV2` request can filter by 50 queues, 35 agents, and 15 routing profiles for a total of 100 filter values, along with 4 channel filters.\n- `contact_lens_conversational_analytics` is a valid filter value for the `FEATURE` filter key. It is available only for contacts analyzed by Contact Lens conversational analytics.\n- `connect:Chat`, `connect:SMS`, `connect:Telephony`, and `connect:WebRTC` are valid filter value examples (not exhaustive) for the `contact/segmentAttributes/connect:Subtype` filter key.\n- `ROUTING_STEP_EXPRESSION` accepts a filter value up to 3,000 characters in length. Filter values are case-sensitive. JSON object key order and whitespace may be arbitrary; array order and tree structure must be preserved.\n- TRUE and FALSE are the only valid filter values for the `Q_CONNECT_ENABLED` filter key.\n  \n  - TRUE includes all contacts that had Connect AI Agents enabled as part of the flow.\n  - FALSE includes all contacts that did not have Connect AI Agents enabled as part of the flow.\n- `EXPERIENCE_VALIDATION` and `FLOW_VALIDATION` are the only valid filter values for the `contact/segmentAttributes/connect:ValidationTestType` filter key. This filter is available only for contact record-driven metrics.\n- [Campaign](https://docs.aws.amazon.com/connect/latest/APIReference/API_connect-outbound-campaigns_Campaign.html) ARNs are valid filter values for the `CAMPAIGN` filter key.\n- To filter by phone number, see [Create a historical metrics report](https://docs.aws.amazon.com/connect/latest/adminguide/create-historical-metrics-report.html) in the *Connect Customer Administrator Guide*.\n- `LIFETIME_VALUE` filters and groups by customer lifetime value segment (High lifetime value, Medium lifetime value, Low lifetime value). For more information about the calculated attributes that drive these segments, see [Default calculated attributes](https://docs.aws.amazon.com/connect/latest/adminguide/customerprofiles-default-calculated-attributes.html) in the *Connect Customer Administrator Guide*.\n- `REPEAT_CALLER` filters and groups by repeat caller status.\n- The `LIFETIME_VALUE` and `REPEAT_CALLER` filters and groupings use customer segment data from Customer Profiles. For more information, see [Default segments](https://docs.aws.amazon.com/connect/latest/adminguide/customerprofiles-default-segments.html) in the *Connect Customer Administrator Guide*.\n\nTo use the `LIFETIME_VALUE` and `REPEAT_CALLER` filters and groupings, users must have the **Customer segments - View** permission enabled in their security profile. For more information, see [List of security profile permissions](https://docs.aws.amazon.com/connect/latest/adminguide/security-profile-list.html#customerprofiles-permissions-list) in the *Connect Customer Administrator Guide*."
             generate-cli-skeleton: |-
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
@@ -5485,7 +5490,7 @@ commands:
                 Array Members: Maximum number of 4 items
 
                 Required: No
-            interval: "The interval period and timezone to apply to returned metrics.\n\n- `IntervalPeriod`: An aggregated grouping applied to request metrics. Valid `IntervalPeriod` values are: `FIFTEEN_MIN` | `THIRTY_MIN` | `HOUR` | `DAY` | `WEEK` | `TOTAL`.\n  \n  For example, if `IntervalPeriod` is selected `THIRTY_MIN`, `StartTime` and `EndTime` differs by 1 day, then Connect Customer returns 48 results in the response. Each result is aggregated by the THIRTY\\_MIN period. By default Connect Customer aggregates results based on the `TOTAL` interval period.\n  \n  The following list describes restrictions on `StartTime` and `EndTime` based on which `IntervalPeriod` is requested.\n  \n  - `FIFTEEN_MIN`: The difference between `StartTime` and `EndTime` must be less than 3 days.\n  - `THIRTY_MIN`: The difference between `StartTime` and `EndTime` must be less than 3 days.\n  - `HOUR`: The difference between `StartTime` and `EndTime` must be less than 3 days.\n  - `DAY`: The difference between `StartTime` and `EndTime` must be less than 35 days.\n  - `WEEK`: The difference between `StartTime` and `EndTime` must be less than 35 days.\n  - `TOTAL`: The difference between `StartTime` and `EndTime` must be less than 35 days.\n- `TimeZone`: The timezone applied to requested metrics."
+            interval: "The interval period and timezone to apply to returned metrics. You cannot specify `Interval` with `SnapshotTimes`.\n\n- `IntervalPeriod`: An aggregated grouping applied to request metrics. Valid `IntervalPeriod` values are: `FIFTEEN_MIN` | `THIRTY_MIN` | `HOUR` | `DAY` | `WEEK` | `TOTAL`.\n  \n  For example, if `IntervalPeriod` is selected `THIRTY_MIN`, `StartTime` and `EndTime` differs by 1 day, then Connect Customer returns 48 results in the response. Each result is aggregated by the THIRTY\\_MIN period. By default Connect Customer aggregates results based on the `TOTAL` interval period.\n  \n  The following list describes restrictions on `StartTime` and `EndTime` based on which `IntervalPeriod` is requested.\n  \n  - `FIFTEEN_MIN`: The difference between `StartTime` and `EndTime` must be less than 3 days.\n  - `THIRTY_MIN`: The difference between `StartTime` and `EndTime` must be less than 3 days.\n  - `HOUR`: The difference between `StartTime` and `EndTime` must be less than 3 days.\n  - `DAY`: The difference between `StartTime` and `EndTime` must be less than 35 days.\n  - `WEEK`: The difference between `StartTime` and `EndTime` must be less than 35 days.\n  - `TOTAL`: The difference between `StartTime` and `EndTime` must be less than 35 days.\n- `TimeZone`: The timezone applied to requested metrics."
             max-results: The maximum number of results to return per page.
             metrics: |-
                 The metrics to retrieve. Specify the name or metricId, groupings, and filters for each metric. The following historical metrics are available. For a description of each metric, see [Metrics definition](https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html) in the *Connect Customer Administrator Guide*.
@@ -5665,6 +5670,14 @@ commands:
                 Valid groupings and filters: CASE\_TEMPLATE\_ARN, CASE\_STATUS
 
                 UI name: [Average case resolution time](https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-case-resolution-time)
+
+                AVG\_CONNECTED\_TO\_AGENT\_TIME\_OBSERVED
+
+                Unit: Seconds
+
+                Valid groupings and filters: Queue, Channel, Routing Profile, Agent, contact/segmentAttributes/connect:Subtype
+
+                UI name: [Average connected to agent time (observed)](https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#avg-connected-to-agent-time-observed)
 
                 AVG\_CONTACT\_DURATION
 
@@ -6144,6 +6157,22 @@ commands:
 
                 UI name: [Average non-talk time](https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-non-talk-time)
 
+                AVG\_PAUSE\_TIME\_OBSERVED
+
+                Unit: Seconds
+
+                Valid groupings and filters: Queue, Channel, Routing Profile, Agent, contact/segmentAttributes/connect:Subtype
+
+                UI name: [Average pause time (observed)](https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#avg-pause-time-observed)
+
+                AVG\_QUEUE\_TIME\_OBSERVED
+
+                Unit: Seconds
+
+                Valid groupings and filters: Queue, Channel, Routing Profile, Agent, contact/segmentAttributes/connect:Subtype
+
+                UI name: [Average queue time (observed)](https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#avg-queue-time-observed)
+
                 AVG\_QUEUE\_ANSWER\_TIME
 
                 Unit: Seconds
@@ -6350,6 +6379,26 @@ commands:
 
                 Feature is a valid filter but not a valid grouping.
 
+                CONTACTS\_CONNECTED\_TO\_AGENT\_OBSERVED
+
+                Unit: Count
+
+                Supports `SnapshotTimes`. A request with `SnapshotTimes` returns the number of contacts connected to an agent at each timestamp.
+
+                Valid groupings and filters: Queue, Channel, Routing Profile, Agent, contact/segmentAttributes/connect:Subtype
+
+                UI name: [Contacts connected to agent (observed)](https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-connected-to-agent-observed)
+
+                CONTACTS\_DEFERRED\_SERVICE\_LEVEL\_OBSERVED
+
+                Unit: Percent
+
+                Threshold: For `ThresholdValue`, enter any whole number from 1 to 604800 (inclusive), in seconds. For `Comparison`, you can use `LT` (for "Less than") or `LTE` (for "Less than equal").
+
+                Valid groupings and filters: Queue, Channel, Routing Profile, Agent, contact/segmentAttributes/connect:Subtype
+
+                UI name: [Contacts deferred service level (observed)](https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-deferred-service-level-observed)
+
                 CONTACTS\_HANDLED
 
                 Unit: Count
@@ -6372,6 +6421,24 @@ commands:
 
                 UI name: [Contacts handled (connected to agent timestamp)](https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-handled-by-connected-to-agent-timestamp)
 
+                CONTACTS\_INITIATED\_OBSERVED
+
+                Unit: Count
+
+                Valid groupings and filters: Queue, Channel, Routing Profile, Agent, contact/segmentAttributes/connect:Subtype
+
+                UI name: [Contacts initiated (observed)](https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-initiated-observed)
+
+                CONTACTS\_IN\_QUEUE\_OBSERVED
+
+                Unit: Count
+
+                Supports `SnapshotTimes`. A request with `SnapshotTimes` returns the number of contacts in queue at each timestamp.
+
+                Valid groupings and filters: Queue, Channel, Routing Profile, Agent, contact/segmentAttributes/connect:Subtype
+
+                UI name: [Contacts in queue (observed)](https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-in-queue-observed)
+
                 CONTACTS\_HOLD\_ABANDONS
 
                 Unit: Count
@@ -6379,6 +6446,18 @@ commands:
                 Valid groupings and filters: Queue, Channel, Routing Profile, Agent, Agent Hierarchy, contact/segmentAttributes/connect:Subtype, Q in Connect
 
                 UI name: [Contacts hold disconnect](https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-hold-disconnect)
+
+                CONTACTS\_ON\_PAUSE\_OBSERVED
+
+                Unit: Count
+
+                Applies to tasks only.
+
+                Supports `SnapshotTimes`. A request with `SnapshotTimes` returns the number of contacts on pause at each timestamp.
+
+                Valid groupings and filters: Queue, Channel, Routing Profile, Agent, contact/segmentAttributes/connect:Subtype
+
+                UI name: [Contacts on pause (observed)](https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-on-pause-observed)
 
                 CONTACTS\_ON\_HOLD\_AGENT\_DISCONNECT
 
@@ -7033,7 +7112,11 @@ commands:
                 UI name: [Callback attempts](https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#callback-attempts)
             next-token: The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.
             resource-arn: The Amazon Resource Name (ARN) of the resource. This includes the `instanceId` a Connect Customer instance.
-            start-time: The timestamp, in UNIX Epoch time format, at which to start the reporting interval for the retrieval of historical metrics data. The time must be before the end time timestamp. The start and end time depends on the `IntervalPeriod` selected. By default the time range between start and end time is 35 days. Historical metrics are available for 3 months.
+            snapshot-times: |-
+                A list of timestamps, in UNIX Epoch time format, at which to return the value of each metric. Specify `SnapshotTimes` instead of `StartTime`, `EndTime`, and `Interval`. The list must contain 1 to 100 timestamps. A timestamp cannot be in the future, and the earliest timestamp must be within the last 30 days. Duplicate timestamps are removed. The response contains one result for each timestamp, and each result has a `MetricResultType` of `SNAPSHOT`.
+
+                The following metrics support `SnapshotTimes`: `CONTACTS_IN_QUEUE_OBSERVED`, `CONTACTS_CONNECTED_TO_AGENT_OBSERVED`, and `CONTACTS_ON_PAUSE_OBSERVED`. A request that includes any other metric returns an error.
+            start-time: The timestamp, in UNIX Epoch time format, at which to start the reporting interval for the retrieval of historical metrics data. The time must be before the end time timestamp. The start and end time depends on the `IntervalPeriod` selected. By default the time range between start and end time is 35 days. Historical metrics are available for 3 months. Required unless you specify `SnapshotTimes`.
     - name: get-prompt-file
       description: Gets the prompt file.
       documentation:
@@ -13022,7 +13105,10 @@ commands:
                 This may  not  be  specified  along with --cli-input-yaml.
             dashboard-id: The identifier of the dashboard to update.
             data-segments: The updated data segments of the dashboard. One of them must have the `Id` `Initial`.
-            filter-options: The updated filters that users viewing the dashboard can change.
+            filter-options: |-
+                The updated filters that users viewing the dashboard can change.
+
+                Valid filter options: `AGENT` | `AGENT_STATUS` | `AI_AGENT_NAME` | `AI_AGENT_TYPE` | `AI_PROMPT_TYPE` | `AI_TOOL_NAME` | `AI_USE_CASE` | `AGENT_HIERARCHY_LEVEL_ONE` | `AGENT_HIERARCHY_LEVEL_TWO` | `AGENT_HIERARCHY_LEVEL_THREE` | `AGENT_HIERARCHY_LEVEL_FOUR` | `AGENT_HIERARCHY_LEVEL_FIVE` | `ASSIGNED_USER` | `BOT_ID` | `BOT_LOCALE` | `BOT_VERSION` | `CAMPAIGN` | `CAMPAIGN_DELIVERY_EVENT_TYPE` | `CASE_STATUS` | `CASE_TEMPLATE_ARN` | `CHANNEL` | `CONTACT_CATEGORY` | `CONTACT_STATE` | `contact/segmentAttributes/connect:Subtype` | `contact/segmentAttributes/connect:ValidationTestType` | `contact/segmentAttributes/connect:WorkloadType` | `CURRENT_ACTIVE_SLOTS` | `CURRENT_AGENT_ADHERENCE_STATUS` | `CURRENT_AGENT_SCHEDULED_ACTIVITY` | `CURRENT_AGENT_ADHERENCE_STATUS_DURATION` | `CURRENT_AGENT_SCHEDULE_ADHERENCE` | `CURRENT_SLOTS_ACTIVE` | `DELIVERY_DISPOSITION` | `EMAIL_ADDRESS` | `EVALUATED_PARTICIPANT_ID` | `EVALUATED_PARTICIPANT_TYPE` | `EVALUATION_FORM` | `EVALUATION_QUESTION` | `EVALUATION_SECTION` | `EVALUATION_SOURCE` | `EVALUATOR_ID` | `FLOW_TYPE` | `FLOWS_MODULE_RESOURCE_ID` | `FLOWS_RESOURCE_ID` | `INITIATING_FLOW` | `LAST_UPDATED_USER` | `LIFETIME_VALUE` | `PERFORMED_BY_USER_ARN` | `PROFICIENCY` | `Q_CONNECT_ENABLED` | `QUEUE` | `REPEAT_CALLER` | `ROUTING_PROFILE` | `ROUTING_STEP_EXPRESSION` | `SLA_NAME` | `SLA_STATUS` | `TELEPHONE_NUMBER` | `TEST_CASE` | `TEST_CASE_EXECUTION_RESULT` |
             filters: The updated filters applied to all widgets on the dashboard.
             generate-cli-skeleton: |-
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
@@ -13895,8 +13981,10 @@ commands:
                 This may  not  be  specified  along with --cli-input-yaml.
             instance-id: The identifier of the Connect Customer instance. You can [find the instance ID](https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html) in the Amazon Resource Name (ARN) of the instance.
             metric-calculation: The updated calculation definition for the metric.
-            metric-id: The identifier of the metric to update. Adding the `$SAVED` qualifier will update the saved version of the metric. Adding `$LATEST` or omitting a qualifier will update the published version.
+            metric-id: The identifier of the metric to update. Add the `$SAVED` qualifier to update the saved version of the metric. Add the `$LATEST` qualifier or omit a qualifier to update the published version.
             positive-trend-indicator: 'How an increase in the metric value should be interpreted. Valid values: `POSITIVE`, `NEUTRAL`, `NEGATIVE`.'
+            primary-event-source: The event source whose rows the metric computes values for, for example `contact_record`. You must provide it if `RelatedEventSources` in the request is non-empty, and you can't provide it otherwise. If you omit both this field and `RelatedEventSources`, the primary event source remains unchanged.
+            related-event-sources: The related event sources that the metric joins onto its primary event source. Each related event source contributes attributes to the metric, qualified by its `Alias`. If you omit this field, the existing related event sources remain unchanged. An empty list removes all related event sources.
             unit: The updated display unit for the metric.
     - name: update-metric-metadata
       description: Updates the name and/or description of an existing metric in the specified Connect Customer instance.
@@ -13920,7 +14008,7 @@ commands:
                 If other arguments are provided on the command line,  those  values  will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally.
                 This may  not  be  specified  along with --cli-input-yaml.
             instance-id: The identifier of the Connect Customer instance. You can [find the instance ID](https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html) in the Amazon Resource Name (ARN) of the instance.
-            metric-id: The identifier of the metric to update. Adding the `$SAVED` qualifier will update the saved version of the metric. Adding `$LATEST` or omitting a qualifier will update the published version.
+            metric-id: The identifier of the metric to update. Add the `$SAVED` qualifier to update the saved version of the metric. Add the `$LATEST` qualifier or omit a qualifier to update the published version.
             name: The updated name of the metric.
     - name: update-notification-content
       description: Updates the localized content of an existing notification.
